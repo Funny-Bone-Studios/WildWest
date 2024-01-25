@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
 {
 
     [SerializeField] private int health = 3;
+    [SerializeField] private bool isDead;
 
 
 
@@ -19,7 +20,13 @@ public class Enemy : MonoBehaviour
         {
             health -= normalDamage;
             SpawnManager.Instance.remainingEnemies--;
-            Destroy(gameObject);
+            SpawnManager.Instance.spawnedIn--;
+            isDead = true;
+            for (int i = 0; i < 20; i++)
+            {
+                gameObject.transform.root.Rotate(Vector3.left * 80 * Time.deltaTime);
+            }
+            StartCoroutine(Death());
             //Debug.Log(health);
         }
         else if (enemyInstance.CompareTag("CritPoint"))
@@ -27,4 +34,12 @@ public class Enemy : MonoBehaviour
             health -= critDamage;
         }
     }
+
+    IEnumerator Death()
+    {
+
+        yield return new WaitForSeconds(4);
+        Destroy(transform.root.gameObject);
+    }
+
 }
