@@ -10,6 +10,7 @@ public class HealthPickup : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
+        Debug.Log("coll detected");
         if (!other.gameObject.CompareTag("Player")) return;
         
         var player = other.gameObject.GetComponent<Player>();
