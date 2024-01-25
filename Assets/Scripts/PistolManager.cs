@@ -6,8 +6,9 @@ public class PistolManager : MonoBehaviour
 {
 
     public GameObject bulletShootPos;
-    public float bulletSpeed = 20f;
+    private float bulletSpeed = 40f;
     public GameObject bullet;
+    public LayerMask enemy;
 
     // Start is called before the first frame update
     void Start()
@@ -18,7 +19,20 @@ public class PistolManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        /*RaycastHit hit;
+
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.up), out hit, 10, enemy))
+        {
+            var enemyInstance = hit.collider.gameObject.GetComponent<Enemy>();
+            if (enemyInstance != null)
+            {
+                Debug.Log("Did Hit");
+                enemyInstance.TakeDamage(enemyInstance.gameObject);
+            }
+        }
+
+        Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.up) * hit.distance, Color.red);*/
+
     }
 
     public void Shoot()

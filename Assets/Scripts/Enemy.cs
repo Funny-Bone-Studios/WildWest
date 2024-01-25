@@ -10,7 +10,7 @@ public class Enemy : MonoBehaviour
 
 
 
-    public void Shoot(GameObject enemyInstance)
+    public void TakeDamage(GameObject enemyInstance)
     {
         var normalDamage = 1;
         var critDamage = health;
@@ -18,6 +18,7 @@ public class Enemy : MonoBehaviour
         if (enemyInstance.CompareTag("Body"))
         {
             health -= normalDamage;
+            Debug.Log(health);
         }
         else if (enemyInstance.CompareTag("CritPoint"))
         {
