@@ -16,9 +16,10 @@ public class Enemy : MonoBehaviour
         var normalDamage = 1;
         var critDamage = health;
 
-        if (enemyInstance.CompareTag("Body"))
+        if (enemyInstance.CompareTag("Body") && !isDead)
         {
             health -= normalDamage;
+            gameObject.GetComponent<AudioSource>().Play();
             SpawnManager.Instance.remainingEnemies--;
             SpawnManager.Instance.spawnedIn--;
             isDead = true;
@@ -29,7 +30,7 @@ public class Enemy : MonoBehaviour
             StartCoroutine(Death());
             //Debug.Log(health);
         }
-        else if (enemyInstance.CompareTag("CritPoint"))
+        else if (enemyInstance.CompareTag("CritPoint") && !isDead)
         {
             health -= critDamage;
         }
