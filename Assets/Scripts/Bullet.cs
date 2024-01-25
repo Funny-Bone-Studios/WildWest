@@ -13,15 +13,21 @@ public class Bullet : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        var enemyScript = collision.gameObject.GetComponent<Enemy>();
-        if (enemyScript == null) { return; }
-        var enemyInstance = collision.gameObject.GetComponent<Enemy>();
-        enemyInstance.TakeDamage(enemyInstance.gameObject);
+        if (collision.gameObject.CompareTag("Body"))
+        {
+            var enemyScript = collision.gameObject.GetComponent<Enemy>();
+            if (enemyScript != null)
+            {
+
+                var enemyInstance = collision.gameObject.GetComponent<Enemy>();
+                enemyInstance.TakeDamage(enemyInstance.gameObject);
+            }
+        }
         Destroy(gameObject);
     }
 }
