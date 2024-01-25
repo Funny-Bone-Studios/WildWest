@@ -18,7 +18,9 @@ public class Enemy : MonoBehaviour
         if (enemyInstance.CompareTag("Body"))
         {
             health -= normalDamage;
-            Debug.Log(health);
+            SpawnManager.Instance.remainingEnemies--;
+            Destroy(gameObject);
+            //Debug.Log(health);
         }
         else if (enemyInstance.CompareTag("CritPoint"))
         {
