@@ -544,7 +544,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &5346253380706840527
+--- !u!1001 &2139948292
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -594,7 +594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7525270902442336296, guid: ce95fcb59e5092943aea4bf786a29dbd, type: 3}
       propertyPath: m_Name
-      value: XR Origin (XR Rig)
+      value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -667,4 +667,4 @@ SceneRoots:
   - {fileID: 6890886443823485679}
   - {fileID: 1401146948}
   - {fileID: 1136619941}
-  - {fileID: 5346253380706840527}
+  - {fileID: 2139948292}
