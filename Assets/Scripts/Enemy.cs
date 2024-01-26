@@ -23,10 +23,10 @@ public class Enemy : MonoBehaviour
             SpawnManager.Instance.remainingEnemies--;
             SpawnManager.Instance.spawnedIn--;
             isDead = true;
-            for (int i = 0; i < 20; i++)
+            /*for (int i = 0; i < 20; i++)
             {
                 gameObject.transform.root.Rotate(Vector3.left * 80 * Time.deltaTime);
-            }
+            }*/
             StartCoroutine(Death());
             //Debug.Log(health);
         }

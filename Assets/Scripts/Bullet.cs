@@ -28,6 +28,9 @@ public class Bullet : MonoBehaviour
                 enemyInstance.TakeDamage(enemyInstance.gameObject);
             }
         }
-        Destroy(gameObject);
+        if (!collision.gameObject.CompareTag("Weapon"))
+        {
+            Destroy(gameObject);
+        }
     }
 }
