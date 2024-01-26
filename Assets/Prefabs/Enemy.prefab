@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4375125342098265627}
   - component: {fileID: 7180405840128618958}
   - component: {fileID: 5649907476786338115}
-  - component: {fileID: 3982573241009866202}
+  - component: {fileID: 3955491711672858712}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Body
@@ -48,6 +48,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389edd6ec7a2c534fb139fb728b5376d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathSounds:
+  - {fileID: 8300000, guid: bfdfc3a5e45511c4bb2f371721f9564a, type: 3}
+  - {fileID: 8300000, guid: c93fba0e851c7f84aae0b8f9c993145f, type: 3}
+  - {fileID: 8300000, guid: c2d96d18783fd6243baf06c1f6881161, type: 3}
   health: 3
   isDead: 0
 --- !u!65 &7180405840128618958
@@ -98,7 +102,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!82 &3982573241009866202
+--- !u!82 &3955491711672858712
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -108,8 +112,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: bfdfc3a5e45511c4bb2f371721f9564a, type: 3}
-  m_PlayOnAwake: 0
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -119,7 +123,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 30
+  MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -154,7 +158,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.5
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -169,7 +173,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.36944443
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0

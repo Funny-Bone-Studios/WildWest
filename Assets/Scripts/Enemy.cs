@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-
+    public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
     [SerializeField] private bool isDead;
 
@@ -19,14 +19,10 @@ public class Enemy : MonoBehaviour
         if (enemyInstance.CompareTag("Body") && !isDead)
         {
             health -= normalDamage;
-            gameObject.GetComponent<AudioSource>().Play();
+            gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
             SpawnManager.Instance.remainingEnemies--;
             SpawnManager.Instance.spawnedIn--;
             isDead = true;
-            /*for (int i = 0; i < 20; i++)
-            {
-                gameObject.transform.root.Rotate(Vector3.left * 80 * Time.deltaTime);
-            }*/
             StartCoroutine(Death());
             //Debug.Log(health);
         }
