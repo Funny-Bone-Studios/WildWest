@@ -8,13 +8,15 @@ public class HealthPickup : MonoBehaviour
 {
     [SerializeField] private int amount;
 
-    private void OnCollisionEnter(Collision other)
+   
+
+    private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("coll detected");
         if (!other.gameObject.CompareTag("Player")) return;
         
         var player = other.gameObject.GetComponent<Player>();
         player.Health += amount;
+        Destroy(gameObject);
         Debug.Log(player.Health);
     }
 }

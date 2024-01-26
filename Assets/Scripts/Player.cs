@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour
 {
@@ -12,8 +14,10 @@ public class Player : MonoBehaviour
     {
         get => health;
 
-        set => health = math.clamp(Health, 0, maxHealth);
+        set => health = math.clamp(value, 0, maxHealth);
     }
+
+    
 
     [field: SerializeField] public int maxHealth { get; private set; } = 3;
 
