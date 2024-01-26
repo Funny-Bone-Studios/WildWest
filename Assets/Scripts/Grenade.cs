@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class Grenade : MonoBehaviour
 {
-    public bool isGrabbed;
+    public GameObject explosion;
+    public bool isGrabbed = false;
     public bool isTicked;
     public GameObject pin;
     public GameObject grenade;
@@ -39,7 +40,18 @@ public class Grenade : MonoBehaviour
 
     public void Tick()
     {
-        isTicked = true;
-        //pin.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
+        if (!isTicked)
+        {
+            isTicked = true;
+            StartCoroutine(BlowUp());
+        }
+    }
+
+    IEnumerator BlowUp()
+    {
+        yield return new WaitForSeconds(3f);
+        Instantiate(explosion, transform.position, transform.rotation);
+        yield return new WaitForSeconds(3f);
+        Destroy(gameObject);
     }
 }
