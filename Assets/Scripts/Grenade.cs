@@ -50,7 +50,7 @@ public class Grenade : MonoBehaviour
     IEnumerator BlowUp()
     {
         yield return new WaitForSeconds(3f);
-        Instantiate(explosion, transform.position, transform.rotation);
+        Instantiate(explosion, grenade.transform.position, grenade.transform.rotation);
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }
