@@ -5,6 +5,8 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class Grenade : MonoBehaviour
 {
+    public Animator LHandAnimator;
+    public Animator RHandAnimator;
     public GameObject explosion;
     public bool isGrabbed = false;
     public bool isTicked;
@@ -26,6 +28,7 @@ public class Grenade : MonoBehaviour
 
     public void Grabbed()
     {
+        LHandAnimator.SetBool(1, false);
         isGrabbed = true;
         grenade.GetComponent<SphereCollider>().enabled = false;
         pin.GetComponent<XRGrabInteractable>().enabled = true;

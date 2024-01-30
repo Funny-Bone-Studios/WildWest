@@ -6,6 +6,7 @@ public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }
     //public int playerHealth;
+    public Transform[] spawnLocations;
     public GameObject enemyPrefab;
     public GameObject player;
     public int spawnedIn = 0;
@@ -63,12 +64,14 @@ public class SpawnManager : MonoBehaviour
     IEnumerator SpawnDelay()
     {
         spawnedIn++;
-        var randomZ = Random.Range(-spawnRangeZ, spawnRangeZ);
+        /*var randomZ = Random.Range(-spawnRangeZ, spawnRangeZ);
         if (randomZ < 5)
         {
             randomZ += spawnRangeZ;
-        }
-        Vector3 spawnPosEnemy = new Vector3(Random.Range(-spawnRangeX, spawnRangeX), offset, randomZ);
+        }*/
+        //Vector3 spawnPosEnemy = new Vector3(Random.Range(-spawnRangeX, spawnRangeX), offset, randomZ);
+        var randomSpawn = Random.Range(0, spawnLocations.Length);
+        Vector3 spawnPosEnemy = spawnLocations[randomSpawn].transform.position;
         yield return new WaitForSeconds(1f);
         Instantiate(enemyPrefab, spawnPosEnemy, enemyPrefab.transform.rotation);
 

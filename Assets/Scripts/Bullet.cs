@@ -26,6 +26,7 @@ public class Bullet : MonoBehaviour
 
                 var enemyInstance = collision.gameObject.GetComponent<Enemy>();
                 enemyInstance.TakeDamage(enemyInstance.gameObject);
+                enemyInstance.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
             }
         }
         if (!collision.gameObject.CompareTag("Weapon"))

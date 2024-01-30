@@ -5,10 +5,26 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    private GameObject player;
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
     [SerializeField] private bool isDead;
 
+    void Start()
+    {
+        player = GameObject.Find("Player");
+    }
+
+    void Update()
+    {
+        if (!isDead)
+        {
+            Vector3 lookDirection = (player.transform.position - transform.root.transform.position).normalized;
+            lookDirection.y = 0;
+            transform.root.transform.rotation = Quaternion.LookRotation(lookDirection);
+            transform.root.transform.position = Vector3.MoveTowards(transform.root.transform.position, player.transform.position, 5 * Time.deltaTime);
+        }
+    }
 
 
     public void TakeDamage(GameObject enemyInstance)
@@ -34,7 +50,6 @@ public class Enemy : MonoBehaviour
 
     IEnumerator Death()
     {
-
         yield return new WaitForSeconds(4);
         Destroy(transform.root.gameObject);
     }
