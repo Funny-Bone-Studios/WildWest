@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -10,15 +11,22 @@ public class Enemy : MonoBehaviour
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
     [SerializeField] private bool isDead;
+    [SerializeField] private int deathDelay;
     
     //AI Vars
+    [Header("AI Settings")]
+    [SerializeField] private int wanderRadius;
+    [SerializeField] private int wanderWaitTime;
+    
     private NavMeshAgent navAgent;
     private enum State
     {
         Wandering,
         Chasing,
-        Attacking
+        Attacking,
     }
+
+    private bool isWandering;
 
     private State currentState;
     
@@ -56,10 +64,10 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    IEnumerator Death()
+    private IEnumerator Death()
     {
 
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(deathDelay);
         Destroy(transform.root.gameObject);
     }
     
@@ -83,11 +91,27 @@ public class Enemy : MonoBehaviour
 
     private void Wander()
     {
-        var randX = Random.Range(-10, 10);
-        var randZ = Random.Range(-10, 10);
-        var randPoint = new Vector3(randX, 0, randZ);
+        if (isWandering) return; 
+        
+        var randX = Random.Range(-wanderRadius, wanderRadius);
+        var randZ = Random.Range(-wanderRadius, wanderRadius);
+        var position = transform.position;
+        var randPoint = new Vector3(position.x + randX, 0, position.z + randZ);
 
         navAgent.SetDestination(randPoint);
+        isWandering = true;
+        StartCoroutine(WanderDelay());
+    }
+
+    private IEnumerator WanderDelay()
+    {
+        while (navAgent.pathStatus != NavMeshPathStatus.PathComplete)
+        {
+            yield return null; // Yielding null makes the coroutine wait for the next frame.
+        }
+
+        yield return new WaitForSeconds(wanderWaitTime);
+        isWandering = false;
     }
 
     private void Chase()
