@@ -21,7 +21,13 @@ public class ExplosionLaunch : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(20, transform.position, 5, 0.3f, ForceMode.Impulse);
+            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(50, transform.position, 5, 0.3f, ForceMode.Impulse);
+            StartCoroutine(Explode());
+        }
+        else if (collision.gameObject.CompareTag("Body"))
+        {
+            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(50, transform.position, 5, 0.3f, ForceMode.Impulse);
+            collision.transform.root.GetComponent<Enemy>().TakeDamage(collision.gameObject);
             StartCoroutine(Explode());
         }
     }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class Grenade : MonoBehaviour
 {
@@ -13,45 +14,43 @@ public class Grenade : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!isTicked)
-        {
-            pin.transform.position = grenade.transform.position;
-            pin.transform.localRotation = grenade.transform.localRotation;
-        }
+
     }
+
 
     public void Grabbed()
     {
         isGrabbed = true;
         grenade.GetComponent<SphereCollider>().enabled = false;
+        pin.GetComponent<XRGrabInteractable>().enabled = true;
     }
 
     public void Dropped()
     {
         isGrabbed = false;
         grenade.GetComponent<SphereCollider>().enabled = true;
+        //pin.GetComponent<XRGrabInteractable>().enabled = false;
+        Destroy(pin.GetComponent<HingeJoint>());
     }
 
     public void Tick()
     {
-        if (!isTicked)
-        {
-            isTicked = true;
-            StartCoroutine(BlowUp());
-        }
+        pin.transform.parent = transform.root;
+        isTicked = true;
+        StartCoroutine(BlowUp());
     }
 
     IEnumerator BlowUp()
     {
         yield return new WaitForSeconds(3f);
         Instantiate(explosion, grenade.transform.position, grenade.transform.rotation);
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(0.5f);
         Destroy(gameObject);
     }
 }
