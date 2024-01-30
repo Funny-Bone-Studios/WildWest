@@ -36,7 +36,10 @@ public class Grenade : MonoBehaviour
         isGrabbed = false;
         grenade.GetComponent<SphereCollider>().enabled = true;
         //pin.GetComponent<XRGrabInteractable>().enabled = false;
-        Destroy(pin.GetComponent<HingeJoint>());
+        if (isTicked)
+        {
+            Destroy(pin.GetComponent<HingeJoint>());
+        }
     }
 
     public void Tick()
