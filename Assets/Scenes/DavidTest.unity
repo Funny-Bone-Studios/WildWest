@@ -691,7 +691,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 607e73e265e4eb547abcae95968cb4b5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1776559429}
+      addedObject: {fileID: 1776559433}
   m_SourcePrefab: {fileID: 100100000, guid: 607e73e265e4eb547abcae95968cb4b5, type: 3}
 --- !u!1 &591438808
 GameObject:
@@ -1241,8 +1241,8 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 607e73e265e4eb547abcae95968cb4b5, type: 3}
   m_PrefabInstance: {fileID: 342073854}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1776559429
-MeshCollider:
+--- !u!65 &1776559433
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1259,10 +1259,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2534964839176971238, guid: 607e73e265e4eb547abcae95968cb4b5, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.024300728, y: 0.024300724, z: 0.020419598}
+  m_Center: {x: 0, y: 4.8343744e-20, z: -0.0000068037757}
 --- !u!1 &1822996913
 GameObject:
   m_ObjectHideFlags: 0
@@ -1289,7 +1288,7 @@ Transform:
   m_GameObject: {fileID: 1822996913}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.59759, y: 2.24, z: 0.435}
+  m_LocalPosition: {x: 0.59759, y: 2.1788, z: 0.435}
   m_LocalScale: {x: 0.86875653, y: 0.86875653, z: 0.86875653}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1450,7 +1449,7 @@ GameObject:
   - component: {fileID: 692475106054131373}
   - component: {fileID: 6281229419933216736}
   - component: {fileID: 9082843427410010949}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: Pin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1796,8 +1795,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.011712536
-  m_Center: {x: 0, y: 0.0015550901, z: 0.0017125371}
+  m_Radius: 0.012282993
+  m_Center: {x: 0, y: 0.0009846344, z: 0.0017125376}
 --- !u!4 &8966858052105349419
 Transform:
   m_ObjectHideFlags: 0
@@ -1982,9 +1981,9 @@ SceneRoots:
   - {fileID: 1688605109}
   - {fileID: 124176357}
   - {fileID: 912575667}
-  - {fileID: 88688912}
   - {fileID: 1086911686}
   - {fileID: 2029949229}
+  - {fileID: 88688912}
   - {fileID: 1822996915}
   - {fileID: 342073854}
   - {fileID: 288701943}
