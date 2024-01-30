@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 5226923383398643739}
   - component: {fileID: 9058373365612599252}
   - component: {fileID: 3072994772175517017}
-  - component: {fileID: 1420264106874839931}
   m_Layer: 0
   m_Name: Player(David)
   m_TagString: Player
@@ -220,20 +219,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &1420264106874839931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 805052796423422320}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d16fabae5ed7ed4b8dc3811a168fc59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 3
-  <maxHealth>k__BackingField: 3
 --- !u!1 &2946630645605121293
 GameObject:
   m_ObjectHideFlags: 0
@@ -1683,57 +1668,25 @@ MonoBehaviour:
   m_PositionInput:
     m_UseReference: 0
     m_Action:
-      m_Name: Position
+      m_Name: 
       m_Type: 0
-      m_ExpectedControlType: Vector3
-      m_Id: a1aa51e9-37e6-4d72-bcb7-541c6c119c49
+      m_ExpectedControlType: 
+      m_Id: 
       m_Processors: 
       m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 530a8b4c-bd9c-4b91-8646-39c3bd479cde
-        m_Path: <XRHMD>/centerEyePosition
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Position
-        m_Flags: 0
-      - m_Name: 
-        m_Id: 6e0a29fe-8e7c-4a8e-90ff-67750fc82f92
-        m_Path: <HandheldARInputDevice>/devicePosition
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Position
-        m_Flags: 0
+      m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
   m_RotationInput:
     m_UseReference: 0
     m_Action:
-      m_Name: Rotation
+      m_Name: 
       m_Type: 0
-      m_ExpectedControlType: Quaternion
-      m_Id: eaa0f6fe-b890-465b-9a7e-651bbbf6acfb
+      m_ExpectedControlType: 
+      m_Id: 
       m_Processors: 
       m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: c3006bce-3c74-4088-bd8a-831c46892f16
-        m_Path: <XRHMD>/centerEyeRotation
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Rotation
-        m_Flags: 0
-      - m_Name: 
-        m_Id: 300a8f64-dc50-47f2-ad72-c740452b7ddf
-        m_Path: <HandheldARInputDevice>/deviceRotation
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Rotation
-        m_Flags: 0
+      m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
   m_TrackingStateInput:
