@@ -40,6 +40,6 @@ public class PistolManager : MonoBehaviour
         Vector3 spawnPos = bulletShootPos.gameObject.transform.position;
         var projectile = Instantiate(bullet, spawnPos, bullet.transform.rotation);
         projectile.transform.rotation = bulletShootPos.transform.rotation;
-        projectile.GetComponent<Rigidbody>().velocity = (gameObject.transform.up * bulletSpeed);
+        projectile.GetComponent<Rigidbody>().velocity = (gameObject.transform.right * bulletSpeed);
     }
 }

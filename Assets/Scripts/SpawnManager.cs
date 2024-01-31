@@ -14,8 +14,8 @@ public class SpawnManager : MonoBehaviour
     public int remainingInterval = 7;
     public int waveNum = 1;
     public bool nextWave;
-    private float spawnRangeX = 30f;
-    private float spawnRangeZ = 30f;
+   // private float spawnRangeX = 30f;
+    //private float spawnRangeZ = 30f;
     private float startDelay = 1f;
     private float offset = 0f;
 
