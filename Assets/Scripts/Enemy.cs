@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
+    [SerializeField] private GameObject bulletPrefab;
     
     //AI Vars
     [Header("AI Settings")]
@@ -17,6 +18,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int wanderWaitTime;
     [SerializeField] private int chaseRange;
     [SerializeField] private float chaseStopDistance;
+    [SerializeField] private int attackDistance;
+    [SerializeField] private float attackRate;
+    private float nextAttackTime;
     
     private NavMeshAgent navAgent;
     private enum State
@@ -126,10 +130,27 @@ public class Enemy : MonoBehaviour
             navAgent.stoppingDistance = chaseStopDistance;
         }
         navAgent.SetDestination(Player.Instance.transform.position);
+
+        if (Vector3.Distance(transform.position, Player.Instance.transform.position) <= attackDistance)
+        {
+            currentState = State.Attacking;
+        }
     }
 
     private void Attack()
     {
+        transform.LookAt(Player.Instance.transform);
+
+        if (Time.time > nextAttackTime)
+        {
+            var currentPosition = transform.position;
+            var currentRotation = transform.rotation;
+            var offset = 2;
+            var spawnPosition = currentPosition + currentRotation * Vector3.forward * offset;
+            
+            nextAttackTime = Time.time + attackRate;
+            Instantiate(bulletPrefab, spawnPosition, bulletPrefab.transform.rotation);
+        }
         
     }
 

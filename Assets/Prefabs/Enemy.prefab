@@ -58,10 +58,13 @@ MonoBehaviour:
   health: 3
   deathDelay: 4
   isDead: 0
+  bulletPrefab: {fileID: 6963952404263625798, guid: 43bbd4a6dffc6c744803a62d5a8e74e1, type: 3}
   wanderRadius: 20
   wanderWaitTime: 5
   chaseRange: 30
   chaseStopDistance: 15
+  attackDistance: 15
+  attackRate: 1.5
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0
