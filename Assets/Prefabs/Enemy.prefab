@@ -56,10 +56,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: bf6368fee69511b4095c510c9c969ed5, type: 3}
   - {fileID: 8300000, guid: 38c41b5d9d6b9ec42b80d4c4b66f81ed, type: 3}
   health: 3
-  isDead: 0
   deathDelay: 4
+  isDead: 0
   wanderRadius: 20
   wanderWaitTime: 5
+  chaseRange: 30
+  chaseStopDistance: 15
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -1,7 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -10,13 +8,15 @@ public class Enemy : MonoBehaviour
 {
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
-    [SerializeField] private bool isDead;
     [SerializeField] private int deathDelay;
+    [SerializeField] private bool isDead;
     
     //AI Vars
     [Header("AI Settings")]
     [SerializeField] private int wanderRadius;
     [SerializeField] private int wanderWaitTime;
+    [SerializeField] private int chaseRange;
+    [SerializeField] private float chaseStopDistance;
     
     private NavMeshAgent navAgent;
     private enum State
@@ -27,11 +27,8 @@ public class Enemy : MonoBehaviour
     }
 
     private bool isWandering;
-
     private State currentState;
     
-    
-
     private void Start()
     {
         navAgent = GetComponent<NavMeshAgent>();
@@ -56,7 +53,6 @@ public class Enemy : MonoBehaviour
             SpawnManager.Instance.spawnedIn--;
             isDead = true;
             StartCoroutine(Death());
-            //Debug.Log(health);
         }
         else if (enemyInstance.CompareTag("CritPoint") && !isDead)
         {
@@ -91,6 +87,12 @@ public class Enemy : MonoBehaviour
 
     private void Wander()
     {
+        if (Vector3.Distance(transform.position, Player.Instance.transform.position) <= chaseRange)
+        {
+            currentState = State.Chasing;
+            return;
+        }
+        
         if (isWandering) return; 
         
         var randX = Random.Range(-wanderRadius, wanderRadius);
@@ -105,18 +107,25 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator WanderDelay()
     {
-        while (navAgent.pathStatus != NavMeshPathStatus.PathComplete)
-        {
-            yield return null; // Yielding null makes the coroutine wait for the next frame.
-        }
+        const double distanceThreshold = 0.5;
 
+        while (Vector3.Distance(transform.position, navAgent.destination) >= distanceThreshold)
+        {
+            yield return null;
+        }
+        
         yield return new WaitForSeconds(wanderWaitTime);
         isWandering = false;
     }
 
     private void Chase()
     {
-        
+        const double tolerance = 0.1;
+        if (Math.Abs(navAgent.stoppingDistance - chaseStopDistance) > tolerance)
+        {
+            navAgent.stoppingDistance = chaseStopDistance;
+        }
+        navAgent.SetDestination(Player.Instance.transform.position);
     }
 
     private void Attack()
