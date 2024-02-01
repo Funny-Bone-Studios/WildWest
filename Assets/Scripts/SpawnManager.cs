@@ -17,7 +17,7 @@ public class SpawnManager : MonoBehaviour
    // private float spawnRangeX = 30f;
     //private float spawnRangeZ = 30f;
     private float startDelay = 1f;
-    private float offset = 0f;
+    //private float offset = 0f;
 
     private void Awake()
     {

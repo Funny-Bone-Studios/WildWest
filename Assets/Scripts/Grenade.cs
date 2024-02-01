@@ -30,7 +30,7 @@ public class Grenade : MonoBehaviour
     {
         //LHandAnimator.SetBool("isGrabbed", true);
         isGrabbed = true;
-
+        pin.GetComponent<SphereCollider>().enabled = true;
         GetComponent<SphereCollider>().enabled = false;
         //pin.GetComponent<XRGrabInteractable>().enabled = true;
         //pin.GetComponent<XRGrabInteractable>().interactionLayers = InteractionLayerMask.GetMask("Pin");
@@ -39,6 +39,7 @@ public class Grenade : MonoBehaviour
     public void Dropped()
     {
         GetComponent<SphereCollider>().enabled = true;
+        pin.GetComponent<SphereCollider>().enabled = false;
         //LHandAnimator.SetBool("isGrabbed", true);
         isGrabbed = false;
         //pin.GetComponent<XRGrabInteractable>().enabled = false;

@@ -6,37 +6,46 @@ using UnityEngine.InputSystem;
 
 public class HandManager : MonoBehaviour
 {
-    private XRIDefaultInputActions controls;
+    //public InputActionReference LSideTrigger;
     public Animator LHandAnimator;
     public Animator RHandAnimator;
+    private bool handClosed;
 
+    public InputActionReference actionReference;
 
     private void Awake()
     {
-        controls = new XRIDefaultInputActions();
-        controls.XRILeftHandInteraction.Select.performed += ctx => LeftGrab();
+        actionReference.action.started += OnButtonPress;
     }
 
-    private Action<InputAction.CallbackContext> LeftGrab()
+    private void OnButtonPress(InputAction.CallbackContext context)
     {
-        throw new NotImplementedException();
+        // Handle button press
+        if (!handClosed)
+        {
+            handClosed = true;
+            LHandAnimator.SetBool("isGrabbed", true);
+        }
+        else
+        {
+            handClosed = false;
+            LHandAnimator.SetBool("isGrabbed", false);
+        }
+
     }
 
     private void OnEnable()
     {
-        controls.Enable();
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
-        
+        // Enable the input action
+        actionReference.action.Enable();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        
+        // Disable the input action
+        actionReference.action.Disable();
     }
 
-    
+
+
 }
