@@ -36,13 +36,11 @@ public class HandManager : MonoBehaviour
 
     private void OnEnable()
     {
-        // Enable the input action
         actionReference.action.Enable();
     }
 
     private void OnDisable()
     {
-        // Disable the input action
         actionReference.action.Disable();
     }
 

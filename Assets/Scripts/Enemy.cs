@@ -76,6 +76,11 @@ public class Enemy : MonoBehaviour
 
     private void UpdateState()
     {
+        if (isDead) 
+        {
+            navAgent.enabled = false;
+            return; 
+        }
         switch (currentState)
         {
             case State.Wandering:
