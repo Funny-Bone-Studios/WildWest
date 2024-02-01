@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour
 {
+    private GameObject player;
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
@@ -75,6 +76,11 @@ public class Enemy : MonoBehaviour
 
     private void UpdateState()
     {
+        if (isDead) 
+        {
+            navAgent.enabled = false;
+            return; 
+        }
         switch (currentState)
         {
             case State.Wandering:
