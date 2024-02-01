@@ -6,7 +6,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
 
-    private float bulletSpeed;
+    [SerializeField] private float bulletSpeed;
     private Rigidbody rb;
 
     private void Awake()

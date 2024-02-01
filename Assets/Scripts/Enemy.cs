@@ -10,7 +10,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
-    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private PistolManager gun;
     
     //AI Vars
     [Header("AI Settings")]
@@ -111,7 +111,7 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator WanderDelay()
     {
-        const double distanceThreshold = 0.5;
+        const double distanceThreshold = 0.1;
 
         while (Vector3.Distance(transform.position, navAgent.destination) >= distanceThreshold)
         {
@@ -141,17 +141,11 @@ public class Enemy : MonoBehaviour
     {
         transform.LookAt(Player.Instance.transform);
 
-        if (Time.time > nextAttackTime)
-        {
-            var currentPosition = transform.position;
-            var currentRotation = transform.rotation;
-            var offset = 2;
-            var spawnPosition = currentPosition + currentRotation * Vector3.forward * offset;
-            
-            nextAttackTime = Time.time + attackRate;
-            Instantiate(bulletPrefab, spawnPosition, bulletPrefab.transform.rotation);
-        }
+        if (!(Time.time > nextAttackTime)) return;
         
+        gun.Shoot();
+       
+        nextAttackTime = Time.time + attackRate;
     }
 
     #endregion
