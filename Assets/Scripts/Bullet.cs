@@ -16,7 +16,7 @@ public class Bullet : MonoBehaviour
 
     private void Start()
     {
-        rb.velocity = gameObject.transform.up * bulletSpeed;
+        rb.velocity = gameObject.transform.forward * bulletSpeed;
     }
 
     private void OnCollisionEnter(Collision collision)
