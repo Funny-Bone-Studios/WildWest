@@ -1,16 +1,48 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
+
+[Serializable]
+public class Spawnable
+{
+    // These types are just place holder for now
+    public enum EnemyType
+    {
+        Melee,
+        MediumRange,
+        LongRange,
+    }
+    
+    
+    public GameObject Enemy;
+    [Range(0.0f, 1.0f)]
+    public float SpawnChance;
+    public EnemyType Tag;
+
+}
+
+[Serializable]
+public class Wave
+{
+    public List<Spawnable> Spawnables;
+}
+
 
 public class SpawnManager : MonoBehaviour
 {
+
+
+    [SerializeField] private List<Wave> waves;
+    
     public static SpawnManager Instance { get; private set; }
     //public int playerHealth;
     public Transform[] spawnLocations;
     public GameObject enemyPrefab;
     public GameObject player;
     public int spawnedIn = 0;
-    public int remainingEnemies = 7;
+    public int remainingEnemies { get; set; } = 7;
     public int remainingInterval = 7;
     public int waveNum = 1;
     public bool nextWave;
@@ -37,12 +69,6 @@ public class SpawnManager : MonoBehaviour
     void Start()
     {
         InvokeRepeating("SpawnEnemy", startDelay, Random.Range(1f, 1.6f));
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     void SpawnEnemy()
