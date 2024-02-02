@@ -6,18 +6,17 @@ using UnityEngine.XR;
 
 public class Grenade : MonoBehaviour
 {
+    private HandManager handManager;
     public Animator LHandAnimator;
     public Animator RHandAnimator;
     public GameObject explosion;
-    public bool isGrabbed = false;
     public bool isTicked;
     public GameObject pin;
-   // private Vector3 
 
     // Start is called before the first frame update
     void Start()
     {
-
+        handManager = Player.Instance.GetComponent<HandManager>();
     }
 
     // Update is called once per frame
@@ -28,24 +27,50 @@ public class Grenade : MonoBehaviour
 
     public void Grabbed()
     {
-        //LHandAnimator.SetBool("isGrabbed", true);
-        isGrabbed = true;
+        foreach (Transform child in transform)
+        {
+            if (child.name == "[Right Controller] Dynamic Attach")
+            {
+                handManager.CloseRight();
+            }
+            else if (child.name == "[Left Controller] Dynamic Attach")
+            {
+                handManager.CloseLeft();
+            }
+        }
+
+       
         pin.GetComponent<SphereCollider>().enabled = true;
         GetComponent<SphereCollider>().enabled = false;
-        //pin.GetComponent<XRGrabInteractable>().enabled = true;
-        //pin.GetComponent<XRGrabInteractable>().interactionLayers = InteractionLayerMask.GetMask("Pin");
     }
 
     public void Dropped()
     {
+        /*foreach (Transform child in transform)
+        {
+            /*if (child.name != "[Left Controller] Dynamic Attach" && child.name != "[Right Controller] Dynamic Attach")
+            {
+                handManager.isUsingLeft = false;
+                handManager.isUsingRight = false;
+            }
+        }*/
+
+        foreach (Transform child in transform)
+        {
+            if (child.name == "[Right Controller] Dynamic Attach")
+            {
+                //handManager.isUsingRight = true;
+                handManager.OpenRight();
+            }
+            else if (child.name == "[Left Controller] Dynamic Attach")
+            {
+                //handManager.isUsingLeft = true;
+                handManager.OpenLeft();
+            }
+        }
+
         GetComponent<SphereCollider>().enabled = true;
         pin.GetComponent<SphereCollider>().enabled = false;
-        //LHandAnimator.SetBool("isGrabbed", true);
-        isGrabbed = false;
-        //pin.GetComponent<XRGrabInteractable>().enabled = false;
-        //grenade.GetComponent<SphereCollider>().enabled = true;
-        //pin.GetComponent<XRGrabInteractable>().interactionLayers = InteractionLayerMask.GetMask("Nothing");
-        //GetComponent<XRGrabInteractable>().interactionLayers = InteractionLayerMask.GetMask("Default");
         if (isTicked)
         {
             StartCoroutine(WaitToParent());
@@ -73,7 +98,6 @@ public class Grenade : MonoBehaviour
 
     IEnumerator WaitToParent()
     {
-        //pin.GetComponent<XRGrabInteractable>().enabled = false;
         yield return new WaitForSeconds(0.1f);
         pin.transform.parent = null;
     }

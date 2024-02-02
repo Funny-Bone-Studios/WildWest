@@ -6,42 +6,84 @@ using UnityEngine.InputSystem;
 
 public class HandManager : MonoBehaviour
 {
-    //public InputActionReference LSideTrigger;
     public Animator LHandAnimator;
     public Animator RHandAnimator;
-    private bool handClosed;
+    public bool handClosedLeft;
+    public bool handClosedRight;
 
-    public InputActionReference actionReference;
+    public InputActionReference LSideTrigger;
+    public InputActionReference RSideTrigger;
 
     private void Awake()
     {
-        actionReference.action.started += OnButtonPress;
+        LSideTrigger.action.started += OnButtonPressLeft;
+        RSideTrigger.action.started += OnButtonPressRight;
     }
 
-    private void OnButtonPress(InputAction.CallbackContext context)
+    private void OnButtonPressLeft(InputAction.CallbackContext context)
     {
-        // Handle button press
-        if (!handClosed)
+        if (!handClosedLeft)
         {
-            handClosed = true;
+            handClosedLeft = true;
             LHandAnimator.SetBool("isGrabbed", true);
         }
         else
         {
-            handClosed = false;
+            handClosedLeft = false;
             LHandAnimator.SetBool("isGrabbed", false);
         }
 
     }
 
+    private void OnButtonPressRight(InputAction.CallbackContext context)
+    {
+        if (!handClosedRight)
+        {
+            handClosedRight = true;
+            RHandAnimator.SetBool("isGrabbed", true);
+        }
+        else
+        {
+            handClosedRight = false;
+            RHandAnimator.SetBool("isGrabbed", false);
+        }
+
+    }
+
+    public void CloseRight()
+    {
+        handClosedRight = true;
+        RHandAnimator.SetBool("isGrabbed", true);
+    }
+
+    public void OpenRight()
+    {
+        handClosedRight = false;
+        RHandAnimator.SetBool("isGrabbed", false);
+    }
+
+    public void CloseLeft()
+    {
+        handClosedLeft = true;
+        LHandAnimator.SetBool("isGrabbed", true);
+    }
+
+    public void OpenLeft()
+    {
+        handClosedLeft = false;
+        LHandAnimator.SetBool("isGrabbed", false);
+    }
+
     private void OnEnable()
     {
-        actionReference.action.Enable();
+        LSideTrigger.action.Enable();
+        RSideTrigger.action.Enable();
     }
 
     private void OnDisable()
     {
-        actionReference.action.Disable();
+        LSideTrigger.action.Disable();
+        RSideTrigger.action.Disable();
     }
 
 
