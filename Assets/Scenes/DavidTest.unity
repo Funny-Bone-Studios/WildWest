@@ -973,18 +973,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbb15b7a65944b84d80ebb87af4f3488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  waves:
+  - spawnables:
+    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+      spawnChance: 1
+      tag: 0
+    enemiesToSpawn: 7
+  - spawnables:
+    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+      spawnChance: 1
+      tag: 0
+    enemiesToSpawn: 14
+  - spawnables:
+    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+      spawnChance: 1
+      tag: 0
+    enemiesToSpawn: 21
+  - spawnables:
+    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+      spawnChance: 1
+      tag: 0
+    enemiesToSpawn: 28
+  - spawnables:
+    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+      spawnChance: 1
+      tag: 0
+    enemiesToSpawn: 35
   spawnLocations:
   - {fileID: 1598215464}
   - {fileID: 746006013}
   - {fileID: 1785753434}
   - {fileID: 1624813883}
   - {fileID: 2106304091}
-  enemyPrefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
-  player: {fileID: 0}
   spawnedIn: 0
-  remainingEnemies: 7
-  remainingInterval: 7
-  waveNum: 1
+  RemainingEnemies: 0
+  waveNum: 0
   nextWave: 0
 --- !u!4 &1086911686
 Transform:
