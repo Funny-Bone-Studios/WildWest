@@ -152,8 +152,12 @@ public class Enemy : MonoBehaviour
             currentState = State.Chasing;
             return;
         }
-        
-        transform.LookAt(Player.Instance.transform);
+
+
+        Vector3 lookDirectionPlayer = (Player.Instance.transform.position - transform.position).normalized;
+        lookDirectionPlayer.y = 0;
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.LookRotation(lookDirectionPlayer), Time.deltaTime * 3f);
+        //transform.LookAt(Player.Instance.transform);
 
         if (!(Time.time > nextAttackTime)) return;
 
