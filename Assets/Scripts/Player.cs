@@ -8,9 +8,22 @@ using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour
 {
+    public static Player Instance { get; private set; } 
     [SerializeField] private int health;
-    
-     public int Health
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            Instance = this;
+        }
+    }
+
+    public int Health
     {
         get => health;
 

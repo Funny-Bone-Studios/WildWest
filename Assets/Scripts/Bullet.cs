@@ -1,19 +1,22 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+
+    [SerializeField] private float bulletSpeed;
+    private Rigidbody rb;
+
+    private void Awake()
     {
-        
+        rb = GetComponent<Rigidbody>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-
+        rb.velocity = gameObject.transform.forward * bulletSpeed;
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -26,6 +29,7 @@ public class Bullet : MonoBehaviour
 
                 var enemyInstance = collision.gameObject.GetComponent<Enemy>();
                 enemyInstance.TakeDamage(enemyInstance.gameObject);
+                enemyInstance.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
             }
         }
         if (!collision.gameObject.CompareTag("Weapon"))
