@@ -146,6 +146,13 @@ public class Enemy : MonoBehaviour
 
     private void Attack()
     {
+
+        if (Vector3.Distance(transform.position, Player.Instance.transform.position) > attackDistance)
+        {
+            currentState = State.Chasing;
+            return;
+        }
+        
         transform.LookAt(Player.Instance.transform);
 
         if (!(Time.time > nextAttackTime)) return;
