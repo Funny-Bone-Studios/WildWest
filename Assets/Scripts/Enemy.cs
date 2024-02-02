@@ -21,6 +21,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float chaseStopDistance;
     [SerializeField] private int attackDistance;
     [SerializeField] private float attackRate;
+    [SerializeField] private LayerMask playerLayer;
     private float nextAttackTime;
     
     private NavMeshAgent navAgent;
@@ -145,11 +146,27 @@ public class Enemy : MonoBehaviour
 
     private void Attack()
     {
+
+        if (Vector3.Distance(transform.position, Player.Instance.transform.position) > attackDistance)
+        {
+            currentState = State.Chasing;
+            return;
+        }
+        
         transform.LookAt(Player.Instance.transform);
 
         if (!(Time.time > nextAttackTime)) return;
+
+        RaycastHit hit;
+
+        const float offset = 0.5f;
+        var rayPosition = transform.position + new Vector3(0, offset, 0);
         
-        gun.Shoot();
+        Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
+        if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
+        {
+            gun.Shoot();
+        }
        
         nextAttackTime = Time.time + attackRate;
     }
