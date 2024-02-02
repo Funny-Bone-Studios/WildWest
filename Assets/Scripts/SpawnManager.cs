@@ -2,10 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 [Serializable]
-public class Spawnable
+public struct Spawnable
 {
     // These types are just place holder for now
     public enum EnemyType
@@ -16,17 +17,18 @@ public class Spawnable
     }
     
     
-    public GameObject Enemy;
-    [Range(0.0f, 1.0f)]
-    public float SpawnChance;
-    public EnemyType Tag;
+    public GameObject enemy;
+    [Range(0f, 1f)] public float spawnChance;
+    public EnemyType tag;
+    
 
 }
 
 [Serializable]
-public class Wave
+public struct Wave
 {
-    public List<Spawnable> Spawnables;
+    public List<Spawnable> spawnables;
+    public int enemiesToSpawn;
 }
 
 
@@ -37,19 +39,13 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private List<Wave> waves;
     
     public static SpawnManager Instance { get; private set; }
-    //public int playerHealth;
     public Transform[] spawnLocations;
-    public GameObject enemyPrefab;
-    public GameObject player;
     public int spawnedIn = 0;
-    public int remainingEnemies { get; set; } = 7;
-    public int remainingInterval = 7;
+    public int RemainingEnemies { get; set; }
     public int waveNum = 1;
     public bool nextWave;
-   // private float spawnRangeX = 30f;
-    //private float spawnRangeZ = 30f;
     private float startDelay = 1f;
-    //private float offset = 0f;
+    private bool stopSpawning;
 
     private void Awake()
     {
@@ -66,49 +62,57 @@ public class SpawnManager : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
+        RemainingEnemies = waves[waveNum].enemiesToSpawn;
         InvokeRepeating("SpawnEnemy", startDelay, Random.Range(1f, 1.6f));
     }
 
-    void SpawnEnemy()
+    private void SpawnEnemy()
     {
-        if (spawnedIn < remainingEnemies)
+        if (stopSpawning) return;
+        
+        if (spawnedIn < RemainingEnemies)
         {
             StartCoroutine(SpawnDelay());
         }
         else
         {
-            if (remainingEnemies <= 0 & nextWave == false)
+            if (!(RemainingEnemies <= 0 & nextWave == false)) return;
+            
+            nextWave = true;
+            StartCoroutine(NextWave());
+        }
+    }
+
+    private IEnumerator SpawnDelay()
+    {
+        var randomSpawn = Random.Range(0, spawnLocations.Length);
+        var spawnPosEnemy = spawnLocations[randomSpawn].transform.position;
+        yield return new WaitForSeconds(1f);
+
+        for (var i = 0; i < waves[waveNum].spawnables.Count; i++)
+        {
+            var enemyToSpawn = waves[waveNum].spawnables[i];
+            while (spawnedIn < waves[waveNum].enemiesToSpawn)
             {
-                nextWave = true;
-                StartCoroutine(NextWave());
+                if (!(Random.value <= enemyToSpawn.spawnChance)) continue;
+                var enemyPrefab = waves[waveNum].spawnables[i].enemy;
+                Instantiate(enemyPrefab, spawnPosEnemy, enemyPrefab.transform.rotation);
+                spawnedIn++;
             }
         }
     }
 
-    IEnumerator SpawnDelay()
+    private IEnumerator NextWave()
     {
-        spawnedIn++;
-        /*var randomZ = Random.Range(-spawnRangeZ, spawnRangeZ);
-        if (randomZ < 5)
-        {
-            randomZ += spawnRangeZ;
-        }*/
-        //Vector3 spawnPosEnemy = new Vector3(Random.Range(-spawnRangeX, spawnRangeX), offset, randomZ);
-        var randomSpawn = Random.Range(0, spawnLocations.Length);
-        Vector3 spawnPosEnemy = spawnLocations[randomSpawn].transform.position;
-        yield return new WaitForSeconds(1f);
-        Instantiate(enemyPrefab, spawnPosEnemy, enemyPrefab.transform.rotation);
-
-    }
-
-    IEnumerator NextWave()
-    {
-        remainingInterval += 7;
         yield return new WaitForSeconds(10);
         waveNum++;
-        remainingEnemies = remainingInterval;
+        if (waveNum > waves.Count - 1)
+        {
+            stopSpawning = true;
+        }
+        RemainingEnemies = waves[waveNum].enemiesToSpawn;
         nextWave = false;
         spawnedIn = 0;
     }
