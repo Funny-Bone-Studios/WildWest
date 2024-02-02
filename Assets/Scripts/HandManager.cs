@@ -10,8 +10,6 @@ public class HandManager : MonoBehaviour
     public Animator RHandAnimator;
     public bool handClosedLeft;
     public bool handClosedRight;
-    public bool isUsingLeft;
-    public bool isUsingRight;
 
     public InputActionReference LSideTrigger;
     public InputActionReference RSideTrigger;
