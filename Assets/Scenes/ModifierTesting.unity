@@ -871,6 +871,8 @@ MonoBehaviour:
       spawnChance: 0
       tag: 1
     enemiesToSpawn: 10
+  modifiers:
+  - {fileID: 6797754099675584550, guid: b2a7b2c755b3c0c4b9163e6487c80052, type: 3}
   spawnLocations:
   - {fileID: 1598215464}
   - {fileID: 746006013}

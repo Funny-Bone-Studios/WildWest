@@ -2,17 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WaveModifierBase : MonoBehaviour
+public abstract class WaveModifierBase : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+     public float modifierChance;
 
-    // Update is called once per frame
-    void Update()
+    public virtual void Effect(Wave wave)
     {
         
     }
+    
 }

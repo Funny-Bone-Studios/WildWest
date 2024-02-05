@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 [Serializable]
-public struct EnemyType
+public class EnemyType
 {
     // These types are just place holder for now
     public enum Tag
@@ -27,7 +27,7 @@ public struct EnemyType
 }
 
 [Serializable]
-public struct Wave
+public class Wave
 {
     public List<EnemyType> enemyTypes;
     public int enemiesToSpawn;
@@ -40,6 +40,7 @@ public class SpawnManager : MonoBehaviour
     public int RemainingEnemies;
 
     [SerializeField] private List<Wave> waves;
+    [SerializeField] private WaveModifierBase[] modifiers;
     [SerializeField] private Transform[] spawnLocations;
     [SerializeField] private float spawnRate = 1.5f;
     
@@ -109,6 +110,22 @@ public class SpawnManager : MonoBehaviour
         if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
+        }
+        else
+        {
+            TriggerModifiers();
+        }
+    }
+
+    private void TriggerModifiers()
+    {
+
+        foreach (var modifier in modifiers)
+        {
+            if (Random.value > modifier.modifierChance)
+            {
+                modifier.Effect(waves[waveNumber]);
+            }
         }
     }
 }
