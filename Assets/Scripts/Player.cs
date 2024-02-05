@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
 {
     public static Player Instance { get; private set; } 
     [SerializeField] private int health;
+    [SerializeField] private GameObject[] Hands;
 
     private void Awake()
     {
@@ -41,6 +42,11 @@ public class Player : MonoBehaviour
         {
             GameEvents.OnPlayerDied?.Invoke();
         }
+    }
+
+    public GameObject[] GetHands()
+    {
+        return Hands;
     }
 
     

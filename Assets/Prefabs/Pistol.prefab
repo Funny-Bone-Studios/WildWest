@@ -129,6 +129,7 @@ GameObject:
   - component: {fileID: 6253506072197731568}
   - component: {fileID: 3924975854963727332}
   - component: {fileID: 3644925948082019808}
+  - component: {fileID: 2207316772545965374}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Weapon
@@ -425,3 +426,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.04478788, y: 0.0309459, z: 0.0030728132}
   m_Center: {x: 0.0022484188, y: 0.00050411234, z: 0.0015364052}
+--- !u!114 &2207316772545965374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7477329025961150575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92b465c5149c15443a5a144653c76b69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canThrow: 1
+  canMelee: 0
+  velocityThrowCap: 15
+  velocityMeleeCap: 0
+  intensity: 0.004
+  duration: 2

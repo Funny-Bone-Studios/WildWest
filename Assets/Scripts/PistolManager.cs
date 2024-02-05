@@ -13,7 +13,7 @@ public class PistolManager : MonoBehaviour
         handManager = Player.Instance.GetComponent<HandManager>();
     }
 
-    public void Grabbed()
+    private void ControlHands()
     {
         foreach (Transform child in transform)
         {
@@ -28,20 +28,15 @@ public class PistolManager : MonoBehaviour
         }
     }
 
+    public void Grabbed()
+    {
+        ControlHands();
+    }
+
     public void Dropped()
     {
 
-        foreach (Transform child in transform)
-        {
-            if (child.name == "[Right Controller] Dynamic Attach")
-            {
-                handManager.OpenRight();
-            }
-            else if (child.name == "[Left Controller] Dynamic Attach")
-            {
-                handManager.OpenLeft();
-            }
-        }
+        ControlHands();
     }
 
     public void Shoot()
