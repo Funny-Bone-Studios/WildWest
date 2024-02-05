@@ -6,20 +6,22 @@ using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 [Serializable]
-public struct Spawnable
+public struct EnemyType
 {
     // These types are just place holder for now
-    public enum EnemyType
+    public enum Tag
     {
         Melee,
         MediumRange,
         LongRange,
     }
     
-    
-    public GameObject enemy;
+    public GameObject prefab;
+    /// <summary>
+    /// Percent chance is calculated as 1 - percent in decimal form. e.g to represent 80% you would set the spawn chance to 0.2 because 1 - 0.8 is 0.2
+    /// </summary>
     [Range(0f, 1f)] public float spawnChance;
-    public EnemyType tag;
+    public Tag tag;
     
 
 }
@@ -27,136 +29,86 @@ public struct Spawnable
 [Serializable]
 public struct Wave
 {
-    public List<Spawnable> spawnables;
+    public List<EnemyType> enemyTypes;
     public int enemiesToSpawn;
 }
 
 
 public class SpawnManager : MonoBehaviour
 {
-
+    public static SpawnManager Instance { get; private set; }
+    public int RemainingEnemies;
 
     [SerializeField] private List<Wave> waves;
+    [SerializeField] private Transform[] spawnLocations;
+    [SerializeField] private float spawnRate = 1.5f;
     
-    public static SpawnManager Instance { get; private set; }
-    public Transform[] spawnLocations;
-    public int spawnedIn = 0;
-    public int RemainingEnemies;
-    public int waveNum = 0;
-    public bool nextWave;
-    private float startDelay = 1f;
+    private int waveNumber;
     private bool stopSpawning;
-    [SerializeField] private float spawnRate;
-    private float nextSpawnTime;
+   
 
     private void Awake()
     {
-        // If there is an instance, and it's not me, delete myself.
-
-        if (Instance != null && Instance != this)
-        {
-            Destroy(this);
-        }
-        else
-        {
-            Instance = this;
-        }
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
     }
 
-    // Start is called before the first frame update
     private void Start()
     {
-        spawnRate = Random.Range(1f, 1.6f);
-        RemainingEnemies = waves[waveNum].enemiesToSpawn;
-        //InvokeRepeating("SpawnEnemy", startDelay, Random.Range(1f, 1.6f));
+        StartCoroutine(SpawnWave());
     }
 
     private void Update()
     {
-        if(Time.time > nextSpawnTime)
+        if (RemainingEnemies <= 0 && !stopSpawning)
         {
-            SpawnEnemy();
-            nextSpawnTime = Time.time + spawnRate;
-        }    
-    }
-
-    private void SpawnEnemy()
-    {
-        if (stopSpawning) return;
-        
-        if (spawnedIn < RemainingEnemies)
-        {
-            StartCoroutine(SpawnDelay());
-        }
-        else
-        {
-            if (!(RemainingEnemies <= 0 & nextWave == false)) return;
+            NextWave();
+            if (!stopSpawning)
+            {
+                StartCoroutine(SpawnWave());
+            }
             
-            nextWave = true;
-            StartCoroutine(NextWave());
         }
     }
 
-    private IEnumerator SpawnDelay()
+
+    private IEnumerator SpawnWave()
     {
-        Debug.Log("Why");
-        var randomSpawn = Random.Range(0, spawnLocations.Length);
-        var spawnPosEnemy = spawnLocations[randomSpawn].transform.position;
+        var currentWave = waves[waveNumber];
 
-        while (spawnedIn < waves[waveNum].enemiesToSpawn)
+        foreach (var enemyType in currentWave.enemyTypes)
         {
-            yield return new WaitForSeconds(1f);
+            // Percent chance is calculated as 1 - percent in decimal form. e.g to represent %80 you would set the spawn chance to 0.2 because 1 - 0.8 is 0.2
+            if (!(Random.value > enemyType.spawnChance)) continue;
+            
+            var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
+            Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
+            RemainingEnemies++;
 
-            // Determine the enemy type based on spawn chance
-            var selectedEnemy = GetRandomEnemyType();
+            yield return new WaitForSeconds(spawnRate);
 
-            // Check if spawn chance is successful
-            if (Random.value <= selectedEnemy.spawnChance)
-            {
-                var enemyPrefab = selectedEnemy.enemy;
-                Instantiate(enemyPrefab, spawnPosEnemy, enemyPrefab.transform.rotation);
-                spawnedIn++;
-            }
+        }
+        
+        if (RemainingEnemies != currentWave.enemiesToSpawn)
+        {
+            yield return new WaitForSeconds(spawnRate);
+            StartCoroutine(SpawnWave());
         }
     }
-
-    private Spawnable GetRandomEnemyType()
+    
+    
+    private void NextWave()
     {
-        // Calculate total spawn chance for the wave
-        float totalSpawnChance = 0f;
-        foreach (var spawnable in waves[waveNum].spawnables)
-        {
-            totalSpawnChance += spawnable.spawnChance;
-        }
-
-        // Choose a random value within the total spawn chance
-        float randomValue = Random.Range(0f, totalSpawnChance);
-
-        // Determine the enemy type based on the random value
-        float cumulativeChance = 0f;
-        foreach (var spawnable in waves[waveNum].spawnables)
-        {
-            cumulativeChance += spawnable.spawnChance;
-            if (randomValue <= cumulativeChance)
-            {
-                return spawnable;
-            }
-        }
-
-        // Default to the last enemy type if none is selected
-        return waves[waveNum].spawnables[waves[waveNum].spawnables.Count - 1];
-    }
-
-    private IEnumerator NextWave()
-    {
-        yield return new WaitForSeconds(10);
-        waveNum++;
-        if (waveNum > waves.Count - 1)
+        waveNumber++;
+        if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
         }
-        RemainingEnemies = waves[waveNum].enemiesToSpawn;
-        nextWave = false;
-        spawnedIn = 0;
     }
 }

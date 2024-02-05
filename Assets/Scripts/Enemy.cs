@@ -56,7 +56,7 @@ public class Enemy : MonoBehaviour
             health -= normalDamage;
             gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
             SpawnManager.Instance.RemainingEnemies--;
-            SpawnManager.Instance.spawnedIn--;
+            //SpawnManager.Instance.spawnedIn--;
             isDead = true;
             StartCoroutine(Death());
         }
