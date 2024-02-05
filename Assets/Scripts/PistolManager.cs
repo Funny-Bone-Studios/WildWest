@@ -7,12 +7,13 @@ public class PistolManager : MonoBehaviour
 
     public GameObject bulletShootPos;
     public GameObject bullet;
-    public LayerMask enemy;
     
     public void Shoot()
     {
-        Vector3 spawnPos = bulletShootPos.gameObject.transform.position;
-        var projectile = Instantiate(bullet, spawnPos, bullet.transform.rotation);
-        //projectile.transform.rotation = bulletShootPos.transform.localRotation;
+        Vector3 spawnPos = bulletShootPos.transform.position;
+        Quaternion spawnRot = bulletShootPos.gameObject.transform.rotation;
+        var projectile = Instantiate(bullet, spawnPos, spawnRot);
+        projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * 10f);
+        projectile.GetComponent<Bullet>().GetGun(this);
     }
 }

@@ -46,25 +46,15 @@ public class Grenade : MonoBehaviour
 
     public void Dropped()
     {
-        /*foreach (Transform child in transform)
-        {
-            /*if (child.name != "[Left Controller] Dynamic Attach" && child.name != "[Right Controller] Dynamic Attach")
-            {
-                handManager.isUsingLeft = false;
-                handManager.isUsingRight = false;
-            }
-        }*/
 
         foreach (Transform child in transform)
         {
             if (child.name == "[Right Controller] Dynamic Attach")
             {
-                //handManager.isUsingRight = true;
                 handManager.OpenRight();
             }
             else if (child.name == "[Left Controller] Dynamic Attach")
             {
-                //handManager.isUsingLeft = true;
                 handManager.OpenLeft();
             }
         }
