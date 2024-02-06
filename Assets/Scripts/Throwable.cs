@@ -59,7 +59,7 @@ public class Throwable : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Body") && GetComponent<Rigidbody>().velocity.magnitude > velocityThrowCap)
         {
-            ControlHaptics();
+            //ControlHaptics();
             Debug.Log(GetComponent<Rigidbody>().velocity.magnitude);
             var enemyScript = collision.gameObject.GetComponent<Enemy>();
             if (enemyScript != null)
