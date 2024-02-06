@@ -17,13 +17,8 @@ public class EnemyType
     }
     
     public GameObject prefab;
-    /// <summary>
-    /// Percent chance is calculated as 1 - percent in decimal form. e.g to represent 80% you would set the spawn chance to 0.2 because 1 - 0.8 is 0.2
-    /// </summary>
     [Range(0f, 1f)] public float spawnChance;
     public Tag tag;
-    
-
 }
 
 [Serializable]
@@ -67,14 +62,13 @@ public class SpawnManager : MonoBehaviour
 
     private void Update()
     {
-        if (RemainingEnemies <= 0 && !stopSpawning)
+        if (RemainingEnemies > 0 || stopSpawning) return;
+        
+        NextWave();
+        
+        if (!stopSpawning)
         {
-            NextWave();
-            if (!stopSpawning)
-            {
-                StartCoroutine(SpawnWave());
-            }
-            
+            StartCoroutine(SpawnWave());
         }
     }
 
@@ -85,7 +79,7 @@ public class SpawnManager : MonoBehaviour
 
         foreach (var enemyType in currentWave.enemyTypes)
         {
-            // Percent chance is calculated as 1 - percent in decimal form. e.g to represent %80 you would set the spawn chance to 0.2 because 1 - 0.8 is 0.2
+            enemyType.spawnChance = 1 - enemyType.spawnChance;
             if (!(Random.value > enemyType.spawnChance)) continue;
             
             var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
@@ -122,10 +116,10 @@ public class SpawnManager : MonoBehaviour
 
         foreach (var modifier in modifiers)
         {
-            if (Random.value > modifier.modifierChance)
-            {
-                modifier.Effect(waves[waveNumber]);
-            }
+            if (!(Random.value > modifier.modifierChance)) continue;
+            
+            modifier.Effect(waves[waveNumber]);
+            break;
         }
     }
 }

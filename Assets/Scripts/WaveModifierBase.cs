@@ -4,7 +4,7 @@ using UnityEngine;
 
 public abstract class WaveModifierBase : MonoBehaviour
 {
-     public float modifierChance;
+     [Range(0.0f, 1.0f)] public float modifierChance;
 
     public virtual void Effect(Wave wave)
     {
