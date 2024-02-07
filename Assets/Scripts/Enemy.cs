@@ -55,8 +55,8 @@ public class Enemy : MonoBehaviour
         {
             health -= normalDamage;
             gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
-            SpawnManager.Instance.remainingEnemies--;
-            SpawnManager.Instance.spawnedIn--;
+            SpawnManager.Instance.RemainingEnemies--;
+            //SpawnManager.Instance.spawnedIn--;
             isDead = true;
             StartCoroutine(Death());
         }
@@ -152,8 +152,12 @@ public class Enemy : MonoBehaviour
             currentState = State.Chasing;
             return;
         }
-        
-        transform.LookAt(Player.Instance.transform);
+
+
+        Vector3 lookDirectionPlayer = (Player.Instance.transform.position - transform.position).normalized;
+        lookDirectionPlayer.y = 0;
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.LookRotation(lookDirectionPlayer), Time.deltaTime * 3f);
+        //transform.LookAt(Player.Instance.transform);
 
         if (!(Time.time > nextAttackTime)) return;
 
