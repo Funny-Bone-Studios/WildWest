@@ -14,12 +14,12 @@ public class HandController : MonoBehaviour
     void Start()
     {
         handRotClosed = transform.localEulerAngles;
-        handRotClosed.z += 90;
-        transform.rotation = Quaternion.Euler(handRotClosed);
+        handRotClosed.z = 90;
+        transform.localRotation = Quaternion.Euler(handRotClosed);
 
         handRotOpen = transform.localEulerAngles;
         handRotOpen.z = 0;
-        transform.rotation = Quaternion.Euler(handRotOpen);
+        transform.localRotation = Quaternion.Euler(handRotOpen);
 
         handManager = Player.Instance.GetComponent<HandManager>();
     }
@@ -45,13 +45,13 @@ public class HandController : MonoBehaviour
     {
         if (handType == "left")
         {
-            Lhand.transform.rotation = Quaternion.Euler(handRotOpen);
+            //Lhand.transform.rotation = Quaternion.Euler(handRotOpen);
             handManager.OpenLeft();
             handType = "";
         }
         else if (handType == "right")
         {
-            Rhand.transform.rotation = Quaternion.Euler(handRotOpen);
+            //Rhand.transform.rotation = Quaternion.Euler(handRotOpen);
             handManager.OpenRight();
             handType = "";
         }
@@ -61,12 +61,12 @@ public class HandController : MonoBehaviour
     {
         if (handType == "left")
         {
-            Lhand.transform.rotation = Quaternion.Euler(handRotClosed);
+            //Lhand.transform.rotation = Quaternion.Euler(handRotClosed);
             handManager.CloseLeft();
         }
         else if (handType == "right")
         {
-            Rhand.transform.rotation = Quaternion.Euler(handRotClosed);
+            //Rhand.transform.rotation = Quaternion.Euler(handRotClosed);
             handManager.CloseRight();
         }
     }
