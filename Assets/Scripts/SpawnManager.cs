@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -32,7 +33,7 @@ public class Wave
 public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }
-    public int RemainingEnemies;
+    public int RemainingEnemies = 1;
 
     [SerializeField] private List<Wave> waves;
     [SerializeField] private WaveModifierBase[] modifiers;
@@ -41,6 +42,9 @@ public class SpawnManager : MonoBehaviour
     
     private int waveNumber;
     private bool stopSpawning;
+    private bool canAdvanceWave;
+    int loopNumber;
+    int maxIterations = 100;
    
 
     private void Awake()
@@ -63,8 +67,11 @@ public class SpawnManager : MonoBehaviour
     private void Update()
     {
         if (RemainingEnemies > 0 || stopSpawning) return;
-        
-        NextWave();
+
+        if (canAdvanceWave)
+        {
+            NextWave();
+        }
         
         if (!stopSpawning)
         {
@@ -76,24 +83,37 @@ public class SpawnManager : MonoBehaviour
     private IEnumerator SpawnWave()
     {
         var currentWave = waves[waveNumber];
-
-        foreach (var enemyType in currentWave.enemyTypes)
+        
+        while (RemainingEnemies < currentWave.enemiesToSpawn && loopNumber < maxIterations)
         {
-            enemyType.spawnChance = 1 - enemyType.spawnChance;
-            if (!(Random.value > enemyType.spawnChance)) continue;
             
+            foreach (var enemyType in currentWave.enemyTypes)
+            {
+                yield return StartCoroutine(SpawnDelay(enemyType));
+            }
+            
+            loopNumber++;
+        }
+        canAdvanceWave = true;
+    }
+
+    IEnumerator SpawnDelay(EnemyType enemyType)
+    {
+        EnemyType enemyTypeCopy = enemyType;
+        enemyTypeCopy.spawnChance = 1 - enemyTypeCopy.spawnChance;
+        //enemyType.spawnChance = 1 - enemyType.spawnChance;
+        if (Random.value > enemyTypeCopy.spawnChance)
+        {
             var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
             Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
             RemainingEnemies++;
-
-            yield return new WaitForSeconds(spawnRate);
-
         }
-        
-        if (RemainingEnemies != currentWave.enemiesToSpawn)
+
+        float elapsedTime = 0f;
+        while (elapsedTime < spawnRate)
         {
-            yield return new WaitForSeconds(spawnRate);
-            StartCoroutine(SpawnWave());
+            elapsedTime += Time.deltaTime;
+            yield return null;
         }
     }
     
@@ -113,6 +133,7 @@ public class SpawnManager : MonoBehaviour
 
     private void TriggerModifiers()
     {
+        if (modifiers == Array.Empty<WaveModifierBase>()) { return; }
 
         foreach (var modifier in modifiers)
         {
