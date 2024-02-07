@@ -357,7 +357,6 @@ MonoBehaviour:
   LHandAnimator: {fileID: 244391598831572710, guid: 7dac0592f0ea56c49b375a14ebfcc64e, type: 3}
   RHandAnimator: {fileID: 7913443855835386649, guid: 4996e59d0abbcdd4784b5f4bcfdc00bd, type: 3}
   explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
-  isGrabbed: 0
   isTicked: 0
   pin: {fileID: 8381247685073398847}
 --- !u!1 &5547942117330238332
@@ -661,7 +660,7 @@ MonoBehaviour:
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
   m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_RetainTransformParent: 0
   m_AttachPointCompatibilityMode: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []

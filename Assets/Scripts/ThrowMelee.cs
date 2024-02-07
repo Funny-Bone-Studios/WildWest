@@ -59,6 +59,7 @@ public class ThrowMelee : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Body"))
         {
+            Debug.Log("Hi");
 
             void Kill()
             {

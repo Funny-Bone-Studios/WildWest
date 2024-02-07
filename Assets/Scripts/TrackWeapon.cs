@@ -6,19 +6,12 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class XRGrabVelocityTracked : XRGrabInteractable
 {
     private Vector3 originalScale;
-    private GameObject axe;
 
     protected override void Awake()
     {
         base.Awake();
         originalScale = transform.localScale/2;
     }
-
-    private void Start()
-    {
-        axe = gameObject;
-    }
-
 
     protected override void OnSelectEntered(SelectEnterEventArgs interactor)
     {

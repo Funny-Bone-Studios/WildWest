@@ -52,11 +52,6 @@ public class Grenade : MonoBehaviour
     {
         ControlHands();
         sphereCol.enabled = true;
-        pinSphereCol.enabled = false;
-        if (isTicked)
-        {
-            StartCoroutine(WaitToParent());
-        }
     }
 
     public void Tick()
@@ -76,11 +71,5 @@ public class Grenade : MonoBehaviour
         yield return new WaitForSeconds(3f);
         pin.transform.parent = gameObject.transform;
         Destroy(gameObject);
-    }
-
-    IEnumerator WaitToParent()
-    {
-        yield return new WaitForSeconds(0.3f);
-        pin.transform.parent = null;
     }
 }
