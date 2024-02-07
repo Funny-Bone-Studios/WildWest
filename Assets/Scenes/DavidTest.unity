@@ -1213,42 +1213,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbb15b7a65944b84d80ebb87af4f3488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  RemainingEnemies: 0
   waves:
-  - spawnables:
-    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+  - enemyTypes:
+    - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
       spawnChance: 1
       tag: 0
-    enemiesToSpawn: 7
-  - spawnables:
-    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+    enemiesToSpawn: 3
+  - enemyTypes:
+    - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
       spawnChance: 1
       tag: 0
     enemiesToSpawn: 14
-  - spawnables:
-    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+  - enemyTypes:
+    - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
       spawnChance: 1
       tag: 0
     enemiesToSpawn: 21
-  - spawnables:
-    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
+  - enemyTypes:
+    - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
       spawnChance: 1
       tag: 0
     enemiesToSpawn: 28
-  - spawnables:
-    - enemy: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
-      spawnChance: 1
-      tag: 0
-    enemiesToSpawn: 35
+  modifiers: []
   spawnLocations:
   - {fileID: 1598215464}
   - {fileID: 746006013}
   - {fileID: 1785753434}
   - {fileID: 1624813883}
   - {fileID: 2106304091}
-  spawnedIn: 0
-  RemainingEnemies: 0
-  waveNum: 0
-  nextWave: 0
+  spawnRate: 1.5
+  canAdvanceWave: 0
 --- !u!4 &1086911686
 Transform:
   m_ObjectHideFlags: 0
@@ -2362,7 +2357,7 @@ Transform:
   m_GameObject: {fileID: 1896556135}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0178, y: -0.0445, z: 0}
+  m_LocalPosition: {x: -0.0643, y: -0.0094, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
