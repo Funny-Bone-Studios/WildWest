@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class Throwable : MonoBehaviour
+public class ThrowMelee : MonoBehaviour
 {
     [SerializeField] private bool canThrow;
     [SerializeField] private bool canMelee;
     [SerializeField] private float velocityThrowCap;
     [SerializeField] private float velocityMeleeCap;
+    private Rigidbody rb;
     private Vector3 velocityThrowCapVector;
     private Vector3 velocityMeleeCapVector;
     private GameObject[] Hands;
@@ -18,7 +19,7 @@ public class Throwable : MonoBehaviour
     private XRBaseController xrbcR;
 
     // VR Controller Haptics
-    [Range(0,1)]
+    [Range(0, 1)]
     public float intensity;
     public float duration;
 
@@ -26,6 +27,7 @@ public class Throwable : MonoBehaviour
     {
         velocityThrowCapVector = new Vector3(velocityThrowCap, velocityThrowCap, velocityThrowCap);
         velocityMeleeCapVector = new Vector3(velocityMeleeCap, velocityMeleeCap, velocityMeleeCap);
+        rb = GetComponent<Rigidbody>();
         Hands = Player.Instance.GetHands();
         LHand = Hands[0];
         RHand = Hands[1];
@@ -50,24 +52,35 @@ public class Throwable : MonoBehaviour
 
     public void TriggerHaptic(XRBaseController controller)
     {
-            controller.SendHapticImpulse(intensity, duration);
+        controller.SendHapticImpulse(intensity, duration);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!canThrow) return;
-
-        if (collision.gameObject.CompareTag("Body") && GetComponent<Rigidbody>().angularVelocity.magnitude > velocityMeleeCap)
+        if (collision.gameObject.CompareTag("Body"))
         {
-            ControlHaptics();
-            Debug.Log(GetComponent<Rigidbody>().velocity.magnitude);
-            var enemyScript = collision.gameObject.GetComponent<Enemy>();
-            if (enemyScript != null)
+
+            void Kill()
             {
-                var enemyInstance = collision.gameObject.GetComponent<Enemy>();
-                var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-                enemyInstance.TakeDamage(enemyInstance.gameObject);
-                enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+                ControlHaptics();
+                Debug.Log(rb.velocity.magnitude);
+                var enemyScript = collision.gameObject.GetComponent<Enemy>();
+                if (enemyScript != null)
+                {
+                    var enemyInstance = collision.gameObject.GetComponent<Enemy>();
+                    var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
+                    enemyInstance.TakeDamage(enemyInstance.gameObject);
+                    enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+                }
+            }
+
+            if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
+            {
+                Kill();
+            }
+            else if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
+            {
+                Kill();
             }
         }
     }

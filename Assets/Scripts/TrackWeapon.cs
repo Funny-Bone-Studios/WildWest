@@ -49,7 +49,5 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         {
             transform.localScale = originalScale;
         }
-        
     }
-
 }
