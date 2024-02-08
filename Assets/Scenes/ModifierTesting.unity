@@ -332,24 +332,6 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -6493913391331992944, guid: c348712bda248c246b8c49b3db54643f, type: 3}
---- !u!114 &202832372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 202832353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fda609e318c3950439dfbd3c890409d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LHandAnimator: {fileID: 0}
-  RHandAnimator: {fileID: 0}
-  handClosedLeft: 0
-  handClosedRight: 0
-  LSideTrigger: {fileID: -6131295136447488360, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  RSideTrigger: {fileID: 187161793506945269, guid: c348712bda248c246b8c49b3db54643f, type: 3}
 --- !u!114 &249133008 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8057109197082924802, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
@@ -701,6 +683,11 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1 &815667160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 298181022247511215, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+  m_PrefabInstance: {fileID: 5341219139880800397}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &847055652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1562,6 +1549,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ffd7ba7c8bb1164db1606fe924c3156, type: 3}
+--- !u!1 &1910434040 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5122125961586019613, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+  m_PrefabInstance: {fileID: 5341219139880800397}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2106304088
 GameObject:
   m_ObjectHideFlags: 0
@@ -1718,6 +1710,14 @@ PrefabInstance:
       propertyPath: Rhand
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3667915149784783051, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
+      propertyPath: Lhand
+      value: 
+      objectReference: {fileID: 1910434040}
+    - target: {fileID: 3667915149784783051, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
+      propertyPath: Rhand
+      value: 
+      objectReference: {fileID: 815667160}
     - target: {fileID: 7477329025961150575, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
       propertyPath: m_Name
       value: Pistol
@@ -1955,9 +1955,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 805052796423422320, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 202832362}
-    - targetCorrespondingSourceObject: {fileID: 805052796423422320, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 202832372}
   m_SourcePrefab: {fileID: 100100000, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
 --- !u!1001 &7111863543227341636
 PrefabInstance:

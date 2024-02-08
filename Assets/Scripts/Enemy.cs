@@ -56,16 +56,19 @@ public class Enemy : MonoBehaviour
         if (enemyInstance.CompareTag("Body") && !isDead)
         {
             health -= normalDamage;
-            gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
-            SpawnManager.Instance.RemainingEnemies--;
-            isDead = true;
-            rb.isKinematic = false;
-            StartCoroutine(Death());
         }
         else if (enemyInstance.CompareTag("CritPoint") && !isDead)
         {
             health -= critDamage;
         }
+        
+        if (health > 0) return;
+        
+        gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
+        SpawnManager.Instance.RemainingEnemies--;
+        isDead = true;
+        rb.isKinematic = false;
+        StartCoroutine(Death());
     }
 
     private IEnumerator Death()
