@@ -4,22 +4,11 @@ using UnityEngine;
 
 public class ExplosionLaunch : MonoBehaviour
 {
-    public bool explode;
-
-    // Start is called before the first frame update
     void Start()
     {
-        
+        StartCoroutine(Explode());
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (explode)
-        {
-            StartCoroutine(Explode());
-        }
-    }
 
     private void OnTriggerEnter(Collider collision)
     {
@@ -37,7 +26,6 @@ public class ExplosionLaunch : MonoBehaviour
 
     IEnumerator Explode()
     {
-        explode = false;
         yield return new WaitForSeconds(0.6f);
         Destroy(gameObject);
     }

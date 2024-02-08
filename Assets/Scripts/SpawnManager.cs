@@ -33,16 +33,16 @@ public class Wave
 public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }
-    public int RemainingEnemies = 1;
+    public int RemainingEnemies = 0;
 
     [SerializeField] private List<Wave> waves;
     [SerializeField] private WaveModifierBase[] modifiers;
     [SerializeField] private Transform[] spawnLocations;
     [SerializeField] private float spawnRate = 1.5f;
-    
+
     private int waveNumber;
     private bool stopSpawning;
-    private bool canAdvanceWave;
+    public bool canAdvanceWave;
     int loopNumber;
     int maxIterations = 100;
    
@@ -84,15 +84,13 @@ public class SpawnManager : MonoBehaviour
     {
         var currentWave = waves[waveNumber];
         
-        while (RemainingEnemies < currentWave.enemiesToSpawn && loopNumber < maxIterations)
+        while (RemainingEnemies < currentWave.enemiesToSpawn)
         {
             
             foreach (var enemyType in currentWave.enemyTypes)
             {
                 yield return StartCoroutine(SpawnDelay(enemyType));
             }
-            
-            loopNumber++;
         }
         canAdvanceWave = true;
     }
@@ -102,7 +100,7 @@ public class SpawnManager : MonoBehaviour
         EnemyType enemyTypeCopy = enemyType;
         enemyTypeCopy.spawnChance = 1 - enemyTypeCopy.spawnChance;
         //enemyType.spawnChance = 1 - enemyType.spawnChance;
-        if (Random.value > enemyTypeCopy.spawnChance)
+        if (Random.value > enemyTypeCopy.spawnChance && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
         {
             var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
             Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
@@ -121,6 +119,9 @@ public class SpawnManager : MonoBehaviour
     private void NextWave()
     {
         waveNumber++;
+        RemainingEnemies = 0;
+        canAdvanceWave = false;
+
         if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
