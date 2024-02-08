@@ -8,7 +8,7 @@ public class Bullet : MonoBehaviour
 
     [SerializeField] private float bulletSpeed;
     private Rigidbody rb;
-    private PistolManager pistolManager;
+    private GunManager gunManager;
     public bool isEnemy;
 
     private void Awake()
@@ -16,9 +16,9 @@ public class Bullet : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    public void GetGun(PistolManager gun)
+    public void GetGun(GunManager gun)
     {
-        pistolManager = gun;
+        gunManager = gun;
         rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * bulletSpeed;
     }
 
@@ -39,7 +39,7 @@ public class Bullet : MonoBehaviour
                 var enemyInstance = collision.gameObject.GetComponent<Enemy>();
                 var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
                 enemyInstance.TakeDamage(enemyInstance.gameObject);
-                enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+                //enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
             }
         }
         else if (collision.gameObject.CompareTag("Player") && isEnemy)

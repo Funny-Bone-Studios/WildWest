@@ -126,11 +126,11 @@ GameObject:
   - component: {fileID: 2526454155779637781}
   - component: {fileID: 7635998357804302362}
   - component: {fileID: 5445948031507487020}
-  - component: {fileID: 3924975854963727332}
   - component: {fileID: 3644925948082019808}
   - component: {fileID: 5612891806332044919}
   - component: {fileID: 808651930590507154}
   - component: {fileID: 3667915149784783051}
+  - component: {fileID: 6304905678471902124}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Weapon
@@ -232,20 +232,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3924975854963727332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7477329025961150575}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 951018b8bfcac5449916eca20f290c9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletShootPos: {fileID: 2948025685017377507}
-  bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
 --- !u!65 &3644925948082019808
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -314,36 +300,12 @@ MonoBehaviour:
       m_Calls: []
   m_LastSelectExited:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3924975854963727332}
-        m_TargetAssemblyTypeName: PistolManager, Assembly-CSharp
-        m_MethodName: Dropped
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3667915149784783051}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: OpenHands
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3924975854963727332}
-        m_TargetAssemblyTypeName: PistolManager, Assembly-CSharp
+      - m_Target: {fileID: 6304905678471902124}
+        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
         m_MethodName: Grabbed
         m_Mode: 1
         m_Arguments:
@@ -368,7 +330,31 @@ MonoBehaviour:
         m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3667915149784783051}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: OpenHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6304905678471902124}
+        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+        m_MethodName: Dropped
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -384,8 +370,8 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3924975854963727332}
-        m_TargetAssemblyTypeName: PistolManager, Assembly-CSharp
+      - m_Target: {fileID: 6304905678471902124}
+        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
         m_MethodName: Shoot
         m_Mode: 1
         m_Arguments:
@@ -507,3 +493,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Lhand: {fileID: 0}
   Rhand: {fileID: 0}
+--- !u!114 &6304905678471902124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7477329025961150575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08c5e6c930c42cd4db3c68ec881a006e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
+  bulletSpeed: 10
+  rapidFire: 0
+  bulletShootPos: {fileID: 2948025685017377507}

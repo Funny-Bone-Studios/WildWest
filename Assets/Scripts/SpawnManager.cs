@@ -43,8 +43,6 @@ public class SpawnManager : MonoBehaviour
     private int waveNumber;
     private bool stopSpawning;
     public bool canAdvanceWave;
-    int loopNumber;
-    int maxIterations = 100;
    
 
     private void Awake()
