@@ -23,6 +23,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float attackRate;
     [SerializeField] private LayerMask playerLayer;
     private float nextAttackTime;
+    private Rigidbody rb;
     
     private NavMeshAgent navAgent;
     private enum State
@@ -38,6 +39,7 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         navAgent = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody>();
     }
 
     private void FixedUpdate()
@@ -57,6 +59,7 @@ public class Enemy : MonoBehaviour
             gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
             SpawnManager.Instance.RemainingEnemies--;
             isDead = true;
+            rb.isKinematic = false;
             StartCoroutine(Death());
         }
         else if (enemyInstance.CompareTag("CritPoint") && !isDead)

@@ -871,7 +871,7 @@ MonoBehaviour:
     enemiesToSpawn: 7
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
-      spawnChance: 0
+      spawnChance: 1
       tag: 1
     enemiesToSpawn: 10
   modifiers: []
@@ -1201,6 +1201,11 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1 &1644124158 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5754515577011305663, guid: 4996e59d0abbcdd4784b5f4bcfdc00bd, type: 3}
+  m_PrefabInstance: {fileID: 1667040511}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1667040511
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1750,6 +1755,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 7913443855835386649, guid: 4996e59d0abbcdd4784b5f4bcfdc00bd, type: 3}
   m_PrefabInstance: {fileID: 1667040511}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1944983153 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1142930613696754321, guid: 36bc00c999cdbec448e3634b023371ed, type: 3}
+  m_PrefabInstance: {fileID: 1898886024}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2106304088
 GameObject:
   m_ObjectHideFlags: 0
@@ -1898,6 +1908,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3614909248356017169, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
+      propertyPath: Lhand
+      value: 
+      objectReference: {fileID: 1944983153}
+    - target: {fileID: 3614909248356017169, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
+      propertyPath: Rhand
+      value: 
+      objectReference: {fileID: 1644124158}
     - target: {fileID: 7477329025961150575, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
       propertyPath: m_Name
       value: Pistol

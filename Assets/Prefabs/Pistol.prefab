@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 3644925948082019808}
   - component: {fileID: 5612891806332044919}
   - component: {fileID: 808651930590507154}
+  - component: {fileID: 3614909248356017169}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Weapon
@@ -468,3 +469,17 @@ MonoBehaviour:
   velocityMeleeCap: 6
   intensity: 0.784
   duration: 0.3
+--- !u!114 &3614909248356017169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7477329025961150575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Lhand: {fileID: 0}
+  Rhand: {fileID: 0}

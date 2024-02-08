@@ -168,7 +168,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 2
-  Hands: []
+  Hands:
+  - {fileID: 4523110591553573535}
+  - {fileID: 4532192101862547346}
   <maxHealth>k__BackingField: 3
 --- !u!136 &9058373365612599252
 CapsuleCollider:
