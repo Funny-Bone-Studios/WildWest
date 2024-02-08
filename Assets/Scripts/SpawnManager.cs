@@ -97,7 +97,12 @@ public class SpawnManager : MonoBehaviour
 
     IEnumerator SpawnDelay(EnemyType enemyType)
     {
-        EnemyType enemyTypeCopy = enemyType;
+        EnemyType enemyTypeCopy = new EnemyType
+        {
+            prefab = enemyType.prefab,
+            spawnChance = enemyType.spawnChance,
+            tag = enemyType.tag
+        };
         enemyTypeCopy.spawnChance = 1 - enemyTypeCopy.spawnChance;
         //enemyType.spawnChance = 1 - enemyType.spawnChance;
         if (Random.value > enemyTypeCopy.spawnChance && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
