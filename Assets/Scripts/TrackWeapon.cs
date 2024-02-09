@@ -25,12 +25,12 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         base.OnSelectExited(interactor);
     }
 
-    public void SetParentToXRRig()
+    private void SetParentToXRRig()
     {
         transform.SetParent(interactorsSelecting[0].transform);
     }
 
-    public void SetParentToWorld()
+    private void SetParentToWorld()
     {
         transform.SetParent(null);
     }
