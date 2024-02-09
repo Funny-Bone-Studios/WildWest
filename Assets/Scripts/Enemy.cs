@@ -4,8 +4,12 @@ using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IDamageable
 {
+    public int MaxHealth { get; }
+    public int Health { get; set; }
+    
+
     private GameObject player;
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
@@ -64,7 +68,32 @@ public class Enemy : MonoBehaviour
         
         if (health > 0) return;
         
-        gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
+        gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
+        SpawnManager.Instance.RemainingEnemies--;
+        isDead = true;
+        rb.isKinematic = false;
+        StartCoroutine(Death());
+    }
+    
+    public void ReceiveDamage(int amount, Collision col, GameObject bulletRef)
+    {
+        if (!bulletRef.gameObject.CompareTag("PlayerBullet")) return;
+        
+        var normalDamage = amount;
+        var critDamage = health;
+        
+        if (col.gameObject.CompareTag("Body") && !isDead)
+        {
+            health -= normalDamage;
+        }
+        else if (col.gameObject.CompareTag("CritPoint") && !isDead)
+        {
+            health -= critDamage;
+        }
+        
+        if (health > 0) return;
+        
+        //gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
         SpawnManager.Instance.RemainingEnemies--;
         isDead = true;
         rb.isKinematic = false;
@@ -182,6 +211,7 @@ public class Enemy : MonoBehaviour
 
     #endregion
 
+    
 }
 
 

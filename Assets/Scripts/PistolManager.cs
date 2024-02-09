@@ -7,6 +7,7 @@ public class PistolManager : MonoBehaviour
     private HandManager handManager;
     public GameObject bulletShootPos;
     public GameObject bullet;
+    public BaseBulletType CurrentBulletType;
 
     void Start()
     {
@@ -41,11 +42,14 @@ public class PistolManager : MonoBehaviour
 
     public void Shoot()
     {
-        Vector3 spawnPos = bulletShootPos.transform.position;
-        Quaternion spawnRot = bulletShootPos.gameObject.transform.rotation;
+        var spawnPos = bulletShootPos.transform.position;
+        var spawnRot = bulletShootPos.gameObject.transform.rotation;
         var projectile = Instantiate(bullet, spawnPos, spawnRot);
+        var bulletRef = projectile.GetComponent<Bullet>();
+        
         projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * 10f);
-        projectile.GetComponent<Bullet>().GetGun(this);
+        bulletRef.SetGun(this);
+        bulletRef.SetBulletType(CurrentBulletType);
     }
 
 }

@@ -246,6 +246,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletShootPos: {fileID: 2948025685017377507}
   bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
+  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
 --- !u!65 &3644925948082019808
 BoxCollider:
   m_ObjectHideFlags: 0
