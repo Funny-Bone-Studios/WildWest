@@ -95,16 +95,18 @@ public class Enemy : MonoBehaviour, IDamageable
         if (health > 0) return;
         
         //gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
-        SpawnManager.Instance.RemainingEnemies--;
-        isDead = true;
-        rb.isKinematic = false;
-        StartCoroutine(Death());
+        if (!isDead)
+        {
+            isDead = true;
+            rb.isKinematic = false;
+            StartCoroutine(Death());
+        }
     }
 
     private IEnumerator Death()
     {
-
         yield return new WaitForSeconds(deathDelay);
+        SpawnManager.Instance.RemainingEnemies--;
         var drop = drops[Random.Range(0, drops.Length)];
         var offset = new Vector3(0, 8, 0);
         Instantiate(drop, transform.position + offset, drop.transform.rotation);
