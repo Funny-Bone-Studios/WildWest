@@ -4,14 +4,20 @@ using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IDamageable
 {
+    public int MaxHealth { get; }
+    public int Health { get; set; }
+    
+
     private GameObject player;
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
-    [SerializeField] private GunManager gun;
+    [SerializeField] private PistolManager gun;
+    [SerializeField] private GameObject[] drops;
+    [SerializeField, Range(0.0f, 1.0f)] private float dropsChance;
     
     //AI Vars
     [Header("AI Settings")]
@@ -50,28 +56,66 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(GameObject enemyInstance)
     {
-        var normalDamage = 1;
+        /*var normalDamage = 1;
         var critDamage = health;
 
         if (enemyInstance.CompareTag("Body") && !isDead)
         {
             health -= normalDamage;
-            gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[UnityEngine.Random.Range(0, deathSounds.Length)]);
-            SpawnManager.Instance.RemainingEnemies--;
-            isDead = true;
-            rb.isKinematic = false;
-            StartCoroutine(Death());
         }
         else if (enemyInstance.CompareTag("CritPoint") && !isDead)
         {
             health -= critDamage;
         }
+        
+        if (health > 0) return;
+        
+        gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
+        SpawnManager.Instance.RemainingEnemies--;
+        isDead = true;
+        rb.isKinematic = false;
+        StartCoroutine(Death());*/
+    }
+    
+    public void ReceiveDamage(int amount, Collision col, GameObject bulletRef)
+    {
+        if (!bulletRef.gameObject.CompareTag("PlayerBullet")) return;
+        
+        var normalDamage = amount;
+        var critDamage = health;
+        
+        if (col.gameObject.CompareTag("Body") && !isDead)
+        {
+            health -= normalDamage;
+        }
+        else if (col.gameObject.CompareTag("CritPoint") && !isDead)
+        {
+            health -= critDamage;
+        }
+        
+        if (health > 0) return;
+        
+        //gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
+        if (!isDead)
+        {
+            isDead = true;
+            rb.isKinematic = false;
+            StartCoroutine(Death());
+        }
     }
 
     private IEnumerator Death()
     {
-
         yield return new WaitForSeconds(deathDelay);
+        SpawnManager.Instance.RemainingEnemies--;
+        var drop = drops[Random.Range(0, drops.Length)];
+        var offset = new Vector3(0, 8, 0);
+        dropsChance = 1 - dropsChance;
+        if (Random.value > dropsChance)
+        {
+            Instantiate(drop, transform.position + offset, drop.transform.rotation);
+        }
+        
         Destroy(transform.root.gameObject);
     }
     
@@ -179,6 +223,7 @@ public class Enemy : MonoBehaviour
 
     #endregion
 
+    
 }
 
 
