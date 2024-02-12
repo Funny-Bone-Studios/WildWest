@@ -584,8 +584,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
+  gunMaterial: {fileID: -8274133419916619345, guid: bcf33fdfa8ae46545a6d21242c4c0a80, type: 3}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  reloadTime: 5
+  bulletsAmount: 9
   bulletSpeed: 20
-  rapidFire: 0
+  fireRate: 0.7
   bulletShootPos: {fileID: 8748616134181535030}
   bulletShootPosArray:
   - {fileID: 8748616134181535030}
