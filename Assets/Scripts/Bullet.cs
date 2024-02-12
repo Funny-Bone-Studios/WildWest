@@ -21,7 +21,7 @@ public class Bullet : MonoBehaviour
 
     public void SetGun(PistolManager gun)
     {
-        gunManager = gun;
+        pistolManager = gun;
         rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * bulletSpeed;
     }
 

@@ -1,3 +1,4 @@
+/*
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -98,3 +99,4 @@ public class PistolManager : MonoBehaviour
 
 >>>>>>>> WeaponModifiers:Assets/Scripts/Player/PistolManager.cs
 }
+*/
