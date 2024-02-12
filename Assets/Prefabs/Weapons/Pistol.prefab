@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 5612891806332044919}
   - component: {fileID: 808651930590507154}
   - component: {fileID: 3667915149784783051}
-  - component: {fileID: 6304905678471902124}
+  - component: {fileID: 7089047137176567335}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Weapon
@@ -232,21 +232,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3924975854963727332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7477329025961150575}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 951018b8bfcac5449916eca20f290c9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletShootPos: {fileID: 2948025685017377507}
-  bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
-  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
 --- !u!65 &3644925948082019808
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -319,7 +304,7 @@ MonoBehaviour:
   m_SelectEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6304905678471902124}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
         m_MethodName: Grabbed
         m_Mode: 1
@@ -358,7 +343,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6304905678471902124}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
         m_MethodName: Dropped
         m_Mode: 1
@@ -385,8 +370,8 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6304905678471902124}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+      - m_Target: {fileID: 7089047137176567335}
+        m_TargetAssemblyTypeName: PistolManager, Assembly-CSharp
         m_MethodName: Shoot
         m_Mode: 1
         m_Arguments:
@@ -508,7 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Lhand: {fileID: 0}
   Rhand: {fileID: 0}
---- !u!114 &6304905678471902124
+--- !u!114 &7089047137176567335
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -517,10 +502,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7477329025961150575}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08c5e6c930c42cd4db3c68ec881a006e, type: 3}
+  m_Script: {fileID: 11500000, guid: 234824e4e72cf6e42ad7a3457bfbb71e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
-  bulletSpeed: 10
-  rapidFire: 0
   bulletShootPos: {fileID: 2948025685017377507}
+  bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
+  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
