@@ -169,11 +169,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d16fabae5ed7ed4b8dc3811a168fc59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <MaxHealth>k__BackingField: 3
   health: 2
   Hands:
   - {fileID: 4523110591553573535}
   - {fileID: 4532192101862547346}
-  <maxHealth>k__BackingField: 3
 --- !u!136 &9058373365612599252
 CapsuleCollider:
   m_ObjectHideFlags: 0

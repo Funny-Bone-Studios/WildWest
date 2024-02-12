@@ -17,6 +17,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private bool isDead;
     [SerializeField] private PistolManager gun;
     [SerializeField] private GameObject[] drops;
+    [SerializeField, Range(0.0f, 1.0f)] private float dropsChance;
     
     //AI Vars
     [Header("AI Settings")]
@@ -109,7 +110,12 @@ public class Enemy : MonoBehaviour, IDamageable
         SpawnManager.Instance.RemainingEnemies--;
         var drop = drops[Random.Range(0, drops.Length)];
         var offset = new Vector3(0, 8, 0);
-        Instantiate(drop, transform.position + offset, drop.transform.rotation);
+        dropsChance = 1 - dropsChance;
+        if (Random.value > dropsChance)
+        {
+            Instantiate(drop, transform.position + offset, drop.transform.rotation);
+        }
+        
         Destroy(transform.root.gameObject);
     }
     
