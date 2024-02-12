@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
     [SerializeField] private PistolManager gun;
+    [SerializeField] private GameObject[] drops;
     
     //AI Vars
     [Header("AI Settings")]
@@ -54,7 +55,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void TakeDamage(GameObject enemyInstance)
     {
-        var normalDamage = 1;
+        /*var normalDamage = 1;
         var critDamage = health;
 
         if (enemyInstance.CompareTag("Body") && !isDead)
@@ -72,7 +73,7 @@ public class Enemy : MonoBehaviour, IDamageable
         SpawnManager.Instance.RemainingEnemies--;
         isDead = true;
         rb.isKinematic = false;
-        StartCoroutine(Death());
+        StartCoroutine(Death());*/
     }
     
     public void ReceiveDamage(int amount, Collision col, GameObject bulletRef)
@@ -104,6 +105,8 @@ public class Enemy : MonoBehaviour, IDamageable
     {
 
         yield return new WaitForSeconds(deathDelay);
+        var drop = drops[Random.Range(0, drops.Length)];
+        Instantiate(drop, transform.position, drop.transform.rotation);
         Destroy(transform.root.gameObject);
     }
     

@@ -51,5 +51,10 @@ public class PistolManager : MonoBehaviour
         bulletRef.SetGun(this);
         bulletRef.SetBulletType(CurrentBulletType);
     }
+    
+    public void SetBulletType(BaseBulletType bulletType)
+    {
+        CurrentBulletType = bulletType;
+    }
 
 }
