@@ -12,8 +12,19 @@ public class WeaponModifierPickup : MonoBehaviour
     private void Start()
     {
         bulletType = bulletTypesList.bulletTypes[Random.Range(0, bulletTypesList.bulletTypes.Length)];
+
+        
     }
-    
+
+    private void Update()
+    {
+        if (Physics.Raycast(transform.position, Vector3.down, out var hit, 100f, LayerMask.GetMask("Ground")))
+        {
+            var newPos = new Vector3(transform.position.x, hit.point.y + 1, transform.position.z);
+            transform.position = newPos;
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;

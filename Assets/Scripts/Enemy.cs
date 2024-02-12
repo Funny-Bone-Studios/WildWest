@@ -106,7 +106,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
         yield return new WaitForSeconds(deathDelay);
         var drop = drops[Random.Range(0, drops.Length)];
-        Instantiate(drop, transform.position, drop.transform.rotation);
+        var offset = new Vector3(0, 8, 0);
+        Instantiate(drop, transform.position + offset, drop.transform.rotation);
         Destroy(transform.root.gameObject);
     }
     
