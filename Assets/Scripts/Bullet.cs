@@ -22,7 +22,7 @@ public class Bullet : MonoBehaviour
     public void SetGun(PistolManager gun)
     {
         pistolManager = gun;
-        rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * bulletSpeed;
+        rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
     }
 
     public void SetBulletType(BaseBulletType bulletType)
@@ -39,7 +39,6 @@ public class Bullet : MonoBehaviour
     {
         var damageable = collision.gameObject.GetComponent<IDamageable>();
         bulletType.Effect(damageable, collision, gameObject);
-        //Destroy(gameObject);
     }
 
     IEnumerator DestroyBullet()

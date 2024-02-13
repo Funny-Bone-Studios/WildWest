@@ -93,6 +93,8 @@ public class Enemy : MonoBehaviour, IDamageable
             health -= critDamage;
         }
         
+        Destroy(bulletRef);
+        
         if (health > 0) return;
         
         //gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
@@ -102,6 +104,8 @@ public class Enemy : MonoBehaviour, IDamageable
             rb.isKinematic = false;
             StartCoroutine(Death());
         }
+        
+        
     }
 
     private IEnumerator Death()
