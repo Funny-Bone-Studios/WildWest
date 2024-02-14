@@ -7,32 +7,32 @@ using UnityEngine.Serialization;
 public class Bullet : MonoBehaviour
 {
 
-    [FormerlySerializedAs("bulletSpeed")] [SerializeField] private float BulletSpeed;
+    [SerializeField] private float bulletSpeed;
     private Rigidbody rb;
-    private PistolManager pistolManager;
+    private GunManager gunManager;
     [FormerlySerializedAs("isEnemy")]
     public bool isEnemyBullet;
     private BaseBulletType bulletType;
 
+    private void Start()
+    {
+        StartCoroutine(DestroyBullet());
+        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
+    }
+    
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-    public void SetGun(PistolManager gun)
+    public void SetGun(GunManager gun)
     {
-        pistolManager = gun;
-        rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
+        gunManager = gun;
     }
 
     public void SetBulletType(BaseBulletType bulletType)
     {
         this.bulletType = bulletType;
-    }
-
-    private void Start()
-    {
-        StartCoroutine(DestroyBullet());
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -43,7 +43,7 @@ public class Bullet : MonoBehaviour
 
     private IEnumerator DestroyBullet()
     {
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(5f);
         Destroy(gameObject);
     }
 

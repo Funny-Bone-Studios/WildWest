@@ -18,8 +18,9 @@ public class GunManager : MonoBehaviour
     private bool shotsSpread;
     private bool reloading;
     private bool canShoot;
-    
     private HandManager handManager;
+    
+    public BaseBulletType CurrentBulletType;
     public GameObject bulletShootPos;
     public GameObject[] bulletShootPosArray;
 
@@ -62,7 +63,7 @@ public class GunManager : MonoBehaviour
                     var projectileRb = projectile.GetComponent<Rigidbody>();
                     projectileRb.velocity = (bulletShootPosArray[i].transform.rotation * Vector3.down * bulletSpeed);
                     projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 2, ForceMode.Impulse);
-                    projectile.GetComponent<Bullet>().GetGun(this);
+                    //projectile.GetComponent<Bullet>().Get(this);
                 }
                 break;
             }
@@ -88,8 +89,12 @@ public class GunManager : MonoBehaviour
                 var spawnPos = bulletShootPos.transform.position;
                 var spawnRot = bulletShootPos.gameObject.transform.rotation;
                 var projectile = Instantiate(bullet, spawnPos, spawnRot);
-                projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * bulletSpeed);
-                projectile.GetComponent<Bullet>().GetGun(this);
+                var bulletRef = projectile.GetComponent<Bullet>();
+        
+                projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * 10f);
+                bulletRef.SetGun(this);
+                bulletRef.SetBulletType(CurrentBulletType);
+                
                 break;
             }
             case <= 0 when !reloading:
@@ -107,6 +112,11 @@ public class GunManager : MonoBehaviour
     public void StopShooting()
     {
         isRapidFiring = false;
+    }
+    
+    public void SetBulletType(BaseBulletType bulletType)
+    {
+        CurrentBulletType = bulletType;
     }
 
     private IEnumerator ControlFireRate()
