@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 5612891806332044919}
   - component: {fileID: 808651930590507154}
   - component: {fileID: 3667915149784783051}
-  - component: {fileID: 7089047137176567335}
+  - component: {fileID: 6304905678471902124}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Weapon
@@ -346,7 +346,7 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7089047137176567335}
+      - m_Target: {fileID: 7089047137176567335, guid: 00000000000000000000000000000000, type: 0}
         m_TargetAssemblyTypeName: PistolManager, Assembly-CSharp
         m_MethodName: Shoot
         m_Mode: 1
@@ -479,15 +479,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 7477329025961150575}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 234824e4e72cf6e42ad7a3457bfbb71e, type: 3}
+  m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
   gunMaterial: {fileID: -3846018093981099296, guid: 8a298544f0eead146b9294ff6f2e9955, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  reloadTime: 5
+  reloadTime: 3
   bulletsAmount: 18
-  bulletSpeed: 10
-  fireRate: 0.3
+  bulletSpeed: 3000
+  fireRate: 0.6
+  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 2948025685017377507}
   bulletShootPosArray: []

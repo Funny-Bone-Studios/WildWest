@@ -580,16 +580,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 5930732055827096432}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08c5e6c930c42cd4db3c68ec881a006e, type: 3}
+  m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
   gunMaterial: {fileID: -8274133419916619345, guid: bcf33fdfa8ae46545a6d21242c4c0a80, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  reloadTime: 5
-  bulletsAmount: 9
-  bulletSpeed: 20
+  reloadTime: 3
+  bulletsAmount: 8
+  bulletSpeed: 500
   fireRate: 0.7
+  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 8748616134181535030}
   bulletShootPosArray:
   - {fileID: 8748616134181535030}

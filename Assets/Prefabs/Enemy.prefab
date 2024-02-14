@@ -117,16 +117,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 2678416409899042885}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 234824e4e72cf6e42ad7a3457bfbb71e, type: 3}
+  m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6963952404263625798, guid: 43bbd4a6dffc6c744803a62d5a8e74e1, type: 3}
   gunMaterial: {fileID: -6478536213147159724, guid: aa9e7d243402d9d428588402a5f914c9, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   reloadTime: 3
-  bulletsAmount: 5
-  bulletSpeed: 20
-  fireRate: 0.5
+  bulletsAmount: 18
+  bulletSpeed: 500
+  fireRate: 0.6
   CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 7639819195190737609}
   bulletShootPosArray: []
@@ -221,7 +221,7 @@ MonoBehaviour:
   health: 3
   deathDelay: 4
   isDead: 0
-  gun: {fileID: 2001921843796566904}
+  gun: {fileID: 7060480835795244894}
   drops:
   - {fileID: 8717031139559231946, guid: 323a680a0ec64654e8ae2566287b9406, type: 3}
   dropsChance: 0.2
@@ -388,7 +388,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 2.8
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
