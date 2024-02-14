@@ -34,7 +34,7 @@ public class Bullet : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         var damageable = collision.gameObject.GetComponent<IDamageable>();
-        bulletType.Effect(damageable, collision, gameObject);
+        bulletType.Effect(damageable, collision.collider, gameObject);
     }
 
     private IEnumerator DestroyBullet()
