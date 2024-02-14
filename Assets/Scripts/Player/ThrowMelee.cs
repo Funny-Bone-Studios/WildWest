@@ -12,9 +12,9 @@ public class ThrowMelee : MonoBehaviour
     private Rigidbody rb;
     private Vector3 velocityThrowCapVector;
     private Vector3 velocityMeleeCapVector;
-    private GameObject[] Hands;
-    private GameObject LHand;
-    private GameObject RHand;
+    private GameObject[] hands;
+    private GameObject lHand;
+    private GameObject rHand;
     private XRBaseController xrbcL;
     private XRBaseController xrbcR;
 
@@ -23,65 +23,65 @@ public class ThrowMelee : MonoBehaviour
     public float intensity;
     public float duration;
 
-    void Start()
+    private void Start()
     {
         velocityThrowCapVector = new Vector3(velocityThrowCap, velocityThrowCap, velocityThrowCap);
         velocityMeleeCapVector = new Vector3(velocityMeleeCap, velocityMeleeCap, velocityMeleeCap);
         rb = GetComponent<Rigidbody>();
-        Hands = Player.Instance.GetHands();
-        LHand = Hands[0];
-        RHand = Hands[1];
-        xrbcL = LHand.GetComponent<XRBaseController>();
-        xrbcR = RHand.GetComponent<XRBaseController>();
+        hands = Player.Instance.GetHands();
+        lHand = hands[0];
+        rHand = hands[1];
+        xrbcL = lHand.GetComponent<XRBaseController>();
+        xrbcR = rHand.GetComponent<XRBaseController>();
     }
 
     private void ControlHaptics()
     {
         foreach (Transform child in transform)
         {
-            if (child.name == "[Right Controller] Dynamic Attach")
+            switch (child.name)
             {
-                TriggerHaptic(xrbcR);
-            }
-            else if (child.name == "[Left Controller] Dynamic Attach")
-            {
-                TriggerHaptic(xrbcL);
+                case "[Right Controller] Dynamic Attach":
+                    TriggerHaptic(xrbcR);
+                    break;
+                case "[Left Controller] Dynamic Attach":
+                    TriggerHaptic(xrbcL);
+                    break;
             }
         }
     }
 
-    public void TriggerHaptic(XRBaseController controller)
+    private void TriggerHaptic(XRBaseController controller)
     {
         controller.SendHapticImpulse(intensity, duration);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Body"))
+        if (!collision.gameObject.CompareTag("Body")) return;
+
+        if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
         {
+            Kill();
+        }
+        else if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
+        {
+            Kill();
+        }
 
-            void Kill()
-            {
-                ControlHaptics();
-                Debug.Log(rb.velocity.magnitude);
-                var enemyScript = collision.gameObject.GetComponent<Enemy>();
-                if (enemyScript != null)
-                {
-                    var enemyInstance = collision.gameObject.GetComponent<Enemy>();
-                    var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-                    enemyInstance.TakeDamage(enemyInstance.gameObject);
-                    enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
-                }
-            }
+        return;
 
-            if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
-            {
-                Kill();
-            }
-            else if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
-            {
-                Kill();
-            }
+        void Kill()
+        {
+            ControlHaptics();
+            Debug.Log(rb.velocity.magnitude);
+            var enemyScript = collision.gameObject.GetComponent<Enemy>();
+            if (enemyScript == null) return;
+            
+            var enemyInstance = collision.gameObject.GetComponent<Enemy>();
+            var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
+            enemyInstance.TakeDamage(enemyInstance.gameObject);
+            enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
         }
     }
 }

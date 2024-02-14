@@ -1,14 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Grenade : MonoBehaviour
 {
     public Animator LHandAnimator;
-    public Animator RHandAnimator;
-    public GameObject explosion;
-    public bool isTicked;
-    public GameObject pin;
+    public Animator RHandAnimator; 
+    public GameObject Explosion; 
+    public bool IsTicked; 
+    public GameObject Pin;
 
     private HandManager handManager;
     private MeshRenderer meshRend;
@@ -17,26 +18,27 @@ public class Grenade : MonoBehaviour
     private HingeJoint pinHinge;
 
 
-    void Start()
+    private void Start()
     {
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRend = GetComponent<MeshRenderer>();
         sphereCol = GetComponent<SphereCollider>();
-        pinSphereCol = pin.GetComponent<SphereCollider>();
-        pinHinge = pin.GetComponent<HingeJoint>();
+        pinSphereCol = Pin.GetComponent<SphereCollider>();
+        pinHinge = Pin.GetComponent<HingeJoint>();
     }
 
     private void ControlHands()
     {
         foreach (Transform child in transform)
         {
-            if (child.name == "[Right Controller] Dynamic Attach")
+            switch (child.name)
             {
-                handManager.CloseRight();
-            }
-            else if (child.name == "[Left Controller] Dynamic Attach")
-            {
-                handManager.CloseLeft();
+                case "[Right Controller] Dynamic Attach":
+                    handManager.CloseRight();
+                    break;
+                case "[Left Controller] Dynamic Attach":
+                    handManager.CloseLeft();
+                    break;
             }
         }
     }
@@ -58,18 +60,20 @@ public class Grenade : MonoBehaviour
     {
         ControlHands();
         Destroy(pinHinge);
-        isTicked = true;
+        IsTicked = true;
         StartCoroutine(BlowUp());
     }
 
-    IEnumerator BlowUp()
+    private IEnumerator BlowUp()
     {
         yield return new WaitForSeconds(3f);
-        Instantiate(explosion, transform.position, transform.rotation);
+        var grenadeTransform = transform;
+        Instantiate(Explosion, grenadeTransform.position, grenadeTransform.rotation);
         meshRend.enabled = false;
         sphereCol.enabled = false;
         yield return new WaitForSeconds(3f);
-        pin.transform.parent = gameObject.transform;
-        Destroy(gameObject);
+        var grenade = gameObject;
+        Pin.transform.parent = grenade.transform;
+        Destroy(grenade);
     }
 }

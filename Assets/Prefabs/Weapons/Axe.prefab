@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 636887271995234414}
   - component: {fileID: 6796915041171575633}
   - component: {fileID: 7466365481840230594}
+  - component: {fileID: 528435170229618169}
   m_Layer: 7
   m_Name: Axe
   m_TagString: Untagged
@@ -220,10 +221,34 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 528435170229618169}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: ControlHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 528435170229618169}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: OpenHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -333,9 +358,24 @@ MonoBehaviour:
   canThrow: 1
   canMelee: 1
   velocityThrowCap: 15
-  velocityMeleeCap: 6
+  velocityMeleeCap: 2
   intensity: 0.784
   duration: 0.3
+--- !u!114 &528435170229618169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5098628859373119288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Lhand: {fileID: 0}
+  Rhand: {fileID: 0}
+  canRotate: 1
 --- !u!1001 &2587562672234097686
 PrefabInstance:
   m_ObjectHideFlags: 0

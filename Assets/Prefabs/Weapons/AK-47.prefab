@@ -132,13 +132,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5651773975486609083}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0.7071068, z: 0, w: 0}
-  m_LocalPosition: {x: -0.1974, y: -0.00156, z: 0.00371}
+  m_LocalRotation: {x: -0.71149063, y: -0.7025075, z: 0.01142218, w: -0.011568238}
+  m_LocalPosition: {x: -0.1974001, y: -0.0015600111, z: 0.0037100115}
   m_LocalScale: {x: 0.0021550069, y: 0.0077025266, z: 0.0018974401}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8780647355503663615}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 90}
+  m_LocalEulerAnglesHint: {x: 1.863, y: -180, z: 90.728}
 --- !u!33 &1973730737675496607
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -363,6 +363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Lhand: {fileID: 0}
   Rhand: {fileID: 0}
+  canRotate: 0
 --- !u!114 &8228793238499808475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -376,9 +377,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6963952404263625798, guid: d410777efb14f2e4cb72e39c577eaf36, type: 3}
+  gunMaterial: {fileID: -6478536213147159724, guid: c64e420fb092c864cba6ed0e16996d35, type: 3}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  reloadTime: 5
+  bulletsAmount: 30
   bulletSpeed: 20
-  rapidFire: 1
+  fireRate: 0.2
   bulletShootPos: {fileID: 5651773975486609083}
+  bulletShootPosArray: []
 --- !u!114 &547784029978596563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,9 +451,21 @@ MonoBehaviour:
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 5795065815604813506}
         m_TargetAssemblyTypeName: HandController, Assembly-CSharp
         m_MethodName: OpenHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8228793238499808475}
+        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+        m_MethodName: StopShooting
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -550,7 +568,7 @@ MonoBehaviour:
   m_SmoothRotation: 0
   m_SmoothRotationAmount: 5
   m_TightenRotation: 0.5
-  m_ThrowOnDetach: 1
+  m_ThrowOnDetach: 0
   m_ThrowSmoothingDuration: 0.25
   m_ThrowSmoothingCurve:
     serializedVersion: 2
@@ -573,5 +591,6 @@ MonoBehaviour:
   m_RetainTransformParent: 1
   m_AttachPointCompatibilityMode: 0
   m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 0}
   m_AddDefaultGrabTransformers: 1

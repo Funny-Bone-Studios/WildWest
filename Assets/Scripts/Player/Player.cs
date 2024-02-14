@@ -31,6 +31,8 @@ public class Player : MonoBehaviour, IDamageable
         {
             GameEvents.OnPlayerDied?.Invoke();
         }
+        
+        Destroy(bulletRef);
     }
     
     private void Awake()

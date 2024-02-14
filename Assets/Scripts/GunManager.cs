@@ -3,33 +3,39 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-<<<<<<<< HEAD:Assets/Scripts/GunManager.cs
 public class GunManager : MonoBehaviour
 {
     [SerializeField] private GameObject bullet;
+    [SerializeField] private Material gunMaterial;
+    [SerializeField] private Material gunMaterialReloading;
+    [SerializeField] private float reloadTime;
+    [SerializeField] private int bulletsAmount;
     [SerializeField] private float bulletSpeed;
-    [SerializeField] private bool rapidFire;
+    [SerializeField] private float fireRate;
+    
+    private MeshRenderer meshRenderer;
+    private int initialBulletAmount;
     private bool isRapidFiring;
+    private bool shotsSpread;
+    private bool reloading;
+    private bool canShoot;
     private HandManager handManager;
-    public GameObject bulletShootPos;
-========
-public class PistolManager : MonoBehaviour
-{
-    private HandManager handManager;
-    public GameObject bulletShootPos;
-    public GameObject bullet;
+    
     public BaseBulletType CurrentBulletType;
->>>>>>>> WeaponModifiers:Assets/Scripts/Player/PistolManager.cs
+    public GameObject bulletShootPos;
+    public GameObject[] bulletShootPosArray;
 
-    void Start()
+    private void Start()
     {
         handManager = Player.Instance.GetComponent<HandManager>();
+        meshRenderer = gameObject.GetComponent<MeshRenderer>();
+        initialBulletAmount = bulletsAmount;
+        canShoot = true;
     }
 
-<<<<<<<< HEAD:Assets/Scripts/GunManager.cs
-    void Update()
+    private void Update()
     {
-        if (rapidFire && isRapidFiring)
+        if (isRapidFiring)
         {
             RapidShoot();
         }    
@@ -37,59 +43,78 @@ public class PistolManager : MonoBehaviour
 
     public void RapidShoot()
     {
+        if (reloading) return;
         isRapidFiring = true;
         Shoot();
-========
-    private void ControlHands()
+    }
+
+    public void ShotgunShoot()
     {
-        foreach (Transform child in transform)
+        
+        switch (bulletsAmount)
         {
-            if (child.name == "[Right Controller] Dynamic Attach")
+            case > 0 when !reloading && canShoot:
             {
-                handManager.CloseRight();
+                bulletsAmount--;
+                for (var i = 0; i < 9; i++)
+                {
+                    var spawnPos = bulletShootPosArray[i].transform.position;
+                    var spawnRot = bulletShootPosArray[i].gameObject.transform.rotation;
+                    var projectile = Instantiate(bullet, spawnPos, spawnRot);
+                    var projectileRb = projectile.GetComponent<Rigidbody>();
+                    projectileRb.velocity = (bulletShootPosArray[i].transform.rotation * Vector3.down * bulletSpeed);
+                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 2, ForceMode.Impulse);
+                    var bulletRef = projectile.GetComponent<Bullet>();
+                
+                    bulletRef.SetGun(this);
+                    bulletRef.SetBulletType(CurrentBulletType);
+                }
+                break;
             }
-            else if (child.name == "[Left Controller] Dynamic Attach")
-            {
-                handManager.CloseLeft();
-            }
+            case <= 0 when !reloading:
+                reloading = true;
+                StartCoroutine(Reload());
+                break;
+        }
+
+        if (canShoot)
+        {
+            StartCoroutine(ControlFireRate());
         }
     }
-
-    public void Grabbed()
-    {
-        ControlHands();
-    }
-
-    public void Dropped()
-    {
-
-        ControlHands();
->>>>>>>> WeaponModifiers:Assets/Scripts/Player/PistolManager.cs
-    }
-
+    
     public void Shoot()
     {
-<<<<<<<< HEAD:Assets/Scripts/GunManager.cs
-        Vector3 spawnPos = bulletShootPos.transform.position;
-        Quaternion spawnRot = bulletShootPos.gameObject.transform.rotation;
-        var projectile = Instantiate(bullet, spawnPos, spawnRot);
-        projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * bulletSpeed);
-        projectile.GetComponent<Bullet>().GetGun(this);
+        switch (bulletsAmount)
+        {
+            case > 0 when !reloading && canShoot:
+            {
+                bulletsAmount--;
+                var spawnPos = bulletShootPos.transform.position;
+                var spawnRot = bulletShootPos.gameObject.transform.rotation;
+                var projectile = Instantiate(bullet, spawnPos, spawnRot);
+                var bulletRef = projectile.GetComponent<Bullet>();
+                
+                bulletRef.SetGun(this);
+                bulletRef.SetBulletType(CurrentBulletType);
+                
+                break;
+            }
+            case <= 0 when !reloading:
+                reloading = true;
+                StartCoroutine(Reload());
+                break;
+        }
+
+        if (canShoot)
+        {
+            StartCoroutine(ControlFireRate());
+        }
     }
 
     public void StopShooting()
     {
         isRapidFiring = false;
-    }    
-========
-        var spawnPos = bulletShootPos.transform.position;
-        var spawnRot = bulletShootPos.gameObject.transform.rotation;
-        var projectile = Instantiate(bullet, spawnPos, spawnRot);
-        var bulletRef = projectile.GetComponent<Bullet>();
-        
-        projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * 10f);
-        bulletRef.SetGun(this);
-        bulletRef.SetBulletType(CurrentBulletType);
     }
     
     public void SetBulletType(BaseBulletType bulletType)
@@ -97,6 +122,22 @@ public class PistolManager : MonoBehaviour
         CurrentBulletType = bulletType;
     }
 
->>>>>>>> WeaponModifiers:Assets/Scripts/Player/PistolManager.cs
+    private IEnumerator ControlFireRate()
+    {
+        canShoot = false;
+        yield return new WaitForSeconds(fireRate);
+        canShoot = true;
+    }
+
+    private IEnumerator Reload()
+    {
+        var material = gunMaterialReloading;
+        meshRenderer.material = material;
+        yield return new WaitForSeconds(reloadTime);
+        material = gunMaterial;
+        meshRenderer.material = material;
+        bulletsAmount = initialBulletAmount;
+        reloading = false;
+    }
 }
 */

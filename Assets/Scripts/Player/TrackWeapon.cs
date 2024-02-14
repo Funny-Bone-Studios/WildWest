@@ -10,7 +10,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     protected override void Awake()
     {
         base.Awake();
-        originalScale = transform.localScale/2;
+        originalScale = transform.localScale;
     }
 
     protected override void OnSelectEntered(SelectEnterEventArgs interactor)
@@ -25,12 +25,12 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         base.OnSelectExited(interactor);
     }
 
-    public void SetParentToXRRig()
+    private void SetParentToXRRig()
     {
         transform.SetParent(interactorsSelecting[0].transform);
     }
 
-    public void SetParentToWorld()
+    private void SetParentToWorld()
     {
         transform.SetParent(null);
     }

@@ -9,20 +9,21 @@ public class Bullet : MonoBehaviour
 
     [SerializeField] private float bulletSpeed;
     private Rigidbody rb;
-    private PistolManager pistolManager;
+    private GunManager gunManager;
     [FormerlySerializedAs("isEnemy")]
     public bool isEnemyBullet;
     private BaseBulletType bulletType;
 
-    private void Awake()
+    private void Start()
     {
+        StartCoroutine(DestroyBullet());
         rb = GetComponent<Rigidbody>();
+        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
     }
 
-    public void SetGun(PistolManager gun)
+    public void SetGun(GunManager gun)
     {
-        pistolManager = gun;
-        rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * bulletSpeed;
+        gunManager = gun;
     }
 
     public void SetBulletType(BaseBulletType bulletType)
@@ -30,21 +31,15 @@ public class Bullet : MonoBehaviour
         this.bulletType = bulletType;
     }
 
-    private void Start()
-    {
-        StartCoroutine(DestroyBullet());
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
         var damageable = collision.gameObject.GetComponent<IDamageable>();
         bulletType.Effect(damageable, collision, gameObject);
-        //Destroy(gameObject);
     }
 
-    IEnumerator DestroyBullet()
+    private IEnumerator DestroyBullet()
     {
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(5f);
         Destroy(gameObject);
     }
 

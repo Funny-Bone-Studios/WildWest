@@ -48,7 +48,7 @@ public class PistolManager : MonoBehaviour
         var bulletRef = projectile.GetComponent<Bullet>();
         
         projectile.GetComponent<Rigidbody>().velocity = (bulletShootPos.transform.rotation * Vector3.down * 10f);
-        bulletRef.SetGun(this);
+        //bulletRef.SetGun(this);
         bulletRef.SetBulletType(CurrentBulletType);
     }
     

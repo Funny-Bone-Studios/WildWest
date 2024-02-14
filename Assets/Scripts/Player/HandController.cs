@@ -1,26 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class HandController : MonoBehaviour
-{
-    [SerializeField] private GameObject Lhand;
+{ 
+    [SerializeField] private GameObject Lhand; 
     [SerializeField] private GameObject Rhand;
+    [SerializeField] private bool canRotate;
     private Vector3 handRotClosed;
     private Vector3 handRotOpen;
     private HandManager handManager;
     private string handType = "";
 
-    void Start()
+    private void Start()
     {
-        handRotClosed = transform.localEulerAngles;
-        handRotClosed.z = 90;
-        transform.localRotation = Quaternion.Euler(handRotClosed);
-
-        handRotOpen = transform.localEulerAngles;
-        handRotOpen.z = 0;
-        transform.localRotation = Quaternion.Euler(handRotOpen);
-
         handManager = Player.Instance.GetComponent<HandManager>();
     }
 
@@ -28,46 +22,76 @@ public class HandController : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
-            if (child.name == "[Right Controller] Dynamic Attach")
+            handType = child.name switch
             {
-                handType = "right";
-            }
-            else if (child.name == "[Left Controller] Dynamic Attach")
-            {
-                handType = "left";
-            }
+                "[Right Controller] Dynamic Attach" => "right",
+                "[Left Controller] Dynamic Attach" => "left",
+                _ => handType
+            };
         }
 
         CloseHands();
     }
-
+    
+    
     public void OpenHands()
     {
-        if (handType == "left")
+        switch (handType)
         {
-            //Lhand.transform.rotation = Quaternion.Euler(handRotOpen);
-            handManager.OpenLeft();
-            handType = "";
-        }
-        else if (handType == "right")
-        {
-            //Rhand.transform.rotation = Quaternion.Euler(handRotOpen);
-            handManager.OpenRight();
-            handType = "";
+            case "left":
+
+                if (canRotate)
+                {
+                    handRotOpen = Lhand.transform.localEulerAngles;
+                    handRotOpen.z = 0;
+                    Lhand.transform.localRotation = Quaternion.Euler(handRotOpen);
+                }
+
+                
+                handManager.OpenLeft();
+                handType = "";
+                break;
+            case "right":
+
+                if (canRotate)
+                {
+                    handRotOpen = Rhand.transform.localEulerAngles;
+                    handRotOpen.z = 0;
+                    Rhand.transform.localRotation = Quaternion.Euler(handRotOpen);   
+                }
+                
+                handManager.OpenRight();
+                handType = "";
+                break;
         }
     }
 
     private void CloseHands()
     {
-        if (handType == "left")
+        switch (handType)
         {
-            //Lhand.transform.rotation = Quaternion.Euler(handRotClosed);
-            handManager.CloseLeft();
-        }
-        else if (handType == "right")
-        {
-            //Rhand.transform.rotation = Quaternion.Euler(handRotClosed);
-            handManager.CloseRight();
+            case "left":
+                
+                if (canRotate)
+                {
+                    handRotClosed = Lhand.transform.localEulerAngles;
+                    handRotClosed.z = 90;
+                    Lhand.transform.localRotation = Quaternion.Euler(handRotClosed);
+                }
+                
+                handManager.CloseLeft();
+                break;
+            case "right":
+                
+                if (canRotate)
+                {
+                    handRotClosed = Rhand.transform.localEulerAngles;
+                    handRotClosed.z = 90;
+                    Rhand.transform.localRotation = Quaternion.Euler(handRotClosed);
+                }
+
+                handManager.CloseRight();
+                break;
         }
     }
 }
