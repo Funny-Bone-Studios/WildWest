@@ -276,8 +276,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LHandAnimator: {fileID: 4559062817391543036}
   RHandAnimator: {fileID: 2750938650315737865}
-  handClosedLeft: 0
-  handClosedRight: 0
+  HandClosedLeft: 0
+  HandClosedRight: 0
   LSideTrigger: {fileID: -6131295136447488360, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   RSideTrigger: {fileID: 187161793506945269, guid: c348712bda248c246b8c49b3db54643f, type: 3}
 --- !u!1 &2946630645605121293
@@ -1605,7 +1605,7 @@ GameObject:
   - component: {fileID: 8457230549062151951}
   - component: {fileID: 5532852553485369255}
   - component: {fileID: 4626046168417312100}
-  - component: {fileID: 5365123567941785850}
+  - component: {fileID: 6255300765459951463}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1731,7 +1731,7 @@ MonoBehaviour:
     mipBias: 0
     varianceClampScale: 0.9
     contrastAdaptiveSharpening: 0
---- !u!114 &5365123567941785850
+--- !u!114 &6255300765459951463
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

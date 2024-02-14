@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 6506856166217839107}
   - component: {fileID: 457528894933296236}
   - component: {fileID: 2733972020319752902}
+  - component: {fileID: 1543449125170628442}
   m_Layer: 7
   m_Name: Grenade
   m_TagString: Untagged
@@ -212,12 +213,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1543449125170628442}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: ControlHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2733972020319752902}
         m_TargetAssemblyTypeName: Grenade, Assembly-CSharp
         m_MethodName: Dropped
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1543449125170628442}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: OpenHands
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -356,9 +381,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LHandAnimator: {fileID: 244391598831572710, guid: 7dac0592f0ea56c49b375a14ebfcc64e, type: 3}
   RHandAnimator: {fileID: 7913443855835386649, guid: 4996e59d0abbcdd4784b5f4bcfdc00bd, type: 3}
-  explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
-  isTicked: 0
-  pin: {fileID: 8381247685073398847}
+  Explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
+  IsTicked: 0
+  Pin: {fileID: 8381247685073398847}
+--- !u!114 &1543449125170628442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3226785367825041053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Lhand: {fileID: 0}
+  Rhand: {fileID: 0}
+  canRotate: 0
 --- !u!1 &5547942117330238332
 GameObject:
   m_ObjectHideFlags: 0

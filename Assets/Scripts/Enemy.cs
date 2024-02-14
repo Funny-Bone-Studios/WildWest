@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
-    [SerializeField] private PistolManager gun;
+    [SerializeField] private GunManager gun;
     [SerializeField] private GameObject[] drops;
     [SerializeField, Range(0.0f, 1.0f)] private float dropsChance;
     
@@ -93,15 +93,19 @@ public class Enemy : MonoBehaviour, IDamageable
             health -= critDamage;
         }
         
+        Destroy(bulletRef);
+        
         if (health > 0) return;
         
-        //gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
         if (!isDead)
         {
+            gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
             isDead = true;
             rb.isKinematic = false;
             StartCoroutine(Death());
         }
+        
+        
     }
 
     private IEnumerator Death()
