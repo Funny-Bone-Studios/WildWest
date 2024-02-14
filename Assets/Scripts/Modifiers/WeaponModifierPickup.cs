@@ -25,8 +25,8 @@ public class WeaponModifierPickup : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         
-        var pistolManager = other.GetComponentInChildren<PistolManager>();
-        pistolManager.SetBulletType(bulletType);
+        var gunManager = other.GetComponentInChildren<GunManager>();
+        gunManager.SetBulletType(bulletType);
         Destroy(gameObject);
     }
 }
