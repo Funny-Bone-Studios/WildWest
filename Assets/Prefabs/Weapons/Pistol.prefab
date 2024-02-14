@@ -148,7 +148,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.056253, y: 2.4915, z: 4}
-  m_LocalScale: {x: 9, y: 9, z: 17.81}
+  m_LocalScale: {x: 3.9178362, y: 3.9178362, z: 7.752962}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1596140499093362986}
@@ -346,8 +346,8 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7089047137176567335, guid: 00000000000000000000000000000000, type: 0}
-        m_TargetAssemblyTypeName: PistolManager, Assembly-CSharp
+      - m_Target: {fileID: 6304905678471902124}
+        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
         m_MethodName: Shoot
         m_Mode: 1
         m_Arguments:
