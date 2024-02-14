@@ -9,18 +9,25 @@ public class Bullet : MonoBehaviour
 
     [FormerlySerializedAs("bulletSpeed")] [SerializeField] private float BulletSpeed;
     private Rigidbody rb;
-    private GunManager gunManager;
-    [FormerlySerializedAs("isEnemy")] public bool IsEnemy;
+    private PistolManager pistolManager;
+    [FormerlySerializedAs("isEnemy")]
+    public bool isEnemyBullet;
+    private BaseBulletType bulletType;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-    public void GetGun(GunManager gun)
+    public void SetGun(PistolManager gun)
     {
-        gunManager = gun;
-        rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * BulletSpeed;
+        pistolManager = gun;
+        rb.velocity = gun.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
+    }
+
+    public void SetBulletType(BaseBulletType bulletType)
+    {
+        this.bulletType = bulletType;
     }
 
     private void Start()
@@ -30,33 +37,8 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-
-        if (collision.gameObject.CompareTag("Body") && !IsEnemy)
-        {
-            var enemyScript = collision.gameObject.GetComponent<Enemy>();
-            if (enemyScript != null)
-            {
-
-                var enemyInstance = collision.gameObject.GetComponent<Enemy>();
-                var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-                enemyInstance.TakeDamage(enemyInstance.gameObject);
-                //enemyRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
-            }
-        }
-        else if (collision.gameObject.CompareTag("Player") && IsEnemy)
-        {
-            Debug.Log("Ouch!");
-            Destroy(gameObject);
-        }
-
-        if (!collision.gameObject.CompareTag("Weapon") && !collision.gameObject.CompareTag("Player") && !IsEnemy && !collision.gameObject.CompareTag("PlayerBullet"))
-        {
-            Destroy(gameObject);
-        }
-        else if (!collision.gameObject.CompareTag("Weapon") && !collision.gameObject.CompareTag("Body") && IsEnemy && !collision.gameObject.CompareTag("EnemyBullet"))
-        {
-            Destroy(gameObject);
-        }
+        var damageable = collision.gameObject.GetComponent<IDamageable>();
+        bulletType.Effect(damageable, collision, gameObject);
     }
 
     private IEnumerator DestroyBullet()

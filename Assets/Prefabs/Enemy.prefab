@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 2678416409899042885}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.3675, y: 1.3527501, z: 0.3852501}
+  m_LocalPosition: {x: 0.3675, y: 1.0207502, z: 0.3852501}
   m_LocalScale: {x: 9.885059, y: 8.185274, z: 22.252323}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -87,6 +87,21 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8401247504613825486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2678416409899042885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951018b8bfcac5449916eca20f290c9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletShootPos: {fileID: 7639819195190737609}
+  bullet: {fileID: 6963952404263625798, guid: 43bbd4a6dffc6c744803a62d5a8e74e1, type: 3}
+  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
 --- !u!65 &8104802023434984906
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -191,8 +206,8 @@ Transform:
   m_GameObject: {fileID: 4310900110639163171}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.259707, y: -0.46725202, z: -1.2382336}
-  m_LocalScale: {x: 2.0634897, y: 2.0634897, z: 2.0634897}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7658811424138981493}
@@ -221,12 +236,15 @@ MonoBehaviour:
   health: 3
   deathDelay: 4
   isDead: 0
-  gun: {fileID: 2001921843796566904}
-  wanderRadius: 20
+  gun: {fileID: 8401247504613825486}
+  drops:
+  - {fileID: 8717031139559231946, guid: 323a680a0ec64654e8ae2566287b9406, type: 3}
+  dropsChance: 0.2
+  wanderRadius: 5
   wanderWaitTime: 5
-  chaseRange: 30
-  chaseStopDistance: 15
-  attackDistance: 15
+  chaseRange: 5
+  chaseStopDistance: 5
+  attackDistance: 5
   attackRate: 1.5
   playerLayer:
     serializedVersion: 2
@@ -250,8 +268,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.093378, y: 1.7198377, z: 0.507506}
-  m_Center: {x: -0.04668891, y: 1.1938525, z: -0.014664001}
+  m_Size: {x: 1.093378, y: 1.7601198, z: 1.0969532}
+  m_Center: {x: -0.046688914, y: 0.8712762, z: -0.02565074}
 --- !u!54 &5649907476786338115
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -276,7 +294,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 1
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!82 &3955491711672858712
@@ -408,7 +426,7 @@ GameObject:
   - component: {fileID: 7658811424138981493}
   - component: {fileID: 7822496929777939644}
   - component: {fileID: 365744238855403773}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424,7 +442,7 @@ Transform:
   m_GameObject: {fileID: 7296117623336778095}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 1.168, z: 0}
   m_LocalScale: {x: 25, y: 25, z: 25}
   m_ConstrainProportionsScale: 1
   m_Children: []
