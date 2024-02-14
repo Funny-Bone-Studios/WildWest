@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3105212863952289840}
   - component: {fileID: 8104802023434984906}
   - component: {fileID: 2001921843796566904}
-  - component: {fileID: 8401247504613825486}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Untagged
@@ -131,21 +130,6 @@ MonoBehaviour:
   CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 7639819195190737609}
   bulletShootPosArray: []
---- !u!114 &8401247504613825486
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2678416409899042885}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 951018b8bfcac5449916eca20f290c9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletShootPos: {fileID: 7639819195190737609}
-  bullet: {fileID: 6963952404263625798, guid: 43bbd4a6dffc6c744803a62d5a8e74e1, type: 3}
-  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
 --- !u!1 &2805311930037773194
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,7 +221,7 @@ MonoBehaviour:
   health: 3
   deathDelay: 4
   isDead: 0
-  gun: {fileID: 8401247504613825486}
+  gun: {fileID: 2001921843796566904}
   drops:
   - {fileID: 8717031139559231946, guid: 323a680a0ec64654e8ae2566287b9406, type: 3}
   dropsChance: 0.2

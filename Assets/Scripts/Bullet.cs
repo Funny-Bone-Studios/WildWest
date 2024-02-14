@@ -17,12 +17,8 @@ public class Bullet : MonoBehaviour
     private void Start()
     {
         StartCoroutine(DestroyBullet());
-        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
-    }
-    
-    private void Awake()
-    {
         rb = GetComponent<Rigidbody>();
+        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
     }
 
     public void SetGun(GunManager gun)
