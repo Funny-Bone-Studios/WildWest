@@ -21,7 +21,7 @@ public class Player : MonoBehaviour, IDamageable
 
         set => health = math.clamp(value, 0, MaxHealth);
     }
-    public void ReceiveDamage(int amount, Collision col, GameObject bulletRef)
+    public void ReceiveDamage(int amount, Collider col, GameObject bulletRef)
     {
         Debug.Log("player hit");
         if (!bulletRef.gameObject.CompareTag("EnemyBullet")) { return; }

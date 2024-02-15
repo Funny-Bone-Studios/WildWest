@@ -77,7 +77,7 @@ public class Enemy : MonoBehaviour, IDamageable
         StartCoroutine(Death());*/
     }
     
-    public void ReceiveDamage(int amount, Collision col, GameObject bulletRef)
+    public void ReceiveDamage(int amount, Collider col, GameObject bulletRef)
     {
         if (!bulletRef.gameObject.CompareTag("PlayerBullet")) return;
         
