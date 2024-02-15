@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 528435170229618169}
   m_Layer: 7
   m_Name: Axe
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -373,8 +373,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Lhand: {fileID: 0}
-  Rhand: {fileID: 0}
   canRotate: 1
 --- !u!1001 &2587562672234097686
 PrefabInstance:
