@@ -12,6 +12,9 @@ public class HandManager : MonoBehaviour
     [FormerlySerializedAs("handClosedLeft")] public bool HandClosedLeft;
     [FormerlySerializedAs("handClosedRight")] public bool HandClosedRight;
 
+    public GameObject Lhand; 
+    public GameObject Rhand;
+    
     public InputActionReference LSideTrigger;
     public InputActionReference RSideTrigger;
     private static readonly int IsGrabbed = Animator.StringToHash("isGrabbed");

@@ -6,8 +6,8 @@ using UnityEngine;
 public abstract class BaseBulletType : MonoBehaviour
 {
     public int damage;
-    public virtual void Effect(IDamageable damageable, Collider col, GameObject bulletRef)
+    public virtual void Effect(IDamageable damageable, Collider col, GameObject weaponRef)
     {
-        damageable?.ReceiveDamage(damage, col, bulletRef);
+        damageable?.ReceiveDamage(damage, col, weaponRef);
     }
 }

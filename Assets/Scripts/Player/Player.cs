@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour, IDamageable
@@ -21,10 +23,12 @@ public class Player : MonoBehaviour, IDamageable
 
         set => health = math.clamp(value, 0, MaxHealth);
     }
-    public void ReceiveDamage(int amount, Collider col, GameObject bulletRef)
+    public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
+        //String[] disallowedTags = {"Player", "Weapon"};
+        
+        if (!weaponRef.gameObject.CompareTag("EnemyBullet")) { return; }
         Debug.Log("player hit");
-        if (!bulletRef.gameObject.CompareTag("EnemyBullet")) { return; }
         
         Health -= amount;
         if (Health <= 0)
@@ -32,7 +36,12 @@ public class Player : MonoBehaviour, IDamageable
             GameEvents.OnPlayerDied?.Invoke();
         }
         
-        Destroy(bulletRef);
+        //Debug.Log(col.name);
+
+        /*if (!disallowedTags.Contains(col.tag))
+        {
+            Destroy(weaponRef);
+        }*/
     }
     
     private void Awake()

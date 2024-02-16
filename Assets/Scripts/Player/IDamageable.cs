@@ -11,5 +11,5 @@ public interface IDamageable
     public int MaxHealth { get; }
     public int Health { get; set; }
 
-    public void ReceiveDamage(int amount, Collider col, GameObject bulletRef = null);
+    public void ReceiveDamage(int amount, Collider col, GameObject weaponRef = null);
 }

@@ -5,8 +5,6 @@ using UnityEngine.Serialization;
 
 public class HandController : MonoBehaviour
 { 
-    [SerializeField] private GameObject Lhand; 
-    [SerializeField] private GameObject Rhand;
     [SerializeField] private bool canRotate;
     private Vector3 handRotClosed;
     private Vector3 handRotOpen;
@@ -42,9 +40,9 @@ public class HandController : MonoBehaviour
 
                 if (canRotate)
                 {
-                    handRotOpen = Lhand.transform.localEulerAngles;
+                    handRotOpen = handManager.Lhand.transform.localEulerAngles;
                     handRotOpen.z = 0;
-                    Lhand.transform.localRotation = Quaternion.Euler(handRotOpen);
+                    handManager.Lhand.transform.localRotation = Quaternion.Euler(handRotOpen);
                 }
 
                 
@@ -55,9 +53,9 @@ public class HandController : MonoBehaviour
 
                 if (canRotate)
                 {
-                    handRotOpen = Rhand.transform.localEulerAngles;
+                    handRotOpen = handManager.Rhand.transform.localEulerAngles;
                     handRotOpen.z = 0;
-                    Rhand.transform.localRotation = Quaternion.Euler(handRotOpen);   
+                    handManager.Rhand.transform.localRotation = Quaternion.Euler(handRotOpen);   
                 }
                 
                 handManager.OpenRight();
@@ -74,9 +72,9 @@ public class HandController : MonoBehaviour
                 
                 if (canRotate)
                 {
-                    handRotClosed = Lhand.transform.localEulerAngles;
+                    handRotClosed = handManager.Lhand.transform.localEulerAngles;
                     handRotClosed.z = 90;
-                    Lhand.transform.localRotation = Quaternion.Euler(handRotClosed);
+                    handManager.Lhand.transform.localRotation = Quaternion.Euler(handRotClosed);
                 }
                 
                 handManager.CloseLeft();
@@ -85,9 +83,9 @@ public class HandController : MonoBehaviour
                 
                 if (canRotate)
                 {
-                    handRotClosed = Rhand.transform.localEulerAngles;
+                    handRotClosed = handManager.Rhand.transform.localEulerAngles;
                     handRotClosed.z = 90;
-                    Rhand.transform.localRotation = Quaternion.Euler(handRotClosed);
+                    handManager.Rhand.transform.localRotation = Quaternion.Euler(handRotClosed);
                 }
 
                 handManager.CloseRight();
