@@ -14,12 +14,7 @@ public class Bullet : MonoBehaviour
     public bool isEnemyBullet;
     private BaseBulletType bulletType;
 
-    private void Start()
-    {
-        StartCoroutine(DestroyBullet());
-        rb = GetComponent<Rigidbody>();
-        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
-    }
+
 
     public void SetGun(GunManager gun)
     {
@@ -31,16 +26,14 @@ public class Bullet : MonoBehaviour
         this.bulletType = bulletType;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
         var damageable = collision.gameObject.GetComponent<IDamageable>();
-        bulletType.Effect(damageable, collision.collider, gameObject);
-    }
-
-    private IEnumerator DestroyBullet()
-    {
-        yield return new WaitForSeconds(5f);
+        bulletType.Effect(damageable, collision, gameObject);
+        collision.gameObject.GetComponent<Rigidbody>().AddExplosionForce(3, collision.transform.position, 5, 0.3f, ForceMode.Impulse);
         Destroy(gameObject);
     }
+
+    
 
 }

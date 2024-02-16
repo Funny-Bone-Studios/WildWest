@@ -52,34 +52,10 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         UpdateState();
     }
-
-
-    public void TakeDamage(GameObject enemyInstance)
-    {
-        /*var normalDamage = 1;
-        var critDamage = health;
-
-        if (enemyInstance.CompareTag("Body") && !isDead)
-        {
-            health -= normalDamage;
-        }
-        else if (enemyInstance.CompareTag("CritPoint") && !isDead)
-        {
-            health -= critDamage;
-        }
-        
-        if (health > 0) return;
-        
-        gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
-        SpawnManager.Instance.RemainingEnemies--;
-        isDead = true;
-        rb.isKinematic = false;
-        StartCoroutine(Death());*/
-    }
     
-    public void ReceiveDamage(int amount, Collider col, GameObject bulletRef)
+    public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
-        if (!bulletRef.gameObject.CompareTag("PlayerBullet")) return;
+        if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
         
         var normalDamage = amount;
         var critDamage = health;
@@ -93,7 +69,7 @@ public class Enemy : MonoBehaviour, IDamageable
             health -= critDamage;
         }
         
-        Destroy(bulletRef);
+        //Destroy(weaponRef);
         
         if (health > 0) return;
         
@@ -117,6 +93,8 @@ public class Enemy : MonoBehaviour, IDamageable
         dropsChance = 1 - dropsChance;
         if (Random.value > dropsChance)
         {
+            Debug.Log("Drop Spawned");
+            drop.SetActive(true);
             Instantiate(drop, transform.position + offset, drop.transform.rotation);
         }
         
