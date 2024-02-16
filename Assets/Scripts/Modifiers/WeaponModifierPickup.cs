@@ -29,6 +29,7 @@ public class WeaponModifierPickup : MonoBehaviour
         {
             var gunManager = (GunManager) gunManagerComponent;
             gunManager.CurrentBulletType = bulletType;
+            bulletType.OnPickup(gunManager);
         }
         
         Destroy(gameObject);

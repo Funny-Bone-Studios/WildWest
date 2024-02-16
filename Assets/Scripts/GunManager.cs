@@ -8,10 +8,10 @@ public class GunManager : MonoBehaviour
     [SerializeField] private GameObject bullet;
     [SerializeField] private Material gunMaterial;
     [SerializeField] private Material gunMaterialReloading;
-    [SerializeField] private float reloadTime;
-    [SerializeField] private int bulletsAmount;
-    [SerializeField] private float bulletSpeed;
-    [SerializeField] private float fireRate;
+    [field: SerializeField] public float reloadTime {get; set;}
+    public int bulletsAmount {get; set;}
+    public float bulletSpeed {get; set;}
+    public float fireRate {get; set;}
     
     private MeshRenderer meshRenderer;
     private int initialBulletAmount;
@@ -63,7 +63,7 @@ public class GunManager : MonoBehaviour
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
                     var projectileRb = projectile.GetComponent<Rigidbody>();
                     projectileRb.velocity = (bulletShootPosArray[i].transform.rotation * Vector3.down * bulletSpeed);
-                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 1.3f, ForceMode.Impulse);
+                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * -1f, ForceMode.Impulse);
                     var bulletRef = projectile.GetComponent<BaseBullet>();
                 
                     bulletRef.SetGun(this);

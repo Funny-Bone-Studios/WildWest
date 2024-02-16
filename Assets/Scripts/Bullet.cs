@@ -29,7 +29,7 @@ public class Bullet : MonoBehaviour
     private void OnTriggerEnter(Collider collision)
     {
         var damageable = collision.gameObject.GetComponent<IDamageable>();
-        bulletType.Effect(damageable, collision, gameObject);
+        bulletType.OnImpact(damageable, collision, gameObject);
         collision.gameObject.GetComponent<Rigidbody>().AddExplosionForce(3, collision.transform.position, 5, 0.3f, ForceMode.Impulse);
         Destroy(gameObject);
     }
