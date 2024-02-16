@@ -205,7 +205,7 @@ GameObject:
   - component: {fileID: 2842081211335089546}
   - component: {fileID: 5795065815604813506}
   - component: {fileID: 8228793238499808475}
-  - component: {fileID: 547784029978596563}
+  - component: {fileID: 6695779680779260335}
   m_Layer: 7
   m_Name: AK-47
   m_TagString: Weapon
@@ -386,7 +386,7 @@ MonoBehaviour:
   CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 5651773975486609083}
   bulletShootPosArray: []
---- !u!114 &547784029978596563
+--- !u!114 &6695779680779260335
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -395,7 +395,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6550105833420904608}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Script: {fileID: 11500000, guid: e55a65a8219c7b54c98a2fbd20d963a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
@@ -592,6 +592,5 @@ MonoBehaviour:
   m_RetainTransformParent: 1
   m_AttachPointCompatibilityMode: 0
   m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers:
-  - {fileID: 0}
+  m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
