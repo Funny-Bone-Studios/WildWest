@@ -63,8 +63,8 @@ public class GunManager : MonoBehaviour
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
                     var projectileRb = projectile.GetComponent<Rigidbody>();
                     projectileRb.velocity = (bulletShootPosArray[i].transform.rotation * Vector3.down * bulletSpeed);
-                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 2, ForceMode.Impulse);
-                    var bulletRef = projectile.GetComponent<Bullet>();
+                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 1.3f, ForceMode.Impulse);
+                    var bulletRef = projectile.GetComponent<BaseBullet>();
                 
                     bulletRef.SetGun(this);
                     bulletRef.SetBulletType(CurrentBulletType);
