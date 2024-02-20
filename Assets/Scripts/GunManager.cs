@@ -9,9 +9,9 @@ public class GunManager : MonoBehaviour
     [SerializeField] private Material gunMaterial;
     [SerializeField] private Material gunMaterialReloading;
     [field: SerializeField] public float reloadTime {get; set;}
-    public int bulletsAmount {get; set;}
-    public float bulletSpeed {get; set;}
-    public float fireRate {get; set;}
+    [field: SerializeField] public int bulletsAmount {get; set;}
+    [field: SerializeField] public float bulletSpeed {get; set;}
+    [field: SerializeField] public float fireRate {get; set;}
     
     private MeshRenderer meshRenderer;
     private int initialBulletAmount;
