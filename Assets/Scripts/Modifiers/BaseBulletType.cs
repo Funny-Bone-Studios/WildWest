@@ -3,13 +3,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public class ModifierData
+{
+    public IDamageable Damageable;
+    public Collider Col;
+    public GameObject BulletRef;
+    public GunManager CurrentGun;
+}
+
 public abstract class BaseBulletType : MonoBehaviour
 {
-    public int damage;
     public string Name;
-    public virtual void OnImpact(IDamageable damageable, Collider col, GameObject weaponRef)
+    public virtual void OnImpact(ModifierData data)
     {
-        damageable?.ReceiveDamage(damage, col, weaponRef);
+        data.Damageable?.ReceiveDamage(data.CurrentGun.damage, data.Col, data.BulletRef);
     }
     
     public virtual void OnPickup(GunManager gunManager)

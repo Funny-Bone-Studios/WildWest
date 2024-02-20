@@ -8,8 +8,8 @@ public abstract class BaseBullet : MonoBehaviour
     [SerializeField] protected float bulletSpeed;
     [SerializeField] protected float bulletDestroyTime;
     
-    protected GunManager gunManager;
-    protected BaseBulletType bulletType;
+    protected GunManager GunManager;
+    protected BaseBulletType BulletType;
     
     private void Update()
     {
@@ -29,18 +29,25 @@ public abstract class BaseBullet : MonoBehaviour
     
     public void SetGun(GunManager gun)
     {
-        gunManager = gun;
+        GunManager = gun;
     }
     
     public void SetBulletType(BaseBulletType bulletType)
     {
-        this.bulletType = bulletType;
+        BulletType = bulletType;
     }
     
     protected virtual void OnTriggerEnter(Collider collision)
     {
         var damageable = collision.gameObject.GetComponent<IDamageable>();
-        bulletType.OnImpact(damageable, collision, gameObject);
+        var modifierData = new ModifierData
+        {
+            Damageable = damageable,
+            Col = collision,
+            BulletRef = gameObject,
+            CurrentGun = GunManager,
+        };
+        BulletType.OnImpact(modifierData);
         Destroy(gameObject);
     }
     

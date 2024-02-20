@@ -8,10 +8,13 @@ public class GunManager : MonoBehaviour
     [SerializeField] private GameObject bullet;
     [SerializeField] private Material gunMaterial;
     [SerializeField] private Material gunMaterialReloading;
+    
+    [field: SerializeField] public int damage {get; set;}
     [field: SerializeField] public float reloadTime {get; set;}
     [field: SerializeField] public int bulletsAmount {get; set;}
     [field: SerializeField] public float bulletSpeed {get; set;}
     [field: SerializeField] public float fireRate {get; set;}
+    
     
     
     private MeshRenderer meshRenderer;
