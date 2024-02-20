@@ -9,11 +9,14 @@ TagManager:
   - CritPoint
   - Enemy
   - Weapon
+  - EnemyBullet
+  - PlayerBullet
+  - Melee
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
   - Enemy
@@ -21,8 +24,8 @@ TagManager:
   - Player
   - Projectile
   - Pin
-  - 
-  - 
+  - Hand
+  - PlayerProjectile
   - 
   - 
   - 

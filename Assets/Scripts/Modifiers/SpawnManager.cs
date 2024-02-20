@@ -1,0 +1,150 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
+
+[Serializable]
+public class EnemyType
+{
+    // These types are just place holder for now
+    public enum Tag
+    {
+        Melee,
+        MediumRange,
+        LongRange,
+    }
+    
+    public GameObject prefab;
+    [Range(0f, 1f)] public float spawnChance;
+    public Tag tag;
+}
+
+[Serializable]
+public class Wave
+{
+    public List<EnemyType> enemyTypes;
+    public int enemiesToSpawn;
+}
+
+
+public class SpawnManager : MonoBehaviour
+{
+    public static SpawnManager Instance { get; private set; }
+    public int RemainingEnemies = 0;
+
+    [SerializeField] private List<Wave> waves;
+    [SerializeField] private WaveModifierBase[] modifiers;
+    [SerializeField] private Transform[] spawnLocations;
+    [SerializeField] private float spawnRate = 1.5f;
+
+    private int waveNumber;
+    private bool stopSpawning;
+    public bool canAdvanceWave;
+   
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+    }
+
+    private void Start()
+    {
+        StartCoroutine(SpawnWave());
+    }
+
+    private void Update()
+    {
+        if (RemainingEnemies > 0 || stopSpawning) return;
+
+        if (canAdvanceWave)
+        {
+            NextWave();
+        }
+        
+        if (!stopSpawning)
+        {
+            StartCoroutine(SpawnWave());
+        }
+    }
+
+
+    private IEnumerator SpawnWave()
+    {
+        var currentWave = waves[waveNumber];
+        
+        while (RemainingEnemies < currentWave.enemiesToSpawn)
+        {
+            
+            foreach (var enemyType in currentWave.enemyTypes)
+            {
+                yield return StartCoroutine(SpawnDelay(enemyType));
+            }
+        }
+        canAdvanceWave = true;
+    }
+
+    IEnumerator SpawnDelay(EnemyType enemyType)
+    {
+        EnemyType enemyTypeCopy = new EnemyType
+        {
+            prefab = enemyType.prefab,
+            spawnChance = enemyType.spawnChance,
+            tag = enemyType.tag
+        };
+        enemyTypeCopy.spawnChance = 1 - enemyTypeCopy.spawnChance;
+        //enemyType.spawnChance = 1 - enemyType.spawnChance;
+        if (Random.value > enemyTypeCopy.spawnChance && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
+        {
+            var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
+            Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
+            RemainingEnemies++;
+        }
+
+        float elapsedTime = 0f;
+        while (elapsedTime < spawnRate)
+        {
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+    }
+    
+    
+    private void NextWave()
+    {
+        waveNumber++;
+        RemainingEnemies = 0;
+        canAdvanceWave = false;
+
+        if (waveNumber > waves.Count - 1)
+        {
+            stopSpawning = true;
+        }
+        else
+        {
+            TriggerModifiers();
+        }
+    }
+
+    private void TriggerModifiers()
+    {
+        if (modifiers == Array.Empty<WaveModifierBase>()) { return; }
+
+        foreach (var modifier in modifiers)
+        {
+            if (!(Random.value > modifier.modifierChance)) continue;
+            
+            modifier.Effect(waves[waveNumber]);
+            break;
+        }
+    }
+}

@@ -1,36 +1,45 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UIElements;
 
 public class Bullet : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+
+    [SerializeField] private float bulletSpeed;
+    private Rigidbody rb;
+    private GunManager gunManager;
+    [FormerlySerializedAs("isEnemy")]
+    public bool isEnemyBullet;
+    private BaseBulletType bulletType;
+
+
+    private void Update()
     {
-        
+        transform.Translate(Vector3.forward * (bulletSpeed * Time.deltaTime));
     }
 
-    // Update is called once per frame
-    void Update()
-    {
 
+    public void SetGun(GunManager gun)
+    {
+        gunManager = gun;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void SetBulletType(BaseBulletType bulletType)
     {
-        if (collision.gameObject.CompareTag("Body"))
-        {
-            var enemyScript = collision.gameObject.GetComponent<Enemy>();
-            if (enemyScript != null)
-            {
-
-                var enemyInstance = collision.gameObject.GetComponent<Enemy>();
-                enemyInstance.TakeDamage(enemyInstance.gameObject);
-            }
-        }
-        if (!collision.gameObject.CompareTag("Weapon"))
-        {
-            Destroy(gameObject);
-        }
+        this.bulletType = bulletType;
     }
+
+    private void OnTriggerEnter(Collider collision)
+    {
+        var damageable = collision.gameObject.GetComponent<IDamageable>();
+        bulletType.Effect(damageable, collision, gameObject);
+        collision.gameObject.GetComponent<Rigidbody>().AddExplosionForce(3, collision.transform.position, 5, 0.3f, ForceMode.Impulse);
+        Destroy(gameObject);
+    }
+
+    
+
 }
