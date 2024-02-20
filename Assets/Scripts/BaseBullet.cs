@@ -6,17 +6,19 @@ public abstract class BaseBullet : MonoBehaviour
 {
     
     [SerializeField] protected float bulletSpeed;
-    [SerializeField] float bulletDestroyTime;
-
-    protected Rigidbody rb;
+    [SerializeField] protected float bulletDestroyTime;
+    
     protected GunManager gunManager;
     protected BaseBulletType bulletType;
+    
+    private void Update()
+    {
+        transform.Translate(Vector3.forward * (bulletSpeed * Time.deltaTime));
+    }
     
     protected void Start()
     {
         StartCoroutine(DestroyBullet());
-        rb = GetComponent<Rigidbody>();
-        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.forward * (bulletSpeed * Time.deltaTime);
     }
 
     private IEnumerator DestroyBullet()
