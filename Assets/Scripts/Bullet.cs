@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UIElements;
 
 public class Bullet : MonoBehaviour
 {
@@ -14,6 +15,11 @@ public class Bullet : MonoBehaviour
     public bool isEnemyBullet;
     private BaseBulletType bulletType;
 
+
+    private void Update()
+    {
+        transform.Translate(Vector3.forward * (bulletSpeed * Time.deltaTime));
+    }
 
 
     public void SetGun(GunManager gun)

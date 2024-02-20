@@ -406,13 +406,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: {fileID: 7089520498743942872, guid: d5b6eb419e0fd9c4985c212d0304145e, type: 3}
+  bullet: {fileID: 1220409200578163758, guid: d5b6eb419e0fd9c4985c212d0304145e, type: 3}
   gunMaterial: {fileID: -4778022940908939834, guid: af1b75fed3f23f94e8b48eaaa57a6516, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   reloadTime: 6
   bulletsAmount: 10
-  bulletSpeed: 3000
   fireRate: 0.6
-  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
+  damageAmount: 3
+  CurrentBulletType: {fileID: 5288427443330016536, guid: 1afb815ba8a7e8f40b989888431da02e, type: 3}
   bulletShootPos: {fileID: 7875768216880033196}
   bulletShootPosArray: []

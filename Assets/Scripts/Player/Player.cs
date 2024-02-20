@@ -25,7 +25,7 @@ public class Player : MonoBehaviour, IDamageable
     }
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
-        //String[] disallowedTags = {"Player", "Weapon"};
+        String[] disallowedTags = {"Player", "Weapon"};
         
         if (!weaponRef.gameObject.CompareTag("EnemyBullet")) { return; }
         Debug.Log("player hit");
@@ -36,12 +36,12 @@ public class Player : MonoBehaviour, IDamageable
             GameEvents.OnPlayerDied?.Invoke();
         }
         
-        //Debug.Log(col.name);
+        Debug.Log(col.name);
 
-        /*if (!disallowedTags.Contains(col.tag))
+        if (!disallowedTags.Contains(col.tag))
         {
             Destroy(weaponRef);
-        }*/
+        }
     }
     
     private void Awake()
