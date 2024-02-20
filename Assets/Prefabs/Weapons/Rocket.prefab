@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7371024762846462991}
   - component: {fileID: 5410353736691607392}
   - component: {fileID: 5492216121783311570}
+  - component: {fileID: 3495645157678947580}
   m_Layer: 12
   m_Name: Rocket
   m_TagString: PlayerBullet
@@ -97,6 +98,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletSpeed: 30
   bulletDestroyTime: 5
+--- !u!114 &3495645157678947580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1220409200578163758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50eb658cdb0c009488c2f898e03373ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
 --- !u!1 &6305625643730448071
 GameObject:
   m_ObjectHideFlags: 0

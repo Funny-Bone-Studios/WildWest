@@ -44,4 +44,11 @@ public abstract class BaseBullet : MonoBehaviour
         Destroy(gameObject);
     }
     
+    protected virtual void OnCollisionEnter(Collision collision)
+    {
+        var damageable = collision.gameObject.GetComponent<IDamageable>();
+        bulletType.Effect(damageable, collision.collider, gameObject);
+        Destroy(gameObject);
+    }
+    
 }
