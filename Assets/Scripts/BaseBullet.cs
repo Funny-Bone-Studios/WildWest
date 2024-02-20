@@ -16,7 +16,7 @@ public abstract class BaseBullet : MonoBehaviour
     {
         StartCoroutine(DestroyBullet());
         rb = GetComponent<Rigidbody>();
-        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.down * (bulletSpeed * Time.deltaTime);
+        rb.velocity = gunManager.bulletShootPos.transform.rotation * Vector3.forward * (bulletSpeed * Time.deltaTime);
     }
 
     private IEnumerator DestroyBullet()
