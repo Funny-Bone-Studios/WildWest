@@ -13,6 +13,7 @@ public class GunManager : MonoBehaviour
     [field: SerializeField] public float bulletSpeed {get; set;}
     [field: SerializeField] public float fireRate {get; set;}
     
+    
     private MeshRenderer meshRenderer;
     private int initialBulletAmount;
     private bool isRapidFiring;
@@ -63,7 +64,7 @@ public class GunManager : MonoBehaviour
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
                     var projectileRb = projectile.GetComponent<Rigidbody>();
                     projectileRb.velocity = (bulletShootPosArray[i].transform.rotation * Vector3.down * bulletSpeed);
-                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * -1f, ForceMode.Impulse);
+                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 1.3f, ForceMode.Impulse);
                     var bulletRef = projectile.GetComponent<BaseBullet>();
                 
                     bulletRef.SetGun(this);
