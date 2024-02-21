@@ -12,9 +12,11 @@ public class Player : MonoBehaviour, IDamageable
 {
     public static Player Instance { get; private set; }
     [field: SerializeField] public int MaxHealth { get; private set; } = 3;
-    
+    public GunManager CurrentGun { get; set; }
+
     [SerializeField] private int health;
-    [SerializeField] private GameObject[] Hands;
+    [FormerlySerializedAs("Hands")]
+    [SerializeField] private GameObject[] hands;
     
     
     public int Health
@@ -58,6 +60,6 @@ public class Player : MonoBehaviour, IDamageable
 
     public GameObject[] GetHands()
     {
-        return Hands;
+        return hands;
     }
 }
