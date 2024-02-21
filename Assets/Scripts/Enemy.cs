@@ -17,8 +17,6 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
     [SerializeField] private GunManager gun;
-    [SerializeField] private GameObject[] drops;
-    [SerializeField, Range(0.0f, 1.0f)] private float dropsChance;
     
     //AI Vars
     [Header("AI Settings")]
@@ -89,16 +87,6 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         yield return new WaitForSeconds(deathDelay);
         SpawnManager.Instance.RemainingEnemies--;
-        var drop = drops[Random.Range(0, drops.Length)];
-        var offset = new Vector3(0, 8, 0);
-        dropsChance = 1 - dropsChance;
-        if (Random.value > dropsChance)
-        {
-            Debug.Log("Drop Spawned");
-            drop.SetActive(true);
-            Instantiate(drop, transform.position + offset, drop.transform.rotation);
-        }
-        
         GameEvents.OnEnemyKilled?.Invoke(xpValue);
         Destroy(transform.root.gameObject);
     }
