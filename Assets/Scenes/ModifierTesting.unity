@@ -804,6 +804,25 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59ba85699d7e2484a91088831e9ccb78, type: 3}
+--- !u!1 &974111834 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 771628748712364798, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
+  m_PrefabInstance: {fileID: 733859246647283322}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &974111840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974111834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b1222d4ab525f488c0a3d066f3d397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentGunModifiers: {fileID: 0}
+  uiChoices: []
 --- !u!1 &1097545054 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ab97260ef304be9468aa723e9a21f70c, type: 3}
@@ -1867,7 +1886,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 771628748712364798, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 974111840}
   m_SourcePrefab: {fileID: 100100000, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
 --- !u!1001 &926756370925464274
 PrefabInstance:
