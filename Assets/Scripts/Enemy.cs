@@ -13,6 +13,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private GameObject player;
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
+    [SerializeField] private int xpValue = 10;
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
     [SerializeField] private GunManager gun;
@@ -98,6 +99,7 @@ public class Enemy : MonoBehaviour, IDamageable
             Instantiate(drop, transform.position + offset, drop.transform.rotation);
         }
         
+        GameEvents.OnEnemyKilled?.Invoke(xpValue);
         Destroy(transform.root.gameObject);
     }
     
