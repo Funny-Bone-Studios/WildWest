@@ -23,6 +23,9 @@ public class ExplosionLaunch : MonoBehaviour
             root.GetComponent<IDamageable>().ReceiveDamage(3, collision.GetComponent<Collider>(), gameObject);
             root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
         }
+        
+        //collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+        
     }
 
     IEnumerator Explode()

@@ -15,6 +15,8 @@ public class GunManager : MonoBehaviour
     [field: SerializeField] public float bulletSpeed {get; set;}
     [field: SerializeField] public float fireRate {get; set;}
     
+    [field: SerializeField] public float spreadRate {get; set;}
+    
     
     
     private MeshRenderer meshRenderer;
@@ -24,6 +26,7 @@ public class GunManager : MonoBehaviour
     private bool reloading;
     private bool canShoot;
     private HandManager handManager;
+    private Backpack backpack;
     
     public BaseBulletType CurrentBulletType;
     public GameObject bulletShootPos;
@@ -31,6 +34,7 @@ public class GunManager : MonoBehaviour
 
     private void Start()
     {
+        backpack = Player.Instance.GetComponent<Backpack>();
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
         initialBulletAmount = bulletsAmount;
@@ -62,12 +66,10 @@ public class GunManager : MonoBehaviour
                 bulletsAmount--;
                 for (var i = 0; i < 9; i++)
                 {
+                    var randomRotation = Quaternion.Euler(Random.Range(spreadRate, -spreadRate), Random.Range(spreadRate, -spreadRate), 0);
                     var spawnPos = bulletShootPosArray[i].transform.position;
-                    var spawnRot = bulletShootPosArray[i].gameObject.transform.rotation;
+                    var spawnRot = bulletShootPosArray[i].gameObject.transform.rotation * randomRotation;
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
-                    var projectileRb = projectile.GetComponent<Rigidbody>();
-                    projectileRb.velocity = (bulletShootPosArray[i].transform.rotation * Vector3.down * bulletSpeed);
-                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 1.3f, ForceMode.Impulse);
                     var bulletRef = projectile.GetComponent<BaseBullet>();
                 
                     bulletRef.SetGun(this);
@@ -77,7 +79,10 @@ public class GunManager : MonoBehaviour
             }
             case <= 0 when !reloading:
                 reloading = true;
-                StartCoroutine(Reload());
+                var material = gunMaterialReloading;
+                meshRenderer.material = material;
+                backpack.canGrab = true;
+                //StartCoroutine(Reload());
                 break;
         }
 
@@ -106,7 +111,10 @@ public class GunManager : MonoBehaviour
             }
             case <= 0 when !reloading:
                 reloading = true;
-                StartCoroutine(Reload());
+                var material = gunMaterialReloading;
+                meshRenderer.material = material;
+                backpack.canGrab = true;
+                //StartCoroutine(Reload());
                 break;
         }
 
@@ -133,7 +141,7 @@ public class GunManager : MonoBehaviour
         canShoot = true;
     }
 
-    private IEnumerator Reload()
+    /*private IEnumerator Reload()
     {
         var material = gunMaterialReloading;
         meshRenderer.material = material;
@@ -142,5 +150,5 @@ public class GunManager : MonoBehaviour
         meshRenderer.material = material;
         bulletsAmount = initialBulletAmount;
         reloading = false;
-    }
+    }*/
 }
