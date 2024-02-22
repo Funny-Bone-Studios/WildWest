@@ -108,7 +108,6 @@ GameObject:
   - component: {fileID: 6701876417530327704}
   - component: {fileID: 6244780292253388428}
   - component: {fileID: 4541101192158080179}
-  - component: {fileID: 6137925707247728199}
   m_Layer: 7
   m_Name: Rocket Launcher
   m_TagString: Weapon
@@ -264,19 +263,7 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6137925707247728199}
-        m_TargetAssemblyTypeName: SelectBackpackWeapon, Assembly-CSharp
-        m_MethodName: SelectWeapon
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -428,21 +415,6 @@ MonoBehaviour:
   <bulletSpeed>k__BackingField: 30
   <fireRate>k__BackingField: 0.8
   <spreadRate>k__BackingField: 0
-  backpack: {fileID: 0}
   CurrentBulletType: {fileID: 5288427443330016536, guid: 1afb815ba8a7e8f40b989888431da02e, type: 3}
   bulletShootPos: {fileID: 7875768216880033196}
   bulletShootPosArray: []
---- !u!114 &6137925707247728199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8832989229724382138}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6356dee8af18cf0448ccf95945066937, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  backpack: {fileID: 0}
-  weaponPrefab: {fileID: 8832989229724382138}

@@ -10,4 +10,5 @@ public static class GameEvents
     public static UnityEvent<Animator[]> OnWeaponPickup;
     public static UnityEvent OnWeaponDrop;
     public static UnityEvent<BaseBulletType> OnBulletPickup = new UnityEvent<BaseBulletType>();
+    public static UnityEvent OnReload = new UnityEvent();
 }

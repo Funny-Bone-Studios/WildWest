@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -14,11 +15,15 @@ public class Backpack : MonoBehaviour
     {
         Instantiate(weapon, transform.position, Quaternion.identity);
     }*/
-    
-    
-    public void SelectWeapon()
+
+    private void Awake()
     {
-        weapon = gameObject;
+        GameEvents.OnReload?.AddListener(Reload);
+    }
+    
+    private void Reload()
+    {
+        canGrab = true;
     }
     
     private void OnTriggerStay(Collider collision)

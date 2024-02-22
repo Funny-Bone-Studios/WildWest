@@ -131,7 +131,6 @@ GameObject:
   - component: {fileID: 808651930590507154}
   - component: {fileID: 3667915149784783051}
   - component: {fileID: 6304905678471902124}
-  - component: {fileID: 1115396091048899179}
   m_Layer: 7
   m_Name: Pistol
   m_TagString: Weapon
@@ -317,18 +316,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1115396091048899179}
-        m_TargetAssemblyTypeName: SelectBackpackWeapon, Assembly-CSharp
-        m_MethodName: SelectWeapon
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
@@ -502,21 +489,6 @@ MonoBehaviour:
   <bulletSpeed>k__BackingField: 50
   <fireRate>k__BackingField: 0.6
   <spreadRate>k__BackingField: 0
-  backpack: {fileID: 0}
   CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 2948025685017377507}
   bulletShootPosArray: []
---- !u!114 &1115396091048899179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7477329025961150575}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6356dee8af18cf0448ccf95945066937, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  backpack: {fileID: 0}
-  weaponPrefab: {fileID: 7477329025961150575}

@@ -10,15 +10,12 @@ public class GunManager : MonoBehaviour
     [SerializeField] private Material gunMaterialReloading;
     
     [field: SerializeField] public int damage {get; set;}
-    [field: SerializeField] public float reloadTime {get; set;}
+    //[field: SerializeField] public float reloadTime {get; set;}
     [field: SerializeField] public int bulletsAmount {get; set;}
     [field: SerializeField] public float bulletSpeed {get; set;}
     [field: SerializeField] public float fireRate {get; set;}
     
     [field: SerializeField] public float spreadRate {get; set;}
-    
-    
-    public Backpack backpack;
     
     private MeshRenderer meshRenderer;
     private int initialBulletAmount;
@@ -34,6 +31,7 @@ public class GunManager : MonoBehaviour
 
     private void Start()
     {
+        
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
         initialBulletAmount = bulletsAmount;
@@ -80,14 +78,7 @@ public class GunManager : MonoBehaviour
                 reloading = true;
                 var material = gunMaterialReloading;
                 meshRenderer.material = material;
-                if (backpack != null)
-                {
-                    backpack.canGrab = true;
-                }
-                else
-                {
-                    StartCoroutine(Reload());
-                }
+                GameEvents.OnReload?.Invoke();
                 break;
         }
 
@@ -118,14 +109,7 @@ public class GunManager : MonoBehaviour
                 reloading = true;
                 var material = gunMaterialReloading;
                 meshRenderer.material = material;
-                if (backpack != null)
-                {
-                    backpack.canGrab = true;
-                }
-                else
-                {
-                    StartCoroutine(Reload());
-                }
+                GameEvents.OnReload?.Invoke();
                 break;
         }
 
@@ -152,7 +136,7 @@ public class GunManager : MonoBehaviour
         canShoot = true;
     }
 
-    private IEnumerator Reload()
+    /*private IEnumerator Reload()
     {
         var material = gunMaterialReloading;
         meshRenderer.material = material;
@@ -161,5 +145,5 @@ public class GunManager : MonoBehaviour
         meshRenderer.material = material;
         bulletsAmount = initialBulletAmount;
         reloading = false;
-    }
+    }*/
 }
