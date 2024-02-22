@@ -377,9 +377,11 @@ MonoBehaviour:
   bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   gunMaterial: {fileID: -6478536213147159724, guid: c64e420fb092c864cba6ed0e16996d35, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  reloadTime: 3
-  bulletsAmount: 26
-  fireRate: 0.3
+  <damage>k__BackingField: 1
+  <bulletsAmount>k__BackingField: 30
+  <bulletSpeed>k__BackingField: 50
+  <fireRate>k__BackingField: 0.3
+  <spreadRate>k__BackingField: 0
   CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 5651773975486609083}
   bulletShootPosArray: []
@@ -433,19 +435,7 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5795065815604813506}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: ControlHands
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
