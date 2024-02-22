@@ -133,6 +133,8 @@ public class SpawnManager : MonoBehaviour
         {
             TriggerModifiers();
         }
+        
+        GameEvents.OnNextWave?.Invoke();
     }
 
     private void TriggerModifiers()
