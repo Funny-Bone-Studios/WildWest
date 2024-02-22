@@ -11,7 +11,7 @@ public class ModifierData
     public GunManager CurrentGun;
 }
 
-public abstract class BaseBulletType : MonoBehaviour
+public abstract class BaseWeaponModifier : MonoBehaviour
 {
     public string Name;
     public virtual void OnImpact(ModifierData data)
@@ -19,7 +19,7 @@ public abstract class BaseBulletType : MonoBehaviour
         data.Damageable?.ReceiveDamage(data.CurrentGun.damage, data.Col, data.BulletRef);
     }
     
-    public virtual void OnPickup(GunManager gunManager)
+    public virtual void OnSelect(GunManager gunManager)
     {
         
     }

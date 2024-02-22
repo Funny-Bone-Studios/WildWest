@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class GunManager : MonoBehaviour
 {
@@ -25,7 +26,8 @@ public class GunManager : MonoBehaviour
     private bool canShoot;
     private HandManager handManager;
     
-    public BaseBulletType CurrentBulletType;
+    [FormerlySerializedAs("CurrentBulletType")]
+    public BaseWeaponModifier currentWeaponModifier;
     public GameObject bulletShootPos;
     public GameObject[] bulletShootPosArray;
 
@@ -70,7 +72,7 @@ public class GunManager : MonoBehaviour
                     var bulletRef = projectile.GetComponent<BaseBullet>();
                 
                     bulletRef.SetGun(this);
-                    bulletRef.SetBulletType(CurrentBulletType);
+                    bulletRef.SetBulletType(currentWeaponModifier);
                 }
                 break;
             }
@@ -101,7 +103,7 @@ public class GunManager : MonoBehaviour
                 var bulletRef = projectile.GetComponent<BaseBullet>();
                 
                 bulletRef.SetGun(this);
-                bulletRef.SetBulletType(CurrentBulletType);
+                bulletRef.SetBulletType(currentWeaponModifier);
                 
                 break;
             }
@@ -124,9 +126,9 @@ public class GunManager : MonoBehaviour
         isRapidFiring = false;
     }
     
-    public void SetBulletType(BaseBulletType bulletType)
+    public void SetBulletType(BaseWeaponModifier weaponModifier)
     {
-        CurrentBulletType = bulletType;
+        currentWeaponModifier = weaponModifier;
     }
 
     private IEnumerator ControlFireRate()

@@ -19,9 +19,9 @@ public class UIManager : MonoBehaviour
         UIPanel.SetActive(false);
     }
 
-    private void OnBulletPickup(BaseBulletType bulletType)
+    private void OnBulletPickup(BaseWeaponModifier weaponModifier)
     { 
-        var text = bulletType.GetComponent<BaseBulletType>().Name;
+        var text = weaponModifier.GetComponent<BaseWeaponModifier>().Name;
         UIPanel.GetComponentInChildren<TextMeshProUGUI>().text = text;
         StartCoroutine(ShowUI());
     }
