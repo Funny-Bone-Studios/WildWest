@@ -6,7 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class Backpack : MonoBehaviour
 {
-    public XRSimpleInteractable simpleInteractable;
+    //public XRSimpleInteractable simpleInteractable;
     public GameObject weapon;
     public bool canGrab;
 

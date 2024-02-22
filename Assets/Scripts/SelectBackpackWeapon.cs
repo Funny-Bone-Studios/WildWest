@@ -5,18 +5,12 @@ using UnityEngine;
 
 public class SelectBackpackWeapon : MonoBehaviour
 {
-    public GameObject weapon;
     public Backpack backpack;
-
-
-    private void Start()
-    {
-        backpack = Player.Instance.GetComponent<Backpack>();
-    }
-
+    public GameObject weaponPrefab;
+    
     public void SelectWeapon()
     {
-        backpack.weapon = gameObject;
+        backpack.weapon = weaponPrefab;
     }
 
 }

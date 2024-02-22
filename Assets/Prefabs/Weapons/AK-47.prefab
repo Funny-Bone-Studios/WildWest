@@ -206,6 +206,7 @@ GameObject:
   - component: {fileID: 5795065815604813506}
   - component: {fileID: 8228793238499808475}
   - component: {fileID: 6695779680779260335}
+  - component: {fileID: 5975111995762743478}
   m_Layer: 7
   m_Name: AK-47
   m_TagString: Weapon
@@ -377,9 +378,13 @@ MonoBehaviour:
   bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   gunMaterial: {fileID: -6478536213147159724, guid: c64e420fb092c864cba6ed0e16996d35, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  reloadTime: 3
-  bulletsAmount: 26
-  fireRate: 0.3
+  <damage>k__BackingField: 1
+  <reloadTime>k__BackingField: 5
+  <bulletsAmount>k__BackingField: 30
+  <bulletSpeed>k__BackingField: 50
+  <fireRate>k__BackingField: 0.3
+  <spreadRate>k__BackingField: 0
+  backpack: {fileID: 0}
   CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
   bulletShootPos: {fileID: 5651773975486609083}
   bulletShootPosArray: []
@@ -437,6 +442,18 @@ MonoBehaviour:
       - m_Target: {fileID: 5795065815604813506}
         m_TargetAssemblyTypeName: HandController, Assembly-CSharp
         m_MethodName: ControlHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 5975111995762743478}
+        m_TargetAssemblyTypeName: SelectBackpackWeapon, Assembly-CSharp
+        m_MethodName: SelectWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -591,3 +608,17 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &5975111995762743478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550105833420904608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6356dee8af18cf0448ccf95945066937, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  backpack: {fileID: 0}
+  weaponPrefab: {fileID: 6550105833420904608}
