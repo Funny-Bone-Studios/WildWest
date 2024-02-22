@@ -9,5 +9,5 @@ public class WeaponModifierScriptableObject : ScriptableObject
     [TextArea(3, 10)]
     public string ModifierDescription;
     public Texture2D ModifierIcon;
-    public BaseBulletType Modifier;
+    public BaseWeaponModifier Modifier;
 }

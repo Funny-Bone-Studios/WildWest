@@ -9,7 +9,7 @@ public abstract class BaseBullet : MonoBehaviour
     [SerializeField] protected float bulletDestroyTime;
     
     protected GunManager GunManager;
-    protected BaseBulletType BulletType;
+    protected BaseWeaponModifier WeaponModifier;
     
     private void Update()
     {
@@ -32,9 +32,9 @@ public abstract class BaseBullet : MonoBehaviour
         GunManager = gun;
     }
     
-    public void SetBulletType(BaseBulletType bulletType)
+    public void SetBulletType(BaseWeaponModifier weaponModifier)
     {
-        BulletType = bulletType;
+        WeaponModifier = weaponModifier;
     }
     
     protected virtual void OnTriggerEnter(Collider collision)
@@ -47,7 +47,7 @@ public abstract class BaseBullet : MonoBehaviour
             BulletRef = gameObject,
             CurrentGun = GunManager,
         };
-        BulletType.OnImpact(modifierData);
+        WeaponModifier.OnImpact(modifierData);
         Destroy(gameObject);
     }
     
