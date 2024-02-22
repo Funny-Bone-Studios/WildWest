@@ -59,7 +59,7 @@ public abstract class BaseBullet : MonoBehaviour
             BulletRef = gameObject,
             CurrentGun = GunManager,
         };
-        BulletType.OnImpact(modifierData);
+        WeaponModifier.OnImpact(modifierData);
         Debug.Log(collision.collider.name);
         Destroy(gameObject);
     }
