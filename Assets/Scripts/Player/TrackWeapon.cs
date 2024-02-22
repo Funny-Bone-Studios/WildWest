@@ -34,7 +34,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     private void SetParentToWorld()
     {
         transform.SetParent(null);
-        Player.Instance.CurrentGun = null;
+        //Player.Instance.CurrentGun = null;
     }
 
     public override void ProcessInteractable(XRInteractionUpdateOrder.UpdatePhase updatePhase)

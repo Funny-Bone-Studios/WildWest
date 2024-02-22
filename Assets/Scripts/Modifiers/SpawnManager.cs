@@ -119,8 +119,11 @@ public class SpawnManager : MonoBehaviour
     }
     
     
-    private void NextWave()
+    private async void NextWave()
     {
+        GameEvents.OnNextWave?.Invoke();
+        await ModifierSelectionScreen.Instance.WaitForModifierSelection();
+        
         waveNumber++;
         RemainingEnemies = 0;
         canAdvanceWave = false;
@@ -133,8 +136,10 @@ public class SpawnManager : MonoBehaviour
         {
             TriggerModifiers();
         }
+
         
-        GameEvents.OnNextWave?.Invoke();
+        
+        
     }
 
     private void TriggerModifiers()
