@@ -41,8 +41,8 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void OnNextWave()
     {
         choicesContainer.SetActive(true);
-        Player.Instance.GetComponent<ContinuousMoveProviderBase>().enabled = false;
-        Player.Instance.GetComponent<ContinuousTurnProviderBase>().enabled = false;
+        Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0;
+        Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0;
         
         randomModifiers = new WeaponModifierScriptableObject[3];
         for (var i = 0; i < randomModifiers.Length; i++)
@@ -69,8 +69,8 @@ public class ModifierSelectionScreen : MonoBehaviour
         gunManager.currentWeaponModifier = randomModifiers[index].Modifier;
         gunManager.currentWeaponModifier.OnSelect(gunManager);
         
-        Player.Instance.GetComponent<ContinuousMoveProviderBase>().enabled = true;
-        Player.Instance.GetComponent<ContinuousTurnProviderBase>().enabled = true;
+        Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 3;
+        Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 400;
         
         tcs.SetResult(true);
     }
