@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class ModifierSelectionScreen : MonoBehaviour
 {
@@ -11,12 +13,24 @@ public class ModifierSelectionScreen : MonoBehaviour
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
     [SerializeField] private float zOffset;
+    public static ModifierSelectionScreen Instance { get; private set; }
     private WeaponModifierScriptableObject[] randomModifiers;
+    private TaskCompletionSource<bool> tcs;
     
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            Instance = this;
+        }
+        
         GameEvents.OnNextWave?.AddListener(OnNextWave);
+        tcs = new TaskCompletionSource<bool>();
     }
 
     private void Start()
@@ -26,15 +40,9 @@ public class ModifierSelectionScreen : MonoBehaviour
 
     private void OnNextWave()
     {
-        var playerTransform = Player.Instance.transform;
-        var yOffSet = transform.position.y;
-        var playerPosition = playerTransform.position;
-        var newPos = new Vector3(playerPosition.x, yOffSet, playerPosition.z + playerTransform.forward.z);
-        
-        
         choicesContainer.SetActive(true);
-        transform.position = newPos * zOffset;
-        choicesContainer.transform.rotation = playerTransform.rotation;
+        Player.Instance.GetComponent<ContinuousMoveProviderBase>().enabled = false;
+        Player.Instance.GetComponent<ContinuousTurnProviderBase>().enabled = false;
         
         randomModifiers = new WeaponModifierScriptableObject[3];
         for (var i = 0; i < randomModifiers.Length; i++)
@@ -49,7 +57,8 @@ public class ModifierSelectionScreen : MonoBehaviour
             panel.title.text = randomModifiers[i].ModifierName;
             panel.description.text = randomModifiers[i].ModifierDescription;
             panel.icon.texture = randomModifiers[i].ModifierIcon;
-            panel.selectButton.onClick.AddListener(() => SelectModifier(i));
+            var i1 = i;
+            panel.selectButton.onClick.AddListener(() => SelectModifier(i1));
         }
         
     }
@@ -59,5 +68,15 @@ public class ModifierSelectionScreen : MonoBehaviour
         var gunManager = Player.Instance.CurrentGun;
         gunManager.currentWeaponModifier = randomModifiers[index].Modifier;
         gunManager.currentWeaponModifier.OnSelect(gunManager);
+        
+        Player.Instance.GetComponent<ContinuousMoveProviderBase>().enabled = true;
+        Player.Instance.GetComponent<ContinuousTurnProviderBase>().enabled = true;
+        
+        tcs.SetResult(true);
+    }
+    
+    public Task WaitForModifierSelection()
+    {
+        return tcs.Task;
     }
 }
