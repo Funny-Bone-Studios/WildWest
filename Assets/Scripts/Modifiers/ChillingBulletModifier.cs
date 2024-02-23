@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,14 +17,15 @@ public class ChillingBulletModifier : BaseWeaponModifier
         {
             initialSpeed = enemy.GetComponent<NavMeshAgent>().speed;
             enemy.GetComponent<NavMeshAgent>().speed = chillSpeed;
-            StartCoroutine(ResetSpeed(enemy.GetComponent<Enemy>()));
+
+            data.CurrentGun.CallDeferred(ResetSpeed(enemy.GetComponent<Enemy>()));
         }
         
     }
     
     private IEnumerator ResetSpeed(Enemy enemy)
     {
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(chillTime);
         enemy.GetComponent<NavMeshAgent>().speed = initialSpeed;
     }
 }
