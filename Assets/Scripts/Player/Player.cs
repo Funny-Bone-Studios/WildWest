@@ -40,10 +40,10 @@ public class Player : MonoBehaviour, IDamageable
         
         Debug.Log(col.name);
 
-        if (!disallowedTags.Contains(col.tag))
+        /*if (!disallowedTags.Contains(col.tag))
         {
             Destroy(weaponRef);
-        }
+        }*/
     }
     
     private void Awake()

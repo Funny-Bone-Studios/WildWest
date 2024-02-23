@@ -21,6 +21,7 @@ public abstract class BaseBullet : MonoBehaviour
 
     private IEnumerator DestroyBullet()
     {
+        var wait = new WaitUntil(() => WeaponModifier.isDone);
         yield return new WaitForSeconds(bulletDestroyTime);
         Destroy(gameObject);
     }
