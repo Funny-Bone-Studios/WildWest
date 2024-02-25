@@ -16,7 +16,7 @@ public abstract class BaseBullet : MonoBehaviour
     
     protected void Start()
     {
-        StartCoroutine(DestroyBullet());
+        //StartCoroutine(DestroyBullet());
     }
 
     private IEnumerator DestroyBullet()
@@ -37,6 +37,18 @@ public abstract class BaseBullet : MonoBehaviour
     
     protected virtual void OnTriggerEnter(Collider collision)
     {
+        HandleBulletCollision(collision);
+    }
+    
+
+    protected virtual void OnCollisionEnter(Collision collision)
+    {
+        HandleBulletCollision(collision.collider);
+    }
+    
+    private void HandleBulletCollision(Collider collision)
+    {
+
         var damageable = collision.gameObject.GetComponent<IDamageable>();
         var modifierData = new ModifierData
         {
@@ -45,23 +57,9 @@ public abstract class BaseBullet : MonoBehaviour
             BulletRef = gameObject,
             CurrentGun = GunManager,
         };
+        
         WeaponModifier.OnImpact(modifierData);
-        Destroy(gameObject);
-    }
-    
-    protected virtual void OnCollisionEnter(Collision collision)
-    {
-        var damageable = collision.gameObject.GetComponent<IDamageable>();
-        var modifierData = new ModifierData
-        {
-            Damageable = damageable,
-            Col = collision.collider,
-            BulletRef = gameObject,
-            CurrentGun = GunManager,
-        };
-        WeaponModifier.OnImpact(modifierData);
-        Debug.Log(collision.collider.name);
-        Destroy(gameObject);
+        StartCoroutine(DestroyBullet());
     }
     
 }
