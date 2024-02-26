@@ -1,8 +1,10 @@
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 public class GunManager : MonoBehaviour
 {
@@ -125,11 +127,6 @@ public class GunManager : MonoBehaviour
     {
         isRapidFiring = false;
     }
-    
-    public void SetBulletType(BaseWeaponModifier weaponModifier)
-    {
-        currentWeaponModifier = weaponModifier;
-    }
 
     private IEnumerator ControlFireRate()
     {
@@ -148,4 +145,23 @@ public class GunManager : MonoBehaviour
         bulletsAmount = initialBulletAmount;
         reloading = false;
     }*/
+
+    
+    /// <summary>
+    /// Run a Coroutine from a different script on the GunManager instead
+    /// </summary>
+    /// <param name="caller">The Coroutine you want to run</param>
+    public void CallDeferred(IEnumerator caller)
+    {
+        StartCoroutine(caller);
+    }
+    
+    /// <summary>
+    /// Run a function from a different script On the GunManager instead
+    /// </summary>
+    /// <param name="caller">The function you want to run</param>
+    public void CallDeferred(Action caller)
+    {
+        caller.Invoke();
+    }
 }

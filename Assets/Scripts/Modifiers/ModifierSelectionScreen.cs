@@ -12,10 +12,9 @@ public class ModifierSelectionScreen : MonoBehaviour
     [SerializeField] private ModifierList currentGunModifiers;
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
-    [SerializeField] private float zOffset;
     public static ModifierSelectionScreen Instance { get; private set; }
+    public bool ModifierSelected { get; private set; }
     private WeaponModifierScriptableObject[] randomModifiers;
-    private TaskCompletionSource<bool> tcs;
     
 
     private void Awake()
@@ -30,7 +29,6 @@ public class ModifierSelectionScreen : MonoBehaviour
         }
         
         GameEvents.OnNextWave?.AddListener(OnNextWave);
-        tcs = new TaskCompletionSource<bool>();
     }
 
     private void Start()
@@ -40,6 +38,8 @@ public class ModifierSelectionScreen : MonoBehaviour
 
     private void OnNextWave()
     {
+        ModifierSelected = false;
+        
         choicesContainer.SetActive(true);
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0;
@@ -57,8 +57,8 @@ public class ModifierSelectionScreen : MonoBehaviour
             panel.title.text = randomModifiers[i].ModifierName;
             panel.description.text = randomModifiers[i].ModifierDescription;
             panel.icon.texture = randomModifiers[i].ModifierIcon;
-            var i1 = i;
-            panel.selectButton.onClick.AddListener(() => SelectModifier(i1));
+            var tempI = i;
+            panel.selectButton.onClick.AddListener(() => SelectModifier(tempI));
         }
         
     }
@@ -71,12 +71,8 @@ public class ModifierSelectionScreen : MonoBehaviour
         
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 3;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 400;
-        
-        tcs.SetResult(true);
+
+        ModifierSelected = true;
     }
     
-    public Task WaitForModifierSelection()
-    {
-        return tcs.Task;
-    }
 }

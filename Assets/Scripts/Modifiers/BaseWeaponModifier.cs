@@ -13,7 +13,6 @@ public class ModifierData
 
 public abstract class BaseWeaponModifier : MonoBehaviour
 {
-    public bool isDone = false;
     public virtual void OnImpact(ModifierData data)
     {
         data.Damageable?.ReceiveDamage(data.CurrentGun.damage, data.Col, data.BulletRef);
