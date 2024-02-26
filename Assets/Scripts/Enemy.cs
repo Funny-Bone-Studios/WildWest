@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     [SerializeField] private bool isDead;
-    [SerializeField] private GunManager gun;
+    [SerializeField] private BaseGunManager gun;
     
     //AI Vars
     [Header("AI Settings")]

@@ -6,9 +6,8 @@ public class IncreaseBulletSizeModifier : BaseWeaponModifier
 {
     [SerializeField] private float bulletSizeIncrease;
     
-    public override void OnImpact(ModifierData data)
+    public override void OnShoot(ModifierData data)
     {
-        base.OnImpact(data);
         data.BulletRef.transform.localScale *= bulletSizeIncrease;
     }
 }

@@ -8,7 +8,7 @@ public class ModifierData
     public IDamageable Damageable;
     public Collider Col;
     public GameObject BulletRef;
-    public GunManager CurrentGun;
+    public BaseGunManager CurrentGun;
 }
 
 public abstract class BaseWeaponModifier : MonoBehaviour
@@ -18,7 +18,12 @@ public abstract class BaseWeaponModifier : MonoBehaviour
         data.Damageable?.ReceiveDamage(data.CurrentGun.damage, data.Col, data.BulletRef);
     }
     
-    public virtual void OnSelect(GunManager gunManager)
+    public virtual void OnSelect(BaseGunManager gunManager)
+    {
+        
+    }
+
+    public virtual void OnShoot(ModifierData data)
     {
         
     }
