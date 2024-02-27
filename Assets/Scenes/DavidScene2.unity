@@ -173,6 +173,11 @@ Transform:
   - {fileID: 318524192}
   m_Father: {fileID: 862720855}
   m_LocalEulerAnglesHint: {x: 0, y: -92.808, z: 0}
+--- !u!1 &107029430 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8026462121836502435, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+  m_PrefabInstance: {fileID: 198129835330147032}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &115876590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -776,6 +781,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0f4cda8515ac367499ac46f737107a2b, type: 3}
+--- !u!1 &518572089 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 296440767004159540, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+  m_PrefabInstance: {fileID: 198129835330147032}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &518572097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518572089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03406cb9132e2de48a994ff305c6087b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
+  gunMaterial: {fileID: -582317712300197477, guid: acbfb3842e65ba241bc23dd6470c30d1, type: 3}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  <damage>k__BackingField: 2
+  <bulletsAmount>k__BackingField: 6
+  <bulletSpeed>k__BackingField: 50
+  <fireRate>k__BackingField: 1
+  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
+  <bulletShootPos>k__BackingField:
+  - {fileID: 107029430}
 --- !u!1 &554843201 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c4b6cff8169cd9488d5a062d2df1935, type: 3}
@@ -3711,18 +3743,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3038829558684792499, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 72.24595
-      objectReference: {fileID: 0}
-    - target: {fileID: 3038829558684792499, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 18.307465
-      objectReference: {fileID: 0}
-    - target: {fileID: 3038829558684792499, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 18.307465
-      objectReference: {fileID: 0}
-    - target: {fileID: 3038829558684792499, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.121310234
       objectReference: {fileID: 0}
@@ -3787,6 +3807,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7407634602597419890, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 518572097}
+    - target: {fileID: 7407634602597419890, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Shoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407634602597419890, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HuntingRifle, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 7730461008767915703, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
       propertyPath: m_LocalScale.x
       value: 52.675987
@@ -3839,10 +3871,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6266784707610708699, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 296440767004159540, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 518572097}
   m_SourcePrefab: {fileID: 100100000, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
 --- !u!1001 &4255795482376912017
 PrefabInstance:
@@ -4141,18 +4177,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1922223596528687602, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 15.378397
-      objectReference: {fileID: 0}
-    - target: {fileID: 1922223596528687602, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3.5487452
-      objectReference: {fileID: 0}
-    - target: {fileID: 1922223596528687602, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 3.5487452
-      objectReference: {fileID: 0}
-    - target: {fileID: 1922223596528687602, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.40699863
       objectReference: {fileID: 0}
@@ -4195,10 +4219,6 @@ PrefabInstance:
     - target: {fileID: 4772438311916356066, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
       propertyPath: m_Name
       value: MP7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4772438311916356066, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
