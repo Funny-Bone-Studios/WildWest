@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 5556355879557127331}
   - component: {fileID: 1011471531128664851}
   - component: {fileID: 993579179955675425}
-  - component: {fileID: 4073585022830394199}
+  - component: {fileID: 8508396275063103761}
   - component: {fileID: 1915367619737733289}
   - component: {fileID: 5083965264616662653}
   m_Layer: 7
@@ -62,9 +62,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4772438311916356066}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.70633054, y: -0.0019818626, z: 0.00034343792, w: 0.70787936}
+  m_LocalRotation: {x: -0.70633185, y: -0.001981318, z: 0.0003399551, w: 0.707878}
   m_LocalPosition: {x: -0.407, y: 0.018, z: 9.899}
-  m_LocalScale: {x: 15.378398, y: 3.548745, z: 3.548745}
+  m_LocalScale: {x: 15.378397, y: 3.5487452, z: 3.5487452}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8154346995785767541}
@@ -170,7 +170,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.03473677, y: 0.0145379575, z: 0.06553455}
   m_Center: {x: -0.0057591526, y: 0.000013580545, z: -0.022767277}
---- !u!114 &4073585022830394199
+--- !u!114 &8508396275063103761
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4772438311916356066}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
+  m_Script: {fileID: 11500000, guid: f463a4a92cec2ad409b63d2849b01f47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
@@ -189,10 +189,9 @@ MonoBehaviour:
   <bulletsAmount>k__BackingField: 50
   <bulletSpeed>k__BackingField: 50
   <fireRate>k__BackingField: 0.2
-  <spreadRate>k__BackingField: 0
-  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
-  bulletShootPos: {fileID: 7154940433124322602}
-  bulletShootPosArray: []
+  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
+  <bulletShootPos>k__BackingField:
+  - {fileID: 7154940433124322602}
 --- !u!114 &1915367619737733289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,8 +270,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 4073585022830394199}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+      - m_Target: {fileID: 8508396275063103761}
+        m_TargetAssemblyTypeName: SubMachine, Assembly-CSharp
         m_MethodName: StopShooting
         m_Mode: 1
         m_Arguments:
@@ -298,9 +297,9 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4073585022830394199}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
-        m_MethodName: RapidShoot
+      - m_Target: {fileID: 8508396275063103761}
+        m_TargetAssemblyTypeName: SubMachine, Assembly-CSharp
+        m_MethodName: Shoot
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -313,8 +312,8 @@ MonoBehaviour:
   m_Deactivated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4073585022830394199}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+      - m_Target: {fileID: 8508396275063103761}
+        m_TargetAssemblyTypeName: SubMachine, Assembly-CSharp
         m_MethodName: StopShooting
         m_Mode: 1
         m_Arguments:
