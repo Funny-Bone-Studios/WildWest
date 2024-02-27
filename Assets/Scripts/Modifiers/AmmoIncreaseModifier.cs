@@ -5,7 +5,7 @@ using UnityEngine;
 public class AmmoIncreaseModifier : BaseWeaponModifier
 {
     [SerializeField, Range(0, 1)] private float ammoIncreasePercentage;
-    public override void OnSelect(GunManager gunManager)
+    public override void OnSelect(BaseGunManager gunManager)
     {
         gunManager.bulletsAmount = (int)(gunManager.bulletsAmount * (1 + ammoIncreasePercentage));
     }

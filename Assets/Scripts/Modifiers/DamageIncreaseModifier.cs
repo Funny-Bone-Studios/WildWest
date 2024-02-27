@@ -6,7 +6,7 @@ public class DamageIncreaseModifier : BaseWeaponModifier
 {
     [SerializeField, Range(0, 1)] private float damageIncreasePercentage;
     
-    public override void OnSelect(GunManager gunManager)
+    public override void OnSelect(BaseGunManager gunManager)
     {
         gunManager.damage = (int)(gunManager.damage * (1 + damageIncreasePercentage));
     }
