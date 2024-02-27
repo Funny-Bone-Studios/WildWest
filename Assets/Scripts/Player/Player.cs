@@ -11,10 +11,12 @@ using UnityEngine.Serialization;
 public class Player : MonoBehaviour, IDamageable
 {
     public static Player Instance { get; private set; }
-    [field: SerializeField] public int MaxHealth { get; private set; } = 3;
-    
+    [field: SerializeField] public int MaxHealth { get; set; } = 3;
+    public BaseGunManager CurrentGun { get; set; }
+
     [SerializeField] private int health;
-    [SerializeField] private GameObject[] Hands;
+    [FormerlySerializedAs("Hands")]
+    [SerializeField] private GameObject[] hands;
     
     
     public int Health
@@ -38,10 +40,10 @@ public class Player : MonoBehaviour, IDamageable
         
         Debug.Log(col.name);
 
-        if (!disallowedTags.Contains(col.tag))
+        /*if (!disallowedTags.Contains(col.tag))
         {
             Destroy(weaponRef);
-        }
+        }*/
     }
     
     private void Awake()
@@ -58,6 +60,6 @@ public class Player : MonoBehaviour, IDamageable
 
     public GameObject[] GetHands()
     {
-        return Hands;
+        return hands;
     }
 }

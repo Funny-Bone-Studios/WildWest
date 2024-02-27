@@ -4,21 +4,25 @@ using UnityEngine;
 
 public abstract class BaseBullet : MonoBehaviour
 {
-    
-    [SerializeField] protected float bulletSpeed;
     [SerializeField] protected float bulletDestroyTime;
     
-    protected GunManager gunManager;
-    protected BaseBulletType bulletType;
+    protected BaseGunManager GunManager;
+    protected BaseWeaponModifier WeaponModifier;
     
     private void Update()
     {
-        transform.Translate(Vector3.forward * (bulletSpeed * Time.deltaTime));
+        transform.Translate(Vector3.forward * (GunManager.bulletSpeed * Time.deltaTime));
     }
     
     protected void Start()
     {
         StartCoroutine(DestroyBullet());
+        ModifierData data = new ModifierData
+        {
+            BulletRef = gameObject,
+            CurrentGun = GunManager
+        };
+        WeaponModifier.OnShoot(data);
     }
 
     private IEnumerator DestroyBullet()
@@ -27,21 +31,41 @@ public abstract class BaseBullet : MonoBehaviour
         Destroy(gameObject);
     }
     
-    public void SetGun(GunManager gun)
+    public void SetGun(BaseGunManager gun)
     {
-        gunManager = gun;
+        GunManager = gun;
     }
     
-    public void SetBulletType(BaseBulletType bulletType)
+    public void SetBulletType(BaseWeaponModifier weaponModifier)
     {
-        this.bulletType = bulletType;
+        WeaponModifier = weaponModifier;
     }
     
     protected virtual void OnTriggerEnter(Collider collision)
     {
+        HandleBulletCollision(collision);
+    }
+    
+
+    protected virtual void OnCollisionEnter(Collision collision)
+    {
+        HandleBulletCollision(collision.collider);
+    }
+    
+    private void HandleBulletCollision(Collider collision)
+    {
+
         var damageable = collision.gameObject.GetComponent<IDamageable>();
-        bulletType.Effect(damageable, collision, gameObject);
-        Destroy(gameObject);
+        var modifierData = new ModifierData
+        {
+            Damageable = damageable,
+            Col = collision,
+            BulletRef = gameObject,
+            CurrentGun = GunManager,
+        };
+        
+        WeaponModifier.OnImpact(modifierData);
+        StartCoroutine(DestroyBullet());
     }
     
 }

@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 public static class GameEvents
 {
-    public static UnityEvent OnPlayerDied;
-    public static UnityEvent<Animator[]> OnWeaponPickup;
-    public static UnityEvent OnWeaponDrop;
+    public static readonly UnityEvent OnPlayerDied = new UnityEvent();
+    public static readonly UnityEvent OnReload = new UnityEvent();
+    public static readonly UnityEvent OnNextWave = new UnityEvent();
 }

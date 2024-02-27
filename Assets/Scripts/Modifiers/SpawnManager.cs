@@ -80,6 +80,11 @@ public class SpawnManager : MonoBehaviour
 
     private IEnumerator SpawnWave()
     {
+        if (waveNumber >= 1)
+        {
+            yield return new WaitUntil(() => ModifierSelectionScreen.Instance.ModifierSelected);
+        }
+        
         var currentWave = waves[waveNumber];
         
         while (RemainingEnemies < currentWave.enemiesToSpawn)
@@ -121,6 +126,8 @@ public class SpawnManager : MonoBehaviour
     
     private void NextWave()
     {
+        GameEvents.OnNextWave?.Invoke();
+        
         waveNumber++;
         RemainingEnemies = 0;
         canAdvanceWave = false;
@@ -133,6 +140,10 @@ public class SpawnManager : MonoBehaviour
         {
             TriggerModifiers();
         }
+
+        
+        
+        
     }
 
     private void TriggerModifiers()

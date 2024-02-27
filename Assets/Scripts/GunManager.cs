@@ -1,7 +1,10 @@
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 public class GunManager : MonoBehaviour
 {
@@ -9,9 +12,13 @@ public class GunManager : MonoBehaviour
     [SerializeField] private Material gunMaterial;
     [SerializeField] private Material gunMaterialReloading;
     
-    public  float reloadTime;
-    public int bulletsAmount;
-    public float fireRate;
+    [field: SerializeField] public int damage {get; set;}
+    //[field: SerializeField] public float reloadTime {get; set;}
+    [field: SerializeField] public int bulletsAmount {get; set;}
+    [field: SerializeField] public float bulletSpeed {get; set;}
+    [field: SerializeField] public float fireRate {get; set;}
+    
+    [field: SerializeField] public float spreadRate {get; set;}
     
     private MeshRenderer meshRenderer;
     private int initialBulletAmount;
@@ -21,7 +28,8 @@ public class GunManager : MonoBehaviour
     private bool canShoot;
     private HandManager handManager;
     
-    public BaseBulletType CurrentBulletType;
+    [FormerlySerializedAs("CurrentBulletType")]
+    public BaseWeaponModifier currentWeaponModifier;
     public GameObject bulletShootPos;
     public GameObject[] bulletShootPosArray;
 
@@ -58,21 +66,22 @@ public class GunManager : MonoBehaviour
                 bulletsAmount--;
                 for (var i = 0; i < 9; i++)
                 {
+                    var randomRotation = Quaternion.Euler(Random.Range(spreadRate, -spreadRate), Random.Range(spreadRate, -spreadRate), 0);
                     var spawnPos = bulletShootPosArray[i].transform.position;
-                    var spawnRot = bulletShootPosArray[i].gameObject.transform.rotation;
+                    var spawnRot = bulletShootPosArray[i].gameObject.transform.rotation * randomRotation;
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
-                    var projectileRb = projectile.GetComponent<Rigidbody>();
-                    projectileRb.AddForce(bulletShootPosArray[i].transform.forward * 1.3f, ForceMode.Impulse);
                     var bulletRef = projectile.GetComponent<BaseBullet>();
                 
-                    bulletRef.SetGun(this);
-                    bulletRef.SetBulletType(CurrentBulletType);
+                    //bulletRef.SetGun(this);
+                    bulletRef.SetBulletType(currentWeaponModifier);
                 }
                 break;
             }
             case <= 0 when !reloading:
                 reloading = true;
-                StartCoroutine(Reload());
+                var material = gunMaterialReloading;
+                meshRenderer.material = material;
+                GameEvents.OnReload?.Invoke();
                 break;
         }
 
@@ -94,14 +103,16 @@ public class GunManager : MonoBehaviour
                 var projectile = Instantiate(bullet, spawnPos, spawnRot);
                 var bulletRef = projectile.GetComponent<BaseBullet>();
                 
-                bulletRef.SetGun(this);
-                bulletRef.SetBulletType(CurrentBulletType);
+                //bulletRef.SetGun(this);
+                bulletRef.SetBulletType(currentWeaponModifier);
                 
                 break;
             }
             case <= 0 when !reloading:
                 reloading = true;
-                StartCoroutine(Reload());
+                var material = gunMaterialReloading;
+                meshRenderer.material = material;
+                GameEvents.OnReload?.Invoke();
                 break;
         }
 
@@ -115,11 +126,6 @@ public class GunManager : MonoBehaviour
     {
         isRapidFiring = false;
     }
-    
-    public void SetBulletType(BaseBulletType bulletType)
-    {
-        CurrentBulletType = bulletType;
-    }
 
     private IEnumerator ControlFireRate()
     {
@@ -128,7 +134,7 @@ public class GunManager : MonoBehaviour
         canShoot = true;
     }
 
-    private IEnumerator Reload()
+    /*private IEnumerator Reload()
     {
         var material = gunMaterialReloading;
         meshRenderer.material = material;
@@ -137,5 +143,24 @@ public class GunManager : MonoBehaviour
         meshRenderer.material = material;
         bulletsAmount = initialBulletAmount;
         reloading = false;
+    }*/
+
+    
+    /// <summary>
+    /// Run a Coroutine from a different script on the GunManager instead
+    /// </summary>
+    /// <param name="caller">The Coroutine you want to run</param>
+    public void CallDeferred(IEnumerator caller)
+    {
+        StartCoroutine(caller);
+    }
+    
+    /// <summary>
+    /// Run a function from a different script On the GunManager instead
+    /// </summary>
+    /// <param name="caller">The function you want to run</param>
+    public void CallDeferred(Action caller)
+    {
+        caller.Invoke();
     }
 }

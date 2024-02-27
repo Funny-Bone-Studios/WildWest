@@ -204,7 +204,7 @@ GameObject:
   - component: {fileID: 5920057162055410266}
   - component: {fileID: 2842081211335089546}
   - component: {fileID: 5795065815604813506}
-  - component: {fileID: 8228793238499808475}
+  - component: {fileID: 3673815082804293450}
   - component: {fileID: 6695779680779260335}
   m_Layer: 7
   m_Name: AK-47
@@ -223,7 +223,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.07, y: 2.269, z: 4.002}
-  m_LocalScale: {x: 2.800607, y: 2.319029, z: 6.3044667}
+  m_LocalScale: {x: 2.8006077, y: 2.3190293, z: 6.3044696}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1810437441782075326}
@@ -362,7 +362,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canRotate: 0
---- !u!114 &8228793238499808475
+--- !u!114 &3673815082804293450
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -371,18 +371,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 6550105833420904608}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
+  m_Script: {fileID: 11500000, guid: fc7849e0eac99644bb974eff2cd7df4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   gunMaterial: {fileID: -6478536213147159724, guid: c64e420fb092c864cba6ed0e16996d35, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  reloadTime: 3
-  bulletsAmount: 26
-  fireRate: 0.3
-  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
-  bulletShootPos: {fileID: 5651773975486609083}
-  bulletShootPosArray: []
+  <damage>k__BackingField: 1
+  <bulletsAmount>k__BackingField: 30
+  <bulletSpeed>k__BackingField: 50
+  <fireRate>k__BackingField: 0.3
+  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
+  <bulletShootPos>k__BackingField:
+  - {fileID: 5651773975486609083}
 --- !u!114 &6695779680779260335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -433,36 +434,12 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5795065815604813506}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: ControlHands
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5795065815604813506}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: OpenHands
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8228793238499808475}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+      - m_Target: {fileID: 3673815082804293450}
+        m_TargetAssemblyTypeName: AK47, Assembly-CSharp
         m_MethodName: StopShooting
         m_Mode: 1
         m_Arguments:
@@ -488,9 +465,9 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8228793238499808475}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
-        m_MethodName: RapidShoot
+      - m_Target: {fileID: 3673815082804293450}
+        m_TargetAssemblyTypeName: AK47, Assembly-CSharp
+        m_MethodName: Shoot
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -503,8 +480,8 @@ MonoBehaviour:
   m_Deactivated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8228793238499808475}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
+      - m_Target: {fileID: 3673815082804293450}
+        m_TargetAssemblyTypeName: AK47, Assembly-CSharp
         m_MethodName: StopShooting
         m_Mode: 1
         m_Arguments:
