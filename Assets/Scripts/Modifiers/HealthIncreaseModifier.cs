@@ -6,7 +6,7 @@ public class HealthIncreaseModifier : BaseWeaponModifier
 {
     [SerializeField] private int healthIncreaseAmount;
 
-    public override void OnSelect(GunManager gunManager)
+    public override void OnSelect(BaseGunManager gunManager)
     {
         Player.Instance.MaxHealth += healthIncreaseAmount;
         Player.Instance.Health = Player.Instance.MaxHealth;
