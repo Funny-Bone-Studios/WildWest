@@ -28,7 +28,8 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     private void SetParentToXRRig()
     {
         transform.SetParent(interactorsSelecting[0].transform);
-        Player.Instance.CurrentGun = GetComponent<BaseGunManager>();
+        var gunManager = GetComponent<BaseGunManager>();
+        gunManager.ChangeWeapon();
     }
 
     private void SetParentToWorld()

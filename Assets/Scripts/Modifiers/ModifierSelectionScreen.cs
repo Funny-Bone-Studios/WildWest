@@ -66,8 +66,9 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void SelectModifier(int index)
     {
         var gunManager = Player.Instance.CurrentGun;
-        gunManager.currentWeaponModifier = randomModifiers[index].Modifier;
-        gunManager.currentWeaponModifier.OnSelect(gunManager);
+        //gunManager.currentWeaponModifier = randomModifiers[index].Modifier;
+        //gunManager.currentWeaponModifier.OnSelect(gunManager);
+        gunManager.AddModifier(randomModifiers[index].Modifier);
         
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 3;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 400;
