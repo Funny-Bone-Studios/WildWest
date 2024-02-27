@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7543904461597920684}
   - component: {fileID: 6138200212403116448}
   - component: {fileID: 3961345087578621696}
+  - component: {fileID: 109659026218984066}
   - component: {fileID: 2434472055333195810}
   - component: {fileID: 7407634602597419890}
   m_Layer: 7
@@ -115,7 +116,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -140,6 +141,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.019986104, y: 0.020000003, z: 0.04508293}
   m_Center: {x: 0.0000076210126, y: -9.313224e-10, z: 0.00033619994}
+--- !u!114 &109659026218984066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296440767004159540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03406cb9132e2de48a994ff305c6087b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
+  gunMaterial: {fileID: -582317712300197477, guid: acbfb3842e65ba241bc23dd6470c30d1, type: 3}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  <damage>k__BackingField: 2
+  <bulletsAmount>k__BackingField: 6
+  <bulletSpeed>k__BackingField: 50
+  <fireRate>k__BackingField: 1
+  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
+  <bulletShootPos>k__BackingField:
+  - {fileID: 8026462121836502435}
 --- !u!114 &2434472055333195810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215,7 +238,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 109659026218984066}
+        m_TargetAssemblyTypeName: BaseGunManager, Assembly-CSharp
+        m_MethodName: ForceUnfreezeWeapon
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -231,7 +266,7 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2434472055333195810}
+      - m_Target: {fileID: 109659026218984066}
         m_TargetAssemblyTypeName: HuntingRifle, Assembly-CSharp
         m_MethodName: Shoot
         m_Mode: 1

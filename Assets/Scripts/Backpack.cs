@@ -7,14 +7,8 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class Backpack : MonoBehaviour
 {
-    //public XRSimpleInteractable simpleInteractable;
     public GameObject weapon;
     public bool canGrab;
-
-    /*public void GrabWeapon()
-    {
-        Instantiate(weapon, transform.position, Quaternion.identity);
-    }*/
 
     private void Awake()
     {
@@ -30,7 +24,7 @@ public class Backpack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Hand") && canGrab)
         {
-            Instantiate(weapon, collision.transform.position, Quaternion.identity);
+            Instantiate(weapon, transform.position, Quaternion.identity);
             canGrab = false;
         }
     }

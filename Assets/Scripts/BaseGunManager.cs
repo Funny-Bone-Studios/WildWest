@@ -24,15 +24,33 @@ public abstract class BaseGunManager : MonoBehaviour
     private int initialBulletAmount;
     private HandManager handManager;
     protected MeshRenderer meshRenderer;
-    
 
+    private Rigidbody rb;
     
     private void Start()
     {
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
+        rb = GetComponent<Rigidbody>();
         initialBulletAmount = bulletsAmount;
         canShoot = true;
+        StartCoroutine(UnfreezeWeapon());
+    }
+    
+    private IEnumerator UnfreezeWeapon()
+    {
+        yield return new WaitForSeconds(2);
+        
+        if (rb is not null)
+        {
+            rb.isKinematic = false;
+        }
+
+    }
+
+    public void ForceUnfreezeWeapon()
+    {
+        rb.isKinematic = false;
     }
     
 

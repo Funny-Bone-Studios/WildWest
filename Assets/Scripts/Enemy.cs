@@ -53,7 +53,10 @@ public class Enemy : MonoBehaviour, IDamageable
     
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
-        if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
+        if (weaponRef is not null)
+        {
+            if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
+        }
         
         var normalDamage = amount;
         var critDamage = health;
