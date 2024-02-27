@@ -317,7 +317,7 @@ GameObject:
   - component: {fileID: 8734358272308517254}
   - component: {fileID: 3362700701676500680}
   - component: {fileID: 395192286666589642}
-  - component: {fileID: 242884125823866694}
+  - component: {fileID: 6696175712849670685}
   - component: {fileID: 1450383125007884282}
   m_Layer: 7
   m_Name: Shotgun
@@ -336,7 +336,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.435, y: 2.269, z: 4.002}
-  m_LocalScale: {x: 3.5433283, y: 2.9340355, z: 7.9764113}
+  m_LocalScale: {x: 3.5433297, y: 2.934036, z: 7.976414}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2938510748208218999}
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canRotate: 0
---- !u!114 &242884125823866694
+--- !u!114 &6696175712849670685
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -495,21 +495,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 5930732055827096432}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bdc863f528b0824b91b4f0e000b6246, type: 3}
+  m_Script: {fileID: 11500000, guid: 7cd6cc661a754da46b61c2d347b9a01d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   gunMaterial: {fileID: -8274133419916619345, guid: bcf33fdfa8ae46545a6d21242c4c0a80, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   <damage>k__BackingField: 1
-  <reloadTime>k__BackingField: 5
   <bulletsAmount>k__BackingField: 8
   <bulletSpeed>k__BackingField: 40
   <fireRate>k__BackingField: 0.8
-  <spreadRate>k__BackingField: 2.3
-  CurrentBulletType: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
-  bulletShootPos: {fileID: 0}
-  bulletShootPosArray:
+  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
+  <bulletShootPos>k__BackingField:
   - {fileID: 258597470094722423}
   - {fileID: 8578406941473713561}
   - {fileID: 7509991087779944665}
@@ -519,6 +516,7 @@ MonoBehaviour:
   - {fileID: 4986869446064179702}
   - {fileID: 7732995803527442497}
   - {fileID: 7143500444234713598}
+  <spreadRate>k__BackingField: 2.3
 --- !u!114 &1450383125007884282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -612,9 +610,9 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 242884125823866694}
-        m_TargetAssemblyTypeName: GunManager, Assembly-CSharp
-        m_MethodName: ShotgunShoot
+      - m_Target: {fileID: 6696175712849670685}
+        m_TargetAssemblyTypeName: Shotgun, Assembly-CSharp
+        m_MethodName: Shoot
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

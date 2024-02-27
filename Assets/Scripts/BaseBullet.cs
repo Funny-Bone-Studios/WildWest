@@ -6,7 +6,7 @@ public abstract class BaseBullet : MonoBehaviour
 {
     [SerializeField] protected float bulletDestroyTime;
     
-    protected GunManager GunManager;
+    protected BaseGunManager GunManager;
     protected BaseWeaponModifier WeaponModifier;
     
     private void Update()
@@ -16,7 +16,13 @@ public abstract class BaseBullet : MonoBehaviour
     
     protected void Start()
     {
-        //StartCoroutine(DestroyBullet());
+        StartCoroutine(DestroyBullet());
+        ModifierData data = new ModifierData
+        {
+            BulletRef = gameObject,
+            CurrentGun = GunManager
+        };
+        WeaponModifier.OnShoot(data);
     }
 
     private IEnumerator DestroyBullet()
@@ -25,7 +31,7 @@ public abstract class BaseBullet : MonoBehaviour
         Destroy(gameObject);
     }
     
-    public void SetGun(GunManager gun)
+    public void SetGun(BaseGunManager gun)
     {
         GunManager = gun;
     }
