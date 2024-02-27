@@ -35,7 +35,6 @@ public class GunManager : MonoBehaviour
 
     private void Start()
     {
-        
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
         initialBulletAmount = bulletsAmount;
@@ -73,7 +72,7 @@ public class GunManager : MonoBehaviour
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
                     var bulletRef = projectile.GetComponent<BaseBullet>();
                 
-                    bulletRef.SetGun(this);
+                    //bulletRef.SetGun(this);
                     bulletRef.SetBulletType(currentWeaponModifier);
                 }
                 break;
@@ -104,7 +103,7 @@ public class GunManager : MonoBehaviour
                 var projectile = Instantiate(bullet, spawnPos, spawnRot);
                 var bulletRef = projectile.GetComponent<BaseBullet>();
                 
-                bulletRef.SetGun(this);
+                //bulletRef.SetGun(this);
                 bulletRef.SetBulletType(currentWeaponModifier);
                 
                 break;
