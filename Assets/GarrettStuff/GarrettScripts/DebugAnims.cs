@@ -23,25 +23,35 @@ public class DebugAnims : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (walktrigger == true)
+        if (Input.GetKeyDown("o"))
         {
             botanimator.ResetTrigger("Idle");
             botanimator.ResetTrigger("PrimeAttack");
             botanimator.SetTrigger("Walk");
         }
 
-        if (idletrigger == true)
+        if (Input.GetKeyDown("p"))
         {
             botanimator.ResetTrigger("Walk");
             botanimator.ResetTrigger("PrimeAttack");
             botanimator.SetTrigger("Idle");
         }
 
-        if (primetrigger == true)
+        if (Input.GetKeyDown("i"))
         {
             botanimator.ResetTrigger("Walk");
             botanimator.ResetTrigger("Idle");
             botanimator.SetTrigger("PrimeAttack");
+        }
+
+        if (Input.GetKeyDown("u"))
+        {
+            botanimator.SetTrigger("Idle2");
+        }
+
+        if (Input.GetKeyDown("y"))
+        {
+            botanimator.SetTrigger("Idle3");
         }
     }
 }
