@@ -269,7 +269,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4998645013660395163}
         m_TargetAssemblyTypeName: BaseGunManager, Assembly-CSharp
-        m_MethodName: ForceUnfreezeWeapon
+        m_MethodName: UnfreezeWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
