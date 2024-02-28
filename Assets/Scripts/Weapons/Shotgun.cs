@@ -31,7 +31,7 @@ public class Shotgun : BaseGunManager
             case <= 0 when !Reloading:
                 Reloading = true;
                 var material = gunMaterialReloading;
-                base.MeshRenderer.material = material;
+                base.meshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
                 break;
         }

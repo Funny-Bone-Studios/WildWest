@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public struct CumulativeWeaponEffects
@@ -41,25 +42,32 @@ public abstract class BaseGunManager : MonoBehaviour
     
     private int initialBulletAmount;
     private HandManager handManager;
-    protected MeshRenderer MeshRenderer;
-    
+    protected MeshRenderer meshRenderer;
 
+    public GameObject prefab;
+
+    private Rigidbody rb;
     
     private  void Start()
     {
+        prefab = (GameObject)Resources.Load(prefab.name, typeof(GameObject));
+        
         if (Player.Instance.CurrentGun == null && isPlayerGun)
         {
             UpdateWeaponEffects();
         }
         
         handManager = Player.Instance.GetComponent<HandManager>();
-        MeshRenderer = gameObject.GetComponent<MeshRenderer>();
+        meshRenderer = gameObject.GetComponent<MeshRenderer>();
+        rb = GetComponent<Rigidbody>();
         initialBulletAmount = BulletsAmount;
         CanShoot = true;
     }
-    
-    
-    
+
+    public void UnfreezeWeapon()
+    {
+        rb.isKinematic = false;
+    }
 
     public virtual void Shoot()
     {
@@ -85,7 +93,7 @@ public abstract class BaseGunManager : MonoBehaviour
             case <= 0 when !Reloading:
                 Reloading = true;
                 var material = gunMaterialReloading;
-                MeshRenderer.material = material;
+                meshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
                 break;
         }

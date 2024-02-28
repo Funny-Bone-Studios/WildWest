@@ -43,6 +43,7 @@ public class SpawnManager : MonoBehaviour
     private int waveNumber;
     private bool stopSpawning;
     public bool canAdvanceWave;
+    private bool gameStarted;
    
 
     private void Awake()
@@ -55,16 +56,19 @@ public class SpawnManager : MonoBehaviour
         { 
             Instance = this; 
         } 
+        
+        GameEvents.OnGameStart.AddListener(StartGame);
     }
 
-    private void Start()
+    private void StartGame()
     {
         StartCoroutine(SpawnWave());
+        gameStarted = true;
     }
 
     private void Update()
     {
-        if (RemainingEnemies > 0 || stopSpawning) return;
+        if (RemainingEnemies > 0 || stopSpawning || !gameStarted) return;
 
         if (canAdvanceWave)
         {

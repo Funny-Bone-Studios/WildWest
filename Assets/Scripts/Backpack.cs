@@ -7,18 +7,28 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class Backpack : MonoBehaviour
 {
-    //public XRSimpleInteractable simpleInteractable;
     public GameObject weapon;
     public bool canGrab;
-
-    /*public void GrabWeapon()
-    {
-        Instantiate(weapon, transform.position, Quaternion.identity);
-    }*/
+    public static Backpack Instance { get; private set; }
 
     private void Awake()
     {
+        
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+        
         GameEvents.OnReload?.AddListener(Reload);
+    }
+    
+    public void ChangeWeapon(GameObject prefab)
+    {
+        weapon = (GameObject)Resources.Load(prefab.name, typeof(GameObject));
     }
     
     private void Reload()
@@ -30,9 +40,9 @@ public class Backpack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Hand") && canGrab)
         {
-            Instantiate(weapon, collision.transform.position, Quaternion.identity);
+            var weaponInstance = Instantiate(weapon, transform.position, Quaternion.identity);
+            weaponInstance.transform.parent = transform;
             canGrab = false;
         }
     }
-    
 }
