@@ -48,7 +48,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 296440767004159540}
-  m_Mesh: {fileID: -7769985737726468382, guid: acbfb3842e65ba241bc23dd6470c30d1, type: 3}
+  m_Mesh: {fileID: -7769985737726468382, guid: 91d66b6a9ef953d4e9865323bd66ad66, type: 3}
 --- !u!23 &7543904461597920684
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -241,7 +241,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 109659026218984066}
         m_TargetAssemblyTypeName: BaseGunManager, Assembly-CSharp
-        m_MethodName: ForceUnfreezeWeapon
+        m_MethodName: UnfreezeWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

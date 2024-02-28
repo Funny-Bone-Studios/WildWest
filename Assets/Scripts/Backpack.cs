@@ -24,9 +24,9 @@ public class Backpack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Hand") && canGrab)
         {
-            Instantiate(weapon, transform.position, Quaternion.identity);
+            var weaponInstance = Instantiate(weapon, transform.position, Quaternion.identity);
+            weaponInstance.transform.parent = transform;
             canGrab = false;
         }
     }
-    
 }
