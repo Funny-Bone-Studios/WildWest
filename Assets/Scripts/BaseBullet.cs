@@ -40,10 +40,6 @@ public abstract class BaseBullet : MonoBehaviour
         GunManager = gun;
     }
     
-    public void SetWeaponModifier(BaseWeaponModifier weaponModifier)
-    {
-    }
-    
     protected virtual void OnTriggerEnter(Collider collision)
     {
         HandleBulletCollision(collision);
@@ -71,6 +67,8 @@ public abstract class BaseBullet : MonoBehaviour
         {
             modifier.OnImpact(modifierData);
         }
+        
+        damageable?.ReceiveDamage(GunManager.Damage, collision, gameObject);
         
         StartCoroutine(DestroyBullet());
     }
