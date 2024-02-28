@@ -25,6 +25,8 @@ public abstract class BaseGunManager : MonoBehaviour
     private HandManager handManager;
     protected MeshRenderer meshRenderer;
 
+    public GameObject prefab;
+
     private Rigidbody rb;
     
     private void Start()

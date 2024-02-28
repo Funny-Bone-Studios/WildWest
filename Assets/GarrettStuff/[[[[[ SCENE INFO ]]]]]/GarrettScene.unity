@@ -268,9 +268,57 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 805052796423422320, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_Name
       value: Player(David)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9982,7 +10030,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1941700258}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: adfa8ebc0fab1004ca922193828f81f5, type: 2}
   m_CullingMode: 0

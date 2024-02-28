@@ -9,9 +9,20 @@ public class Backpack : MonoBehaviour
 {
     public GameObject weapon;
     public bool canGrab;
+    public static Backpack Instance { get; private set; }
 
     private void Awake()
     {
+        
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+        
         GameEvents.OnReload?.AddListener(Reload);
     }
     
