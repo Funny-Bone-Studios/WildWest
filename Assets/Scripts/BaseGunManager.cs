@@ -3,18 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public struct CumulativeWeaponEffects
-{
-    public int Damage;
-    public int BulletsAmount;
-    public float BulletSpeed;
-    public float FireRate;
-    public GameObject[] BulletShootPos;
-    public List<BaseWeaponModifier> WeaponModifiers;
-}
-
-
-
 public abstract class BaseGunManager : MonoBehaviour
 {
     [SerializeField] protected GameObject bullet;
@@ -27,14 +15,13 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public int BulletsAmount { get; set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
-    [field: SerializeField] public GameObject[] BulletShootPos { get; set; }
+    [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
+    
+    [field: SerializeField] protected CumulativeWeaponEffects cumulativeWeaponEffects;
     
     [SerializeField] private bool isPlayerGun;
     
     protected List<BaseWeaponModifier> weaponModifiers = new List<BaseWeaponModifier>();
-
-    private static CumulativeWeaponEffects _cumulativeWeaponEffects;
-    private static BaseGunManager _currentGun;
 
     protected bool Reloading;
     protected bool CanShoot;
@@ -47,11 +34,9 @@ public abstract class BaseGunManager : MonoBehaviour
     
     private  void Start()
     {
-        if (_currentGun == null && isPlayerGun)
+        if (Player.Instance.CurrentGun == null && isPlayerGun)
         {
-            _currentGun = Player.Instance.CurrentGun;
             UpdateWeaponEffects();
-            Debug.Log("Start " + _cumulativeWeaponEffects.Damage);
         }
         
         handManager = Player.Instance.GetComponent<HandManager>();
@@ -59,8 +44,6 @@ public abstract class BaseGunManager : MonoBehaviour
         initialBulletAmount = BulletsAmount;
         CanShoot = true;
     }
-    
-    
     
 
     public virtual void Shoot()
@@ -80,7 +63,6 @@ public abstract class BaseGunManager : MonoBehaviour
 
                     bulletRef.SetGun(this);
                     bulletRef.weaponModifiers = weaponModifiers;
-                    //bulletRef.SetWeaponModifier(CurrentWeaponModifier);
                 }
 
                 break;
@@ -119,36 +101,27 @@ public abstract class BaseGunManager : MonoBehaviour
     public void AddModifier(BaseWeaponModifier modifier)
     {
         modifier.OnSelect(this);
-        UpdateWeaponEffects();
         weaponModifiers.Add(modifier);
+        UpdateWeaponEffects();
     }
 
     public void ChangeWeapon()
     {
-        if (Player.Instance.CurrentGun != null)
-        {
-            return;
-        }
-        
-        Debug.Log(_cumulativeWeaponEffects.Damage);
-        
-        Damage = _cumulativeWeaponEffects.Damage;
-        BulletsAmount = _cumulativeWeaponEffects.BulletsAmount;
-        BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
-        FireRate = _cumulativeWeaponEffects.FireRate;
-        BulletShootPos = _cumulativeWeaponEffects.BulletShootPos;
-        weaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
-        
         Player.Instance.CurrentGun = this;
+        
+        Damage = cumulativeWeaponEffects.Damage;
+        BulletsAmount = cumulativeWeaponEffects.BulletsAmount;
+        BulletSpeed = cumulativeWeaponEffects.BulletSpeed;
+        FireRate = cumulativeWeaponEffects.FireRate;
+        weaponModifiers = cumulativeWeaponEffects.WeaponModifiers;
     }
 
     private void UpdateWeaponEffects()
     {
-        _cumulativeWeaponEffects.Damage = Damage;
-        _cumulativeWeaponEffects.BulletsAmount = BulletsAmount;
-        _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
-        _cumulativeWeaponEffects.FireRate = FireRate;
-        _cumulativeWeaponEffects.BulletShootPos = BulletShootPos;
-        _cumulativeWeaponEffects.WeaponModifiers = weaponModifiers;
+        cumulativeWeaponEffects.Damage = Damage;
+        cumulativeWeaponEffects.BulletsAmount = BulletsAmount;
+        cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
+        cumulativeWeaponEffects.FireRate = FireRate;
+        cumulativeWeaponEffects.WeaponModifiers = weaponModifiers;
     }
 }

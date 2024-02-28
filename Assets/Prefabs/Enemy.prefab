@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5186726136197833273
 Transform:
   m_ObjectHideFlags: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2678416409899042885}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc2b7ceefbb824844963654982e23847, type: 3}
   m_Name: 
@@ -123,13 +123,12 @@ MonoBehaviour:
   bullet: {fileID: 1190613028808608853, guid: 39a140b2eae307e4db055ec6ebb4171f, type: 3}
   gunMaterial: {fileID: -6478536213147159724, guid: aa9e7d243402d9d428588402a5f914c9, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  <damage>k__BackingField: 1
-  <bulletsAmount>k__BackingField: 9999
-  <bulletSpeed>k__BackingField: 50
-  <fireRate>k__BackingField: 0.6
-  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
-  <bulletShootPos>k__BackingField:
-  - {fileID: 7639819195190737609}
+  <Damage>k__BackingField: 0
+  <BulletsAmount>k__BackingField: 0
+  <BulletSpeed>k__BackingField: 0
+  <FireRate>k__BackingField: 0
+  <BulletShootPos>k__BackingField: []
+  isPlayerGun: 0
 --- !u!1 &2805311930037773194
 GameObject:
   m_ObjectHideFlags: 0
