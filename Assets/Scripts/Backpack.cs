@@ -26,6 +26,11 @@ public class Backpack : MonoBehaviour
         GameEvents.OnReload?.AddListener(Reload);
     }
     
+    public void ChangeWeapon(GameObject prefab)
+    {
+        weapon = (GameObject)Resources.Load(prefab.name, typeof(GameObject));
+    }
+    
     private void Reload()
     {
         canGrab = true;

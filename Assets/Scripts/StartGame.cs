@@ -5,23 +5,37 @@ using UnityEngine;
 
 public class StartGame : MonoBehaviour
 {
-    private void Update()
+    private void Awake()
     {
-        if (Player.Instance.CurrentGun is not null)
-        {
-            
-        }
+        GameEvents.OnDroppedWeapon?.AddListener(CloseLid);
+        GameEvents.OnPickupWeapon?.AddListener(OpenLid);
     }
 
     [SerializeField] private Animator boxAnimator;
     [SerializeField] private Animator podiumAnimator;
+    private static readonly int HasGun = Animator.StringToHash("HasGun");
+    private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Hand"))
+        if (other.gameObject.CompareTag("Hand") && podiumAnimator.GetBool(HasGun))
         {
-            podiumAnimator.SetBool("ButtonPress", true);
+            podiumAnimator.SetBool(ButtonPress, true);
             boxAnimator.enabled = true;
             GameEvents.OnGameStart?.Invoke();
         }
+    }
+
+    private void OpenLid()
+    {
+        if (Player.Instance.CurrentGun != null)
+        {
+            podiumAnimator.SetBool(HasGun, true);
+        }
+    }
+
+    private void CloseLid()
+    {
+        podiumAnimator.SetBool(HasGun, false);
     }
 }

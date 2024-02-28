@@ -10,4 +10,6 @@ public static class GameEvents
     public static readonly UnityEvent OnReload = new UnityEvent();
     public static readonly UnityEvent OnNextWave = new UnityEvent();
     public static readonly UnityEvent OnGameStart = new UnityEvent();
+    public static readonly UnityEvent OnDroppedWeapon = new UnityEvent();
+    public static readonly UnityEvent OnPickupWeapon = new UnityEvent();
 }

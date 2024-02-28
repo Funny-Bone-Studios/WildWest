@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 6138200212403116448}
   - component: {fileID: 3961345087578621696}
   - component: {fileID: 109659026218984066}
-  - component: {fileID: 2434472055333195810}
   - component: {fileID: 7407634602597419890}
   m_Layer: 7
   m_Name: Hunting Rifle
@@ -33,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
   m_LocalPosition: {x: -0.34385, y: -0.034252, z: 10.347275}
-  m_LocalScale: {x: 52.675987, y: 2.747702, z: 5.30397}
+  m_LocalScale: {x: 10535.197, y: 549.5404, z: 1060.794}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1788040640986349710}
@@ -156,35 +155,14 @@ MonoBehaviour:
   bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   gunMaterial: {fileID: -582317712300197477, guid: acbfb3842e65ba241bc23dd6470c30d1, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  <damage>k__BackingField: 2
-  <bulletsAmount>k__BackingField: 6
-  <bulletSpeed>k__BackingField: 50
-  <fireRate>k__BackingField: 1
-  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
-  <bulletShootPos>k__BackingField:
+  <Damage>k__BackingField: 2
+  <BulletsAmount>k__BackingField: 6
+  <BulletSpeed>k__BackingField: 50
+  <FireRate>k__BackingField: 1
+  <BulletShootPos>k__BackingField:
   - {fileID: 8026462121836502435}
---- !u!114 &2434472055333195810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 296440767004159540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03406cb9132e2de48a994ff305c6087b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
-  gunMaterial: {fileID: -582317712300197477, guid: acbfb3842e65ba241bc23dd6470c30d1, type: 3}
-  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  <damage>k__BackingField: 2
-  <bulletsAmount>k__BackingField: 6
-  <bulletSpeed>k__BackingField: 50
-  <fireRate>k__BackingField: 1
-  <currentWeaponModifier>k__BackingField: {fileID: 3856258029250681110, guid: 58d21658f4b22f34cb65ebcdeba67575, type: 3}
-  <bulletShootPos>k__BackingField:
-  - {fileID: 8026462121836502435}
+  isPlayerGun: 0
+  prefab: {fileID: 296440767004159540}
 --- !u!114 &7407634602597419890
 MonoBehaviour:
   m_ObjectHideFlags: 0

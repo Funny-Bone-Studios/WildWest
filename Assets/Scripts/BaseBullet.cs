@@ -7,7 +7,7 @@ public abstract class BaseBullet : MonoBehaviour
     [SerializeField] protected float bulletDestroyTime;
 
     private BaseGunManager GunManager;
-    public List<BaseWeaponModifier> weaponModifiers { private get; set; } = new List<BaseWeaponModifier>();
+    public List<BaseWeaponModifier> weaponModifiers {  get; set; } = new List<BaseWeaponModifier>();
     
     private void Update()
     {

@@ -421,10 +421,11 @@ MonoBehaviour:
   bullet: {fileID: 1220409200578163758, guid: d5b6eb419e0fd9c4985c212d0304145e, type: 3}
   gunMaterial: {fileID: -4778022940908939834, guid: af1b75fed3f23f94e8b48eaaa57a6516, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
-  <damage>k__BackingField: 3
-  <bulletsAmount>k__BackingField: 1
-  <bulletSpeed>k__BackingField: 30
-  <fireRate>k__BackingField: 0.8
-  <currentWeaponModifier>k__BackingField: {fileID: 5288427443330016536, guid: 1afb815ba8a7e8f40b989888431da02e, type: 3}
-  <bulletShootPos>k__BackingField:
+  <Damage>k__BackingField: 3
+  <BulletsAmount>k__BackingField: 1
+  <BulletSpeed>k__BackingField: 30
+  <FireRate>k__BackingField: 0.8
+  <BulletShootPos>k__BackingField:
   - {fileID: 7875768216880033196}
+  isPlayerGun: 0
+  prefab: {fileID: 8832989229724382138}
