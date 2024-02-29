@@ -32,7 +32,6 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         var gunManager = GetComponent<BaseGunManager>();
         gunManager.ChangeWeapon();
         Backpack.Instance.ChangeWeapon(gunManager.prefab);
-        Debug.Log(gunManager.prefab);
         GameEvents.OnPickupWeapon?.Invoke();
     }
 
