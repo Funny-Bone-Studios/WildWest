@@ -49,7 +49,7 @@ public abstract class BaseGunManager : MonoBehaviour
     {
         if (Player.Instance.CurrentGun == null && isPlayerGun)
         {
-            UpdateWeaponEffects();
+            //UpdateWeaponEffects();
         }
         
         handManager = Player.Instance.GetComponent<HandManager>();
@@ -127,6 +127,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public void ChangeWeapon()
     {
         Player.Instance.CurrentGun = this;
+        UpdateWeaponEffects();
 
         if (lastGunType == null)
         {
