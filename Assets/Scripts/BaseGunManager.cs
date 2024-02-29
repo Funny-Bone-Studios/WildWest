@@ -44,7 +44,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public Quaternion initialRotation;
     public GameObject prefab;
 
-    [SerializeField] protected Rigidbody rb;
+    public Rigidbody rb;
     private  void Start()
     {
         if (Player.Instance.CurrentGun == null && isPlayerGun)

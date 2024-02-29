@@ -24,7 +24,6 @@ public class Backpack : MonoBehaviour
         } 
         
         GameEvents.OnReload?.AddListener(Reload);
-        GameEvents.OnDroppedWeapon?.AddListener(OnWeaponDropped);
     }
     
     public void ChangeWeapon(GameObject prefab)
@@ -43,12 +42,8 @@ public class Backpack : MonoBehaviour
         {
             var weaponInstance = Instantiate(weapon, transform.position, Quaternion.identity);
             weaponInstance.transform.parent = transform;
+            weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
             canGrab = false;
         }
-    }
-    
-    private void OnWeaponDropped()
-    { 
-        weapon.GetComponent<BaseGunManager>().UnfreezeWeapon();
     }
 }
