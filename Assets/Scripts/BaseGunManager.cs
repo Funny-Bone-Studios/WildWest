@@ -46,11 +46,6 @@ public abstract class BaseGunManager : MonoBehaviour
     
     private  void Start()
     {
-        if (Player.Instance.CurrentGun == null && isPlayerGun)
-        {
-            UpdateWeaponEffects();
-        }
-        
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
         rb = GetComponent<Rigidbody>();
@@ -125,6 +120,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public void ChangeWeapon()
     {
         Player.Instance.CurrentGun = this;
+        UpdateWeaponEffects();
 
         if (lastGunType == null)
         {
