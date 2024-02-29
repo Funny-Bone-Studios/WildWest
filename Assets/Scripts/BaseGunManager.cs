@@ -10,11 +10,8 @@ public struct CumulativeWeaponEffects
     public int BulletsAmount;
     public float BulletSpeed;
     public float FireRate;
-    public GameObject[] BulletShootPos;
     public List<BaseWeaponModifier> WeaponModifiers;
 }
-
-
 
 public abstract class BaseGunManager : MonoBehaviour
 {
@@ -47,13 +44,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public GameObject prefab;
 
     private Rigidbody rb;
-
-
-    private void Awake()
-    {
-        prefab = (GameObject)Resources.Load(prefab.name, typeof(GameObject));
-    }
-
+    
     private  void Start()
     {
         if (Player.Instance.CurrentGun == null && isPlayerGun)
@@ -139,14 +130,15 @@ public abstract class BaseGunManager : MonoBehaviour
             return;
         }*/
         
+        Player.Instance.CurrentGun = this;
+        
         Damage = _cumulativeWeaponEffects.Damage;
         BulletsAmount = _cumulativeWeaponEffects.BulletsAmount;
         BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
         FireRate = _cumulativeWeaponEffects.FireRate;
-        BulletShootPos = _cumulativeWeaponEffects.BulletShootPos;
         weaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
         
-        Player.Instance.CurrentGun = this;
+        
         
         /*Damage = cumulativeWeaponEffects.Damage;
         BulletsAmount = cumulativeWeaponEffects.BulletsAmount;
@@ -163,7 +155,6 @@ public abstract class BaseGunManager : MonoBehaviour
         _cumulativeWeaponEffects.BulletsAmount = BulletsAmount;
         _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
         _cumulativeWeaponEffects.FireRate = FireRate;
-        _cumulativeWeaponEffects.BulletShootPos = BulletShootPos;
         _cumulativeWeaponEffects.WeaponModifiers = weaponModifiers;
         
         /*cumulativeWeaponEffects.Damage = Damage;

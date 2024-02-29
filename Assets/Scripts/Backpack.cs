@@ -28,7 +28,7 @@ public class Backpack : MonoBehaviour
     
     public void ChangeWeapon(GameObject prefab)
     {
-        weapon = (GameObject)Resources.Load(prefab.name, typeof(GameObject));
+        weapon = Resources.Load<GameObject>(prefab.name);
     }
     
     private void Reload()
