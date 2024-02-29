@@ -136,6 +136,7 @@ public abstract class BaseGunManager : MonoBehaviour
         }
         else if (lastGunType != Player.Instance.CurrentGun.GetType())
         {
+            lastGunType = Player.Instance.CurrentGun.GetType();
             return;
         }
         
