@@ -33,7 +33,6 @@ public class StartGame : MonoBehaviour
         if (gunList.Contains(Player.Instance.CurrentGun.prefab))
         {
             gunList.Remove(Player.Instance.CurrentGun.prefab);
-            Player.Instance.CurrentGun.transform.SetParent(null);
         }
         
         if (Player.Instance.CurrentGun != null)
