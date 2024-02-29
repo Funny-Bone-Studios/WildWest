@@ -11,8 +11,6 @@ public class StartGame : MonoBehaviour
         GameEvents.OnPickupWeapon?.AddListener(OpenLid);
     }
 
-
-    [SerializeField] private List<GameObject> gunList;
     [SerializeField] private Animator boxAnimator;
     [SerializeField] private Animator podiumAnimator;
     private static readonly int HasGun = Animator.StringToHash("HasGun");
