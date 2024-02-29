@@ -47,11 +47,15 @@ public abstract class BaseGunManager : MonoBehaviour
     public GameObject prefab;
 
     private Rigidbody rb;
-    
-    private  void Start()
+
+
+    private void Awake()
     {
         prefab = (GameObject)Resources.Load(prefab.name, typeof(GameObject));
-        
+    }
+
+    private  void Start()
+    {
         if (Player.Instance.CurrentGun == null && isPlayerGun)
         {
             UpdateWeaponEffects();
