@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
   m_LocalPosition: {x: -0.34385, y: -0.034252, z: 10.347275}
-  m_LocalScale: {x: 10535.197, y: 549.5404, z: 1060.794}
+  m_LocalScale: {x: 52.67599, y: 2.747702, z: 5.30397}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1788040640986349710}
@@ -162,7 +162,10 @@ MonoBehaviour:
   <BulletShootPos>k__BackingField:
   - {fileID: 8026462121836502435}
   isPlayerGun: 1
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 296440767004159540}
+  rb: {fileID: 6138200212403116448}
 --- !u!114 &7407634602597419890
 MonoBehaviour:
   m_ObjectHideFlags: 0

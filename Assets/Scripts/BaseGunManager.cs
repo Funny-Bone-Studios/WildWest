@@ -44,9 +44,11 @@ public abstract class BaseGunManager : MonoBehaviour
     private HandManager handManager;
     protected MeshRenderer meshRenderer;
 
+    public Vector3 initialPosition;
+    public Quaternion initialRotation;
     public GameObject prefab;
 
-    private Rigidbody rb;
+    [SerializeField] protected Rigidbody rb;
 
 
     private void Awake()
@@ -63,7 +65,8 @@ public abstract class BaseGunManager : MonoBehaviour
         
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
-        rb = GetComponent<Rigidbody>();
+        initialPosition = transform.position;
+        initialRotation = transform.rotation;
         initialBulletAmount = BulletsAmount;
         CanShoot = true;
     }

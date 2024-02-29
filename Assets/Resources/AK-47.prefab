@@ -384,7 +384,11 @@ MonoBehaviour:
   <BulletShootPos>k__BackingField:
   - {fileID: 5651773975486609083}
   isPlayerGun: 1
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 6550105833420904608}
+  rb: {fileID: 2463740246560349903}
+  isRack: 0
 --- !u!114 &6695779680779260335
 MonoBehaviour:
   m_ObjectHideFlags: 0
