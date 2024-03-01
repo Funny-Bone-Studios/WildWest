@@ -83,6 +83,7 @@ public class Enemy : MonoBehaviour, IDamageable
         if (!isDead)
         {
             gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
+            anim.enabled = false;
             isDead = true;
             rb.isKinematic = false;
             gameObject.GetComponent<Rigidbody>().AddExplosionForce(3, transform.position, 5, 0.3f, ForceMode.Impulse);
