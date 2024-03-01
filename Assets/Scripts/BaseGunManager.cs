@@ -122,6 +122,7 @@ public abstract class BaseGunManager : MonoBehaviour
         modifier.OnSelect(this);
         weaponModifiers.Add(modifier);
         UpdateWeaponEffects();
+        SetWeaponStats();
     }
 
     public void ChangeWeapon()
@@ -135,13 +136,19 @@ public abstract class BaseGunManager : MonoBehaviour
            return;
         }
         
+        SetWeaponStats();
+
+        _lastGunType = Player.Instance.CurrentGun.GetType();
+    }
+
+    private void SetWeaponStats()
+    {
+
         Damage = _cumulativeWeaponEffects.Damage;
         BulletsAmount = _cumulativeWeaponEffects.BulletsAmount;
         BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
         FireRate = _cumulativeWeaponEffects.FireRate;
         weaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
-        
-        _lastGunType = Player.Instance.CurrentGun.GetType();
     }
 
     private void UpdateWeaponEffects()
