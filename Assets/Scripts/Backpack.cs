@@ -44,6 +44,7 @@ public class Backpack : MonoBehaviour
         {
             var weaponInstance = Instantiate(weapon, transform.position, Quaternion.identity);
             weaponInstance.transform.parent = transform;
+            weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
             canGrab = false;
         }
     }
