@@ -5,13 +5,13 @@ using UnityEngine;
 public abstract class BaseBullet : MonoBehaviour
 {
     [SerializeField] protected float bulletDestroyTime;
-
-    private BaseGunManager GunManager;
-    public List<BaseWeaponModifier> weaponModifiers {  get; set; } = new List<BaseWeaponModifier>();
+    
+    protected BaseGunManager GunManager;
+    protected BaseWeaponModifier WeaponModifier;
     
     private void Update()
     {
-        transform.Translate(Vector3.forward * (GunManager.BulletSpeed * Time.deltaTime));
+        transform.Translate(Vector3.forward * (GunManager.bulletSpeed * Time.deltaTime));
     }
     
     protected void Start()
@@ -20,13 +20,9 @@ public abstract class BaseBullet : MonoBehaviour
         ModifierData data = new ModifierData
         {
             BulletRef = gameObject,
-            CurrentGun = GunManager,
+            CurrentGun = GunManager
         };
-
-        foreach (var modifier in weaponModifiers)
-        {
-            modifier.OnShoot(data);
-        }
+        WeaponModifier.OnShoot(data);
     }
 
     private IEnumerator DestroyBullet()
@@ -38,6 +34,11 @@ public abstract class BaseBullet : MonoBehaviour
     public void SetGun(BaseGunManager gun)
     {
         GunManager = gun;
+    }
+    
+    public void SetBulletType(BaseWeaponModifier weaponModifier)
+    {
+        WeaponModifier = weaponModifier;
     }
     
     protected virtual void OnTriggerEnter(Collider collision)
@@ -62,14 +63,8 @@ public abstract class BaseBullet : MonoBehaviour
             BulletRef = gameObject,
             CurrentGun = GunManager,
         };
-
-        foreach (var modifier in weaponModifiers)
-        {
-            modifier.OnImpact(modifierData);
-        }
         
-        damageable?.ReceiveDamage(GunManager.Damage, collision, gameObject);
-        
+        WeaponModifier.OnImpact(modifierData);
         StartCoroutine(DestroyBullet());
     }
     

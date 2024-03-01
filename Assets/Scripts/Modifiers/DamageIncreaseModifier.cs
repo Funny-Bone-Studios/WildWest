@@ -8,6 +8,6 @@ public class DamageIncreaseModifier : BaseWeaponModifier
     
     public override void OnSelect(BaseGunManager gunManager)
     {
-        gunManager.Damage = (int)(gunManager.Damage * (1 + damageIncreasePercentage));
+        gunManager.damage = (int)(gunManager.damage * (1 + damageIncreasePercentage));
     }
 }

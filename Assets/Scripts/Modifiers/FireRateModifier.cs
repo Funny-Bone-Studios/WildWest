@@ -7,9 +7,9 @@ public class FireRateModifier : BaseWeaponModifier
     [SerializeField, Range(0.0f, 1.0f)] private float percentageIncrease;
     public override void OnSelect(BaseGunManager gunManager)
     {
-        if (gunManager.FireRate >= 0.1)
+        if (gunManager.fireRate >= 0.1)
         {
-            gunManager.FireRate /= 1 + percentageIncrease;
+            gunManager.fireRate /= 1 + percentageIncrease;
         }
     }
 }
