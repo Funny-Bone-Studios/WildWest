@@ -30,7 +30,7 @@ public abstract class BaseGunManager : MonoBehaviour
     
     //[field: SerializeField] protected CumulativeWeaponEffects cumulativeWeaponEffects;
     private static CumulativeWeaponEffects _cumulativeWeaponEffects;
-    private Type lastGunType;
+    private static Type _lastGunType;
     protected List<BaseWeaponModifier> weaponModifiers = new List<BaseWeaponModifier>();
 
     protected bool Reloading;
@@ -127,17 +127,12 @@ public abstract class BaseGunManager : MonoBehaviour
     public void ChangeWeapon()
     {
         Player.Instance.CurrentGun = this;
-        UpdateWeaponEffects();
 
-        if (lastGunType == null)
+        if (_lastGunType != Player.Instance.CurrentGun.GetType())
         {
-            lastGunType = Player.Instance.CurrentGun.GetType();
-            Debug.Log(lastGunType);
-        }
-        else if (lastGunType != Player.Instance.CurrentGun.GetType())
-        {
-            lastGunType = Player.Instance.CurrentGun.GetType();
-            return;
+           UpdateWeaponEffects();
+           _lastGunType = Player.Instance.CurrentGun.GetType();
+           return;
         }
         
         Damage = _cumulativeWeaponEffects.Damage;
@@ -145,6 +140,8 @@ public abstract class BaseGunManager : MonoBehaviour
         BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
         FireRate = _cumulativeWeaponEffects.FireRate;
         weaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
+        
+        _lastGunType = Player.Instance.CurrentGun.GetType();
     }
 
     private void UpdateWeaponEffects()

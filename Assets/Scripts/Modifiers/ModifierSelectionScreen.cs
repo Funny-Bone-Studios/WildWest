@@ -65,6 +65,7 @@ public class ModifierSelectionScreen : MonoBehaviour
 
     private void SelectModifier(int index)
     {
+        Debug.Log("Modifier Selected");
         var gunManager = Player.Instance.CurrentGun;
         //gunManager.currentWeaponModifier = randomModifiers[index].Modifier;
         //gunManager.currentWeaponModifier.OnSelect(gunManager);
@@ -74,6 +75,12 @@ public class ModifierSelectionScreen : MonoBehaviour
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 400;
 
         ModifierSelected = true;
+        
+        foreach (var uiPanel in UIPanels)
+        {
+            var panel = uiPanel.GetComponent<UIChoicePanel>();
+            panel.selectButton.onClick.RemoveAllListeners();
+        }
     }
     
 }
