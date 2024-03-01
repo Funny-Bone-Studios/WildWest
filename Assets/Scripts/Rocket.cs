@@ -9,6 +9,7 @@ public class Rocket : MonoBehaviour
     
     private void OnTriggerEnter(Collider collision)
     {
+        
         Instantiate(explosion, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }

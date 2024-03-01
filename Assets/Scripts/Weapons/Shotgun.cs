@@ -8,35 +8,35 @@ public class Shotgun : BaseGunManager
     
     public override void Shoot()
     {
-        switch (BulletsAmount)
+        switch (bulletsAmount)
         {
-            case > 0 when !base.Reloading && base.CanShoot:
+            case > 0 when !base.reloading && base.canShoot:
             {
-                BulletsAmount--;
+                bulletsAmount--;
                 for (var i = 0; i < 9; i++)
                 {
                     var randomRotation = Quaternion.Euler(Random.Range(spreadRate, -spreadRate),
                         Random.Range(spreadRate, -spreadRate), 0);
-                    var spawnPos = BulletShootPos[i].transform.position;
-                    var spawnRot = BulletShootPos[i].gameObject.transform.rotation * randomRotation;
+                    var spawnPos = bulletShootPos[i].transform.position;
+                    var spawnRot = bulletShootPos[i].gameObject.transform.rotation * randomRotation;
                     var projectile = Instantiate(bullet, spawnPos, spawnRot);
                     var bulletRef = projectile.GetComponent<BaseBullet>();
 
                     bulletRef.SetGun(this);
-                    bulletRef.weaponModifiers = weaponModifiers;
+                    bulletRef.SetBulletType(currentWeaponModifier);
                 }
 
                 break;
             }
-            case <= 0 when !Reloading:
-                Reloading = true;
+            case <= 0 when !reloading:
+                reloading = true;
                 var material = gunMaterialReloading;
                 base.meshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
                 break;
         }
         
-        if (CanShoot)
+        if (canShoot)
         {
             StartCoroutine(ControlFireRate());
         }
@@ -45,8 +45,8 @@ public class Shotgun : BaseGunManager
     
     private IEnumerator ControlFireRate()
     {
-        CanShoot = false;
-        yield return new WaitForSeconds(FireRate);
-        CanShoot = true;
+        canShoot = false;
+        yield return new WaitForSeconds(fireRate);
+        canShoot = true;
     }
 }

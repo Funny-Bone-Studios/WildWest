@@ -15,7 +15,7 @@ public abstract class BaseWeaponModifier : MonoBehaviour
 {
     public virtual void OnImpact(ModifierData data)
     {
-        data.Damageable?.ReceiveDamage(data.CurrentGun.Damage, data.Col, data.BulletRef);
+        data.Damageable?.ReceiveDamage(data.CurrentGun.damage, data.Col, data.BulletRef);
     }
     
     public virtual void OnSelect(BaseGunManager gunManager)
