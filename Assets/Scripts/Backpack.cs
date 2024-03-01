@@ -30,7 +30,6 @@ public class Backpack : MonoBehaviour
     {
         prefab.name = prefab.name.Replace("(Clone)", "");
         weapon = Resources.Load<GameObject>(prefab.name);
-        Debug.Log(weapon);
     }
     
     private void Reload()

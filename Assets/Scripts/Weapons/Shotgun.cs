@@ -33,6 +33,7 @@ public class Shotgun : BaseGunManager
                 var material = gunMaterialReloading;
                 base.meshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
+                StartCoroutine(DestroyGun());
                 break;
         }
         
@@ -41,6 +42,12 @@ public class Shotgun : BaseGunManager
             StartCoroutine(ControlFireRate());
         }
         
+    }
+    
+    private IEnumerator DestroyGun()
+    {
+        yield return new WaitForSeconds(2);
+        Destroy(gameObject);
     }
     
     private IEnumerator ControlFireRate()

@@ -28,7 +28,14 @@ public class RocketLauncher : BaseGunManager
             case <= 0 when !Reloading:
                 var material = gunMaterialReloading;
                 meshRenderer.material = material;
+                StartCoroutine(DestroyGun());
                 break;
         }
+    }
+    
+    private IEnumerator DestroyGun()
+    {
+        yield return new WaitForSeconds(2);
+        Destroy(gameObject);
     }
 }

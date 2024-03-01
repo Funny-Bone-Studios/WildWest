@@ -91,6 +91,7 @@ public abstract class BaseGunManager : MonoBehaviour
                 var material = gunMaterialReloading;
                 meshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
+                StartCoroutine(DestroyGun());
                 break;
         }
 
@@ -98,6 +99,12 @@ public abstract class BaseGunManager : MonoBehaviour
         {
             StartCoroutine(ControlFireRate());
         }
+    }
+
+    private IEnumerator DestroyGun()
+    {
+        yield return new WaitForSeconds(2);
+        Destroy(gameObject);
     }
 
     private IEnumerator ControlFireRate()
