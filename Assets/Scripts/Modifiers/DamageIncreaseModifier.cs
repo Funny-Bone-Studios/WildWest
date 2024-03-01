@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,6 +9,6 @@ public class DamageIncreaseModifier : BaseWeaponModifier
     
     public override void OnSelect(BaseGunManager gunManager)
     {
-        gunManager.Damage = (int)(gunManager.Damage * (1 + damageIncreasePercentage));
+        gunManager.Damage = (int)Math.Round(gunManager.Damage * (1 + damageIncreasePercentage));
     }
 }
