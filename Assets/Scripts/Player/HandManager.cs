@@ -19,6 +19,9 @@ public class HandManager : MonoBehaviour
     public InputActionReference RSideTrigger;
     private static readonly int IsGrabbed = Animator.StringToHash("isGrabbed");
 
+    private bool canPunchLHand;
+    private bool canPunchRHand;
+
     private void Awake()
     {
         LSideTrigger.action.started += OnButtonPressLeft;
@@ -30,11 +33,13 @@ public class HandManager : MonoBehaviour
         if (!HandClosedLeft)
         {
             HandClosedLeft = true;
+            canPunchLHand = true;
             LHandAnimator.SetBool(IsGrabbed, true);
         }
         else
         {
             HandClosedLeft = false;
+            canPunchLHand = false;
             LHandAnimator.SetBool(IsGrabbed, false);
         }
 
@@ -45,11 +50,13 @@ public class HandManager : MonoBehaviour
         if (!HandClosedRight)
         {
             HandClosedRight = true;
+            canPunchRHand = true;
             RHandAnimator.SetBool(IsGrabbed, true);
         }
         else
         {
             HandClosedRight = false;
+            canPunchRHand = false;
             RHandAnimator.SetBool(IsGrabbed, false);
         }
 

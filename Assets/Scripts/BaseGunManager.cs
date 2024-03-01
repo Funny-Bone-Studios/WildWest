@@ -1,7 +1,17 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+
+public struct CumulativeWeaponEffects
+{
+    public int Damage;
+    public int BulletsAmount;
+    public float BulletSpeed;
+    public float FireRate;
+    public List<BaseWeaponModifier> WeaponModifiers;
+}
 
 public abstract class BaseGunManager : MonoBehaviour
 {
@@ -9,42 +19,54 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected Material gunMaterial;
     [SerializeField] protected Material gunMaterialReloading;
 
-    [field: SerializeField] public int damage { get; set; }
+    [field: SerializeField] public int Damage { get; set; }
 
     //[field: SerializeField] public float reloadTime {get; set;}
-    [field: SerializeField] public int bulletsAmount { get; set; }
-    [field: SerializeField] public float bulletSpeed { get; set; }
-    [field: SerializeField] public float fireRate { get; set; }
-    [field: SerializeField] public BaseWeaponModifier currentWeaponModifier { get; set; }
-    [field: SerializeField] public GameObject[] bulletShootPos { get; set; }
+    [field: SerializeField] public int BulletsAmount { get; set; }
+    [field: SerializeField] public float BulletSpeed { get; set; }
+    [field: SerializeField] public float FireRate { get; set; }
+    [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
+    [SerializeField] private bool isPlayerGun;
+    
+    //[field: SerializeField] protected CumulativeWeaponEffects cumulativeWeaponEffects;
+    private static CumulativeWeaponEffects _cumulativeWeaponEffects;
+    private Type lastGunType;
+    protected List<BaseWeaponModifier> weaponModifiers = new List<BaseWeaponModifier>();
 
-    protected bool reloading;
-    protected bool canShoot;
+    protected bool Reloading;
+    protected bool CanShoot;
     
     private int initialBulletAmount;
     private HandManager handManager;
     protected MeshRenderer meshRenderer;
-    
 
+    public GameObject prefab;
+
+    private Rigidbody rb;
     
-    private void Start()
+    private  void Start()
     {
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
-        initialBulletAmount = bulletsAmount;
-        canShoot = true;
+        rb = GetComponent<Rigidbody>();
+        initialBulletAmount = BulletsAmount;
+        CanShoot = true;
     }
-    
+
+    public void UnfreezeWeapon()
+    {
+        rb.isKinematic = false;
+    }
 
     public virtual void Shoot()
     {
-        switch (bulletsAmount)
+        switch (BulletsAmount)
         {
-            case > 0 when !reloading && canShoot:
+            case > 0 when !Reloading && CanShoot:
             {
-                bulletsAmount--;
+                BulletsAmount--;
 
-                foreach (var position in bulletShootPos)
+                foreach (var position in BulletShootPos)
                 {
                     var spawnPos = position.transform.position;
                     var spawnRot = position.gameObject.transform.rotation;
@@ -52,20 +74,20 @@ public abstract class BaseGunManager : MonoBehaviour
                     var bulletRef = projectile.GetComponent<BaseBullet>();
 
                     bulletRef.SetGun(this);
-                    bulletRef.SetBulletType(currentWeaponModifier);
+                    bulletRef.weaponModifiers = weaponModifiers;
                 }
 
                 break;
             }
-            case <= 0 when !reloading:
-                reloading = true;
+            case <= 0 when !Reloading:
+                Reloading = true;
                 var material = gunMaterialReloading;
                 meshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
                 break;
         }
 
-        if (canShoot)
+        if (CanShoot)
         {
             StartCoroutine(ControlFireRate());
         }
@@ -73,9 +95,9 @@ public abstract class BaseGunManager : MonoBehaviour
 
     private IEnumerator ControlFireRate()
     {
-        canShoot = false;
-        yield return new WaitForSeconds(fireRate);
-        canShoot = true;
+        CanShoot = false;
+        yield return new WaitForSeconds(FireRate);
+        CanShoot = true;
     }
 
     public void CallDeferred(IEnumerator caller)
@@ -86,5 +108,43 @@ public abstract class BaseGunManager : MonoBehaviour
     public void CallDeferred(Action caller)
     {
         caller.Invoke();
+    }
+    
+    public void AddModifier(BaseWeaponModifier modifier)
+    {
+        modifier.OnSelect(this);
+        weaponModifiers.Add(modifier);
+        UpdateWeaponEffects();
+    }
+
+    public void ChangeWeapon()
+    {
+        Player.Instance.CurrentGun = this;
+        UpdateWeaponEffects();
+
+        if (lastGunType == null)
+        {
+            lastGunType = Player.Instance.CurrentGun.GetType();
+            Debug.Log(lastGunType);
+        }
+        else if (lastGunType != Player.Instance.CurrentGun.GetType())
+        {
+            return;
+        }
+        
+        Damage = _cumulativeWeaponEffects.Damage;
+        BulletsAmount = _cumulativeWeaponEffects.BulletsAmount;
+        BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
+        FireRate = _cumulativeWeaponEffects.FireRate;
+        weaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
+    }
+
+    private void UpdateWeaponEffects()
+    {
+        _cumulativeWeaponEffects.Damage = Damage;
+        _cumulativeWeaponEffects.BulletsAmount = BulletsAmount;
+        _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
+        _cumulativeWeaponEffects.FireRate = FireRate;
+        _cumulativeWeaponEffects.WeaponModifiers = weaponModifiers;
     }
 }

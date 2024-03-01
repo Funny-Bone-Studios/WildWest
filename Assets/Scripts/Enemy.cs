@@ -53,7 +53,10 @@ public class Enemy : MonoBehaviour, IDamageable
     
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
-        if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
+        if (weaponRef is not null)
+        {
+            if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
+        }
         
         var normalDamage = amount;
         var critDamage = health;
@@ -185,7 +188,7 @@ public class Enemy : MonoBehaviour, IDamageable
         Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
-            gun.Shoot();
+            //gun.Shoot();
         }
        
         nextAttackTime = Time.time + attackRate;
