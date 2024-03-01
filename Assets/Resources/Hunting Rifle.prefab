@@ -115,7 +115,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -162,7 +162,10 @@ MonoBehaviour:
   <BulletShootPos>k__BackingField:
   - {fileID: 8026462121836502435}
   isPlayerGun: 1
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 296440767004159540}
+  rb: {fileID: 6138200212403116448}
 --- !u!114 &7407634602597419890
 MonoBehaviour:
   m_ObjectHideFlags: 0

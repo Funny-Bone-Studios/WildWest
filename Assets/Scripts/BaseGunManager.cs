@@ -40,15 +40,22 @@ public abstract class BaseGunManager : MonoBehaviour
     private HandManager handManager;
     protected MeshRenderer meshRenderer;
 
+    public Vector3 initialPosition;
+    public Quaternion initialRotation;
     public GameObject prefab;
 
-    private Rigidbody rb;
-    
+    public Rigidbody rb;
     private  void Start()
     {
+        if (Player.Instance.CurrentGun == null && isPlayerGun)
+        {
+            //UpdateWeaponEffects();
+        }
+        
         handManager = Player.Instance.GetComponent<HandManager>();
         meshRenderer = gameObject.GetComponent<MeshRenderer>();
-        rb = GetComponent<Rigidbody>();
+        initialPosition = transform.position;
+        initialRotation = transform.rotation;
         initialBulletAmount = BulletsAmount;
         CanShoot = true;
     }
@@ -129,6 +136,7 @@ public abstract class BaseGunManager : MonoBehaviour
         }
         else if (lastGunType != Player.Instance.CurrentGun.GetType())
         {
+            lastGunType = Player.Instance.CurrentGun.GetType();
             return;
         }
         
