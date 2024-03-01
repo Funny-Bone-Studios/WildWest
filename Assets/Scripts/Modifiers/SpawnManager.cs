@@ -60,6 +60,12 @@ public class SpawnManager : MonoBehaviour
         GameEvents.OnGameStart.AddListener(StartGame);
     }
 
+    private void Start() //Remove this method
+    {
+        StartCoroutine(SpawnWave());
+        gameStarted = true;
+    }
+
     private void StartGame()
     {
         StartCoroutine(SpawnWave());

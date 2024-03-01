@@ -14,7 +14,7 @@ public class Enemy : MonoBehaviour, IDamageable
     public AudioClip[] deathSounds;
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
-    [SerializeField] private bool isDead;
+    public bool isDead;
     [SerializeField] private BaseGunManager gun;
     
     //AI Vars
@@ -26,6 +26,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int attackDistance;
     [SerializeField] private float attackRate;
     [SerializeField] private LayerMask playerLayer;
+    [SerializeField] private Animator anim;
     private float nextAttackTime;
     private Rigidbody rb;
     
@@ -39,11 +40,16 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private bool isWandering;
     private State currentState;
-    
+    private static readonly int Walk = Animator.StringToHash("Walk");
+    private static readonly int Idle = Animator.StringToHash("Idle");
+    private static readonly int Idle2 = Animator.StringToHash("Idle2");
+    private static readonly int PrimeAttack = Animator.StringToHash("PrimeAttack");
+
     private void Start()
     {
         navAgent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     private void FixedUpdate()
@@ -79,6 +85,7 @@ public class Enemy : MonoBehaviour, IDamageable
             gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
             isDead = true;
             rb.isKinematic = false;
+            gameObject.GetComponent<Rigidbody>().AddExplosionForce(3, transform.position, 5, 0.3f, ForceMode.Impulse);
             StartCoroutine(Death());
         }
         
@@ -132,6 +139,10 @@ public class Enemy : MonoBehaviour, IDamageable
 
         navAgent.SetDestination(randPoint);
         isWandering = true;
+        anim.SetTrigger(Walk);
+        anim.ResetTrigger(Idle);
+        anim.ResetTrigger(Idle2);
+        
         StartCoroutine(WanderDelay());
     }
 
@@ -143,6 +154,10 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             yield return null;
         }
+        
+        anim.ResetTrigger(Walk);
+        anim.SetTrigger(Idle);
+        anim.SetTrigger(Idle2);
         
         yield return new WaitForSeconds(wanderWaitTime);
         isWandering = false;
@@ -160,6 +175,11 @@ public class Enemy : MonoBehaviour, IDamageable
         if (Vector3.Distance(transform.position, Player.Instance.transform.position) <= attackDistance)
         {
             currentState = State.Attacking;
+            anim.SetTrigger(PrimeAttack);
+            anim.ResetTrigger(Walk);
+            anim.ResetTrigger(Idle);
+            anim.ResetTrigger(Idle2);
+            
         }
     }
 
@@ -168,6 +188,10 @@ public class Enemy : MonoBehaviour, IDamageable
 
         if (Vector3.Distance(transform.position, Player.Instance.transform.position) > attackDistance)
         {
+            anim.SetTrigger(Walk);
+            anim.ResetTrigger(PrimeAttack);
+            anim.ResetTrigger(Idle);
+            anim.ResetTrigger(Idle2);
             currentState = State.Chasing;
             return;
         }
@@ -189,6 +213,7 @@ public class Enemy : MonoBehaviour, IDamageable
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
             //gun.Shoot();
+            anim.SetTrigger("");
         }
        
         nextAttackTime = Time.time + attackRate;
