@@ -44,6 +44,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private static readonly int Idle = Animator.StringToHash("Idle");
     private static readonly int Idle2 = Animator.StringToHash("Idle2");
     private static readonly int PrimeAttack = Animator.StringToHash("PrimeAttack");
+    private static readonly int Fire = Animator.StringToHash("Fire");
 
     private void Start()
     {
@@ -177,9 +178,9 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             currentState = State.Attacking;
             anim.SetTrigger(PrimeAttack);
-            anim.ResetTrigger(Walk);
-            anim.ResetTrigger(Idle);
-            anim.ResetTrigger(Idle2);
+            //anim.ResetTrigger(Walk);
+            //anim.ResetTrigger(Idle);
+            //anim.ResetTrigger(Idle2);
             
         }
     }
@@ -190,9 +191,9 @@ public class Enemy : MonoBehaviour, IDamageable
         if (Vector3.Distance(transform.position, Player.Instance.transform.position) > attackDistance)
         {
             anim.SetTrigger(Walk);
-            anim.ResetTrigger(PrimeAttack);
-            anim.ResetTrigger(Idle);
-            anim.ResetTrigger(Idle2);
+            //anim.ResetTrigger(PrimeAttack);
+            //anim.ResetTrigger(Idle);
+            //anim.ResetTrigger(Idle2);
             currentState = State.Chasing;
             return;
         }
@@ -214,7 +215,7 @@ public class Enemy : MonoBehaviour, IDamageable
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
             //gun.Shoot();
-            anim.SetTrigger("");
+            anim.SetTrigger(Fire);
         }
        
         nextAttackTime = Time.time + attackRate;
