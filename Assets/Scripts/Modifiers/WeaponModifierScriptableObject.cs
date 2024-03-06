@@ -10,4 +10,6 @@ public class WeaponModifierScriptableObject : ScriptableObject
     public string ModifierDescription;
     public Texture2D ModifierIcon;
     public BaseWeaponModifier Modifier;
+    [Range(0, 1)]
+    public float spawnChance;
 }
