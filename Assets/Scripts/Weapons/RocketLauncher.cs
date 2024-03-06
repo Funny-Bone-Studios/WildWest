@@ -6,11 +6,11 @@ public class RocketLauncher : BaseGunManager
 {
     public override void Shoot()
     {
-        switch (BulletsAmount)
+        switch (CurrentAmmo)
         {
             case > 0 when !Reloading && CanShoot:
             {
-                BulletsAmount--;
+                CurrentAmmo--;
 
                 foreach (var position in BulletShootPos)
                 {
@@ -20,14 +20,14 @@ public class RocketLauncher : BaseGunManager
                     var bulletRef = projectile.GetComponent<BaseBullet>();
 
                     bulletRef.SetGun(this);
-                    bulletRef.weaponModifiers = weaponModifiers;
+                    bulletRef.weaponModifiers = WeaponModifiers;
                 }
 
                 break;
             }
             case <= 0 when !Reloading:
                 var material = gunMaterialReloading;
-                meshRenderer.material = material;
+                MeshRenderer.material = material;
                 StartCoroutine(DestroyGun());
                 break;
         }
