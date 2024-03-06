@@ -27,6 +27,8 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private float attackRate;
     [SerializeField] private LayerMask playerLayer;
     [SerializeField] private Animator anim;
+    [SerializeField] private float edgeThreshold = 2;
+    [SerializeField] private float navMeshRadius = 50;
     private float nextAttackTime;
     private Rigidbody rb;
     private bool firstSpawn = true;
@@ -129,30 +131,53 @@ public class Enemy : MonoBehaviour, IDamageable
             currentState = State.Chasing;
             return;
         }
-        
+
         if (isWandering) return;
 
-        Vector3 randPoint;
+        Vector3 destinationPoint;
+
         if (firstSpawn)
         {
-            randPoint = transform.position + transform.forward * wanderRadius;
+            destinationPoint = transform.position + transform.forward * wanderRadius;
             firstSpawn = false;
         }
-        else
+        else if (Vector3.Distance(transform.position, Vector3.zero) < navMeshRadius - edgeThreshold)
         {
             var randX = Random.Range(-wanderRadius, wanderRadius);
             var randZ = Random.Range(-wanderRadius, wanderRadius);
             var position = transform.position;
-            randPoint = new Vector3(position.x + randX, 0, position.z + randZ);
+            destinationPoint = new Vector3(position.x + randX, 0, position.z + randZ);
         }
-        
-        navAgent.SetDestination(randPoint);
+        else
+        {
+            // If the enemy is near the edge of the navMesh, move towards the center
+            Vector3 toCenter = Vector3.zero - transform.position;
+            toCenter = toCenter.normalized * wanderRadius;
+            destinationPoint = transform.position + toCenter;
+        }
+
+        navAgent.SetDestination(destinationPoint);
         isWandering = true;
         anim.SetTrigger(Walk);
         anim.ResetTrigger(Idle);
         anim.ResetTrigger(Idle2);
-        
+
         StartCoroutine(WanderDelay());
+    }
+    
+    void OnDrawGizmos()
+    {
+        // Draw the navMeshRadius
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius);
+
+        // Draw the edgeThreshold
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius - edgeThreshold);
+
+        // Draw the wanderRadius
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, wanderRadius);
     }
 
     private IEnumerator WanderDelay()
