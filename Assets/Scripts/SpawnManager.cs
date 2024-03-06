@@ -44,6 +44,7 @@ public class SpawnManager : MonoBehaviour
     private bool stopSpawning;
     public bool canAdvanceWave;
     private bool gameStarted;
+    private List<Transform> availableSpawnLocations = new List<Transform>();
    
 
     private void Awake()
@@ -60,11 +61,11 @@ public class SpawnManager : MonoBehaviour
         GameEvents.OnGameStart.AddListener(StartGame);
     }
 
-    /*private void Start() //Remove this method
+    private void Start() //Remove this method
     {
         StartCoroutine(SpawnWave());
         gameStarted = true;
-    }*/
+    }
 
     private void StartGame()
     {
@@ -130,8 +131,20 @@ public class SpawnManager : MonoBehaviour
     private void SpawnEnemy(EnemyType enemyType)
     {
 
-        var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
+        if (availableSpawnLocations.Count == 0)
+        {
+            availableSpawnLocations.AddRange(spawnLocations);
+        }
+        
+        /*var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
         Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
+        RemainingEnemies++;*/
+        
+        var randIndex = Random.Range(0, availableSpawnLocations.Count);
+        var randSpawnPoint = availableSpawnLocations[randIndex];
+        availableSpawnLocations.RemoveAt(randIndex);
+        
+        Instantiate(enemyType.prefab, randSpawnPoint.position, enemyType.prefab.transform.rotation);
         RemainingEnemies++;
     }
 
