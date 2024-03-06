@@ -47,7 +47,7 @@ public class StartGame : MonoBehaviour
         if (!gunList.Contains(Player.Instance.CurrentGun.prefab))
         {
             gunList.Add(Player.Instance.CurrentGun.prefab);
-            (Player.Instance.CurrentGun.transform).SetParent(gameObject.transform);
+            (Player.Instance.CurrentGun.transform).SetParent(gameObject.transform.root);
             Player.Instance.CurrentGun.transform.SetPositionAndRotation(Player.Instance.CurrentGun.initialPosition, Player.Instance.CurrentGun.initialRotation);
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine;
 public class EnemyBullet : MonoBehaviour
 {
     
-    [SerializeField] protected float bulletDestroyTime;
+    [SerializeField] private float bulletDestroyTime;
 
     private EnemyGun enemyGun;
     
