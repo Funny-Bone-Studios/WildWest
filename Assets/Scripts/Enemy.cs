@@ -29,7 +29,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private Animator anim;
     private float nextAttackTime;
     private Rigidbody rb;
-    
+    private bool firstSpawn = true;
     private NavMeshAgent navAgent;
     private enum State
     {
@@ -130,13 +130,22 @@ public class Enemy : MonoBehaviour, IDamageable
             return;
         }
         
-        if (isWandering) return; 
-        
-        var randX = Random.Range(-wanderRadius, wanderRadius);
-        var randZ = Random.Range(-wanderRadius, wanderRadius);
-        var position = transform.position;
-        var randPoint = new Vector3(position.x + randX, 0, position.z + randZ);
+        if (isWandering) return;
 
+        Vector3 randPoint;
+        if (firstSpawn)
+        {
+            randPoint = transform.position + transform.forward * wanderRadius;
+            firstSpawn = false;
+        }
+        else
+        {
+            var randX = Random.Range(-wanderRadius, wanderRadius);
+            var randZ = Random.Range(-wanderRadius, wanderRadius);
+            var position = transform.position;
+            randPoint = new Vector3(position.x + randX, 0, position.z + randZ);
+        }
+        
         navAgent.SetDestination(randPoint);
         isWandering = true;
         anim.SetTrigger(Walk);
