@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int deathDelay;
     public bool isDead;
     [SerializeField] private BaseGunManager gun;
+    [SerializeField] private Animator anim;
     
     //AI Vars
     [Header("AI Settings")]
@@ -25,10 +26,10 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private float chaseStopDistance;
     [SerializeField] private int attackDistance;
     [SerializeField] private float attackRate;
-    [SerializeField] private LayerMask playerLayer;
-    [SerializeField] private Animator anim;
     [SerializeField] private float edgeThreshold = 2;
     [SerializeField] private float navMeshRadius = 50;
+    [SerializeField] private LayerMask playerLayer;
+    
     private float nextAttackTime;
     private Rigidbody rb;
     private bool firstSpawn = true;
