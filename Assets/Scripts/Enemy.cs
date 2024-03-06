@@ -30,6 +30,14 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private float navMeshRadius = 50;
     [SerializeField] private LayerMask playerLayer;
     
+    [Header("Gizmo Settings")]
+    [SerializeField] private bool drawNavMeshRadius;
+    [SerializeField] private bool drawEdgeThreshold;
+    [SerializeField] private bool drawWanderRadius;
+    [SerializeField] private bool drawChaseRange;
+    [SerializeField] private bool drawChaseStopDistance;
+    [SerializeField] private bool drawAttackDistance;
+    
     private float nextAttackTime;
     private Rigidbody rb;
     private bool firstSpawn = true;
@@ -165,21 +173,6 @@ public class Enemy : MonoBehaviour, IDamageable
 
         StartCoroutine(WanderDelay());
     }
-    
-    void OnDrawGizmos()
-    {
-        // Draw the navMeshRadius
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius);
-
-        // Draw the edgeThreshold
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius - edgeThreshold);
-
-        // Draw the wanderRadius
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, wanderRadius);
-    }
 
     private IEnumerator WanderDelay()
     {
@@ -252,6 +245,48 @@ public class Enemy : MonoBehaviour, IDamageable
         }
        
         nextAttackTime = Time.time + attackRate;
+    }
+    
+    void OnDrawGizmos()
+    {
+        // Draw the navMeshRadius
+        if (drawNavMeshRadius)
+        {
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius);
+        }
+        
+        // Draw the edgeThreshold
+        if (drawEdgeThreshold)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius - edgeThreshold);
+        }
+        
+        // Draw the wanderRadius
+        if (drawWanderRadius)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(transform.position, wanderRadius);
+        }
+
+        if (drawChaseRange)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, chaseRange);
+        }
+
+        if (drawChaseStopDistance)
+        {
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawWireSphere(transform.position, chaseStopDistance);
+        }
+
+        if (drawAttackDistance)
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(transform.position, attackDistance);
+        }
     }
 
     #endregion

@@ -199,16 +199,24 @@ MonoBehaviour:
   deathDelay: 4
   isDead: 0
   gun: {fileID: 0}
+  anim: {fileID: 3758373953100861702}
   wanderRadius: 5
   wanderWaitTime: 5
   chaseRange: 5
   chaseStopDistance: 5
   attackDistance: 5
   attackRate: 1.5
+  edgeThreshold: 2
+  navMeshRadius: 50
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
-  anim: {fileID: 3758373953100861702}
+  drawNavMeshRadius: 0
+  drawEdgeThreshold: 0
+  drawWanderRadius: 0
+  drawChaseRange: 0
+  drawChaseStopDistance: 0
+  drawAttackDistance: 0
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0
