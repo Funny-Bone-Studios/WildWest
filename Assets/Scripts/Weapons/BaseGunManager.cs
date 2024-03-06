@@ -47,7 +47,7 @@ public abstract class BaseGunManager : MonoBehaviour
         MeshRenderer = gameObject.GetComponent<MeshRenderer>();
         initialPosition = transform.position;
         initialRotation = transform.rotation;
-        CurrentAmmo = MaxAmmo;
+        CurrentAmmo = _cumulativeWeaponEffects.MaxAmmo != 0 ? _cumulativeWeaponEffects.MaxAmmo : MaxAmmo;
         CanShoot = true;
     }
 
