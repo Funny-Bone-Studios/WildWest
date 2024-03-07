@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
+using Random = UnityEngine.Random;
 
 public class ModifierSelectionScreen : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class ModifierSelectionScreen : MonoBehaviour
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
     private WeaponModifierScriptableObject[] randomModifiers;
+    private float initialMoveSpeed;
+    private float initialTurnSpeed;
     
 
     private void Awake()
@@ -34,6 +37,8 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void Start()
     {
         choicesContainer.SetActive(false);
+        initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
+        initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
     }
 
     private void OnNextWave()
@@ -44,12 +49,9 @@ public class ModifierSelectionScreen : MonoBehaviour
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0;
         
-        randomModifiers = new WeaponModifierScriptableObject[3];
-        for (var i = 0; i < randomModifiers.Length; i++)
-        {
-            randomModifiers[i] = currentGunModifiers.GetRandomModifier();
-        }
+        GenerateModifierOptions();
         
+        // bind the random modifiers to the UI panels
         for (var i = 0; i < UIPanels.Length; i++)
         {
             var panel = UIPanels[i].GetComponent<UIChoicePanel>();
@@ -65,22 +67,43 @@ public class ModifierSelectionScreen : MonoBehaviour
 
     private void SelectModifier(int index)
     {
-        Debug.Log("Modifier Selected");
         var gunManager = Player.Instance.CurrentGun;
-        //gunManager.currentWeaponModifier = randomModifiers[index].Modifier;
-        //gunManager.currentWeaponModifier.OnSelect(gunManager);
         gunManager.AddModifier(randomModifiers[index].Modifier);
         
-        Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 3;
-        Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 400;
+        Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = initialMoveSpeed;
+        Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
 
         ModifierSelected = true;
         
+        // unbind the buttons
         foreach (var uiPanel in UIPanels)
         {
             var panel = uiPanel.GetComponent<UIChoicePanel>();
             panel.selectButton.onClick.RemoveAllListeners();
         }
+    }
+    
+    private void GenerateModifierOptions()
+    {
+        // Create a HashSet to store unique modifiers
+        var uniqueModifiers = new HashSet<WeaponModifierScriptableObject>();
+
+        const int requiredNumberOfModifiers = 3;
+        while (uniqueModifiers.Count < requiredNumberOfModifiers)
+        {
+            var randModifier = currentGunModifiers.GetRandomModifier();
+            var spawnChance = 1 - randModifier.spawnChance;
+
+            // Check if the modifier is unique and meets the spawn chance condition
+            if (Random.value <= spawnChance)
+            {
+                uniqueModifiers.Add(randModifier);
+            }
+        }
+
+        // Convert the HashSet to an array
+        randomModifiers = new WeaponModifierScriptableObject[uniqueModifiers.Count];
+        uniqueModifiers.CopyTo(randomModifiers);
     }
     
 }

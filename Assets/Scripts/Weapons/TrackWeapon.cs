@@ -42,6 +42,8 @@ protected override void Awake()
         transform.SetParent(interactorsSelecting[0].transform);
         
         var gunManager = GetComponent<BaseGunManager>();
+        if (gunManager == null) return;
+        
         gunManager.ChangeWeapon();
         Backpack.Instance.ChangeWeapon(gunManager.prefab);
         GameEvents.OnPickupWeapon?.Invoke();

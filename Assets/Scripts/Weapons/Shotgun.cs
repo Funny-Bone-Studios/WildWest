@@ -8,11 +8,11 @@ public class Shotgun : BaseGunManager
     
     public override void Shoot()
     {
-        switch (BulletsAmount)
+        switch (CurrentAmmo)
         {
             case > 0 when !base.Reloading && base.CanShoot:
             {
-                BulletsAmount--;
+                CurrentAmmo--;
                 for (var i = 0; i < 9; i++)
                 {
                     var randomRotation = Quaternion.Euler(Random.Range(spreadRate, -spreadRate),
@@ -23,7 +23,7 @@ public class Shotgun : BaseGunManager
                     var bulletRef = projectile.GetComponent<BaseBullet>();
 
                     bulletRef.SetGun(this);
-                    bulletRef.weaponModifiers = weaponModifiers;
+                    bulletRef.weaponModifiers = WeaponModifiers;
                 }
 
                 break;
@@ -31,7 +31,7 @@ public class Shotgun : BaseGunManager
             case <= 0 when !Reloading:
                 Reloading = true;
                 var material = gunMaterialReloading;
-                base.meshRenderer.material = material;
+                base.MeshRenderer.material = material;
                 GameEvents.OnReload?.Invoke();
                 StartCoroutine(DestroyGun());
                 break;

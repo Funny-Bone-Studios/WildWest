@@ -44,6 +44,7 @@ public class SpawnManager : MonoBehaviour
     private bool stopSpawning;
     public bool canAdvanceWave;
     private bool gameStarted;
+    private List<Transform> availableSpawnLocations = new List<Transform>();
    
 
     private void Awake()
@@ -117,23 +118,37 @@ public class SpawnManager : MonoBehaviour
             tag = enemyType.tag
         };
         enemyTypeCopy.spawnChance = 1 - enemyTypeCopy.spawnChance;
-        //enemyType.spawnChance = 1 - enemyType.spawnChance;
-        if (Random.value > enemyTypeCopy.spawnChance && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
+        var shouldSpawnEnemy = Random.value > enemyTypeCopy.spawnChance;
+        
+        if (shouldSpawnEnemy && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
         {
-            var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
-            Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
-            RemainingEnemies++;
+            SpawnEnemy(enemyType);
         }
 
-        float elapsedTime = 0f;
-        while (elapsedTime < spawnRate)
-        {
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
+        yield return WaitForSpawnDelay();
     }
-    
-    
+
+    private void SpawnEnemy(EnemyType enemyType)
+    {
+
+        if (availableSpawnLocations.Count == 0)
+        {
+            availableSpawnLocations.AddRange(spawnLocations);
+        }
+        
+        /*var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
+        Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
+        RemainingEnemies++;*/
+        
+        var randIndex = Random.Range(0, availableSpawnLocations.Count);
+        var randSpawnPoint = availableSpawnLocations[randIndex];
+        availableSpawnLocations.RemoveAt(randIndex);
+        
+        Instantiate(enemyType.prefab, randSpawnPoint.position, enemyType.prefab.transform.rotation);
+        RemainingEnemies++;
+    }
+
+
     private void NextWave()
     {
         GameEvents.OnNextWave?.Invoke();
@@ -150,10 +165,6 @@ public class SpawnManager : MonoBehaviour
         {
             TriggerModifiers();
         }
-
-        
-        
-        
     }
 
     private void TriggerModifiers()
@@ -166,6 +177,16 @@ public class SpawnManager : MonoBehaviour
             
             modifier.Effect(waves[waveNumber]);
             break;
+        }
+    }
+
+    private IEnumerator WaitForSpawnDelay()
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < spawnRate)
+        {
+            elapsedTime += Time.deltaTime;
+            yield return null;
         }
     }
 }
