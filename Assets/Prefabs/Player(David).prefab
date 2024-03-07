@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 3072994772175517017}
   - component: {fileID: 2134705390261503431}
   - component: {fileID: 8415346154417987957}
+  - component: {fileID: 6247531835299832847}
   m_Layer: 8
   m_Name: Player(David)
   m_TagString: Player
@@ -283,6 +284,18 @@ MonoBehaviour:
   Rhand: {fileID: 298181022247511215}
   LSideTrigger: {fileID: -6131295136447488360, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   RSideTrigger: {fileID: 187161793506945269, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+--- !u!114 &6247531835299832847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805052796423422320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3abb8b42f6e656042894fa3d1ec03854, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1073555708291203242
 GameObject:
   m_ObjectHideFlags: 0
