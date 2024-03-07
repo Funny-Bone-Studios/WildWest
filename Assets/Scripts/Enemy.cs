@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     public bool isDead;
-    [SerializeField] private BaseGunManager gun;
+    [SerializeField] private EnemyGun gun;
     
     //AI Vars
     [Header("AI Settings")]
@@ -44,6 +44,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private static readonly int Idle = Animator.StringToHash("Idle");
     private static readonly int Idle2 = Animator.StringToHash("Idle2");
     private static readonly int PrimeAttack = Animator.StringToHash("PrimeAttack");
+    private static readonly int Fire = Animator.StringToHash("Fire");
 
     private void Start()
     {
@@ -177,9 +178,7 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             currentState = State.Attacking;
             anim.SetTrigger(PrimeAttack);
-            anim.ResetTrigger(Walk);
-            anim.ResetTrigger(Idle);
-            anim.ResetTrigger(Idle2);
+            //anim.ResetTrigger(Fire);
             
         }
     }
@@ -190,9 +189,6 @@ public class Enemy : MonoBehaviour, IDamageable
         if (Vector3.Distance(transform.position, Player.Instance.transform.position) > attackDistance)
         {
             anim.SetTrigger(Walk);
-            anim.ResetTrigger(PrimeAttack);
-            anim.ResetTrigger(Idle);
-            anim.ResetTrigger(Idle2);
             currentState = State.Chasing;
             return;
         }
@@ -213,12 +209,31 @@ public class Enemy : MonoBehaviour, IDamageable
         Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
-            //gun.Shoot();
-            anim.SetTrigger("");
+            anim.SetTrigger(Fire);
+            StartCoroutine(WaitForAnimation());
         }
        
         nextAttackTime = Time.time + attackRate;
     }
+
+    private IEnumerator WaitForAnimation()
+    {
+        yield return new WaitForSeconds(0.3f);
+        gun.Shoot();
+    }
+
+    /*private IEnumerator WaitForAnimation()
+    {
+        yield return new WaitForSeconds(0.3f);
+        if (State.Attacking == currentState && !anim.GetBool(Fire))
+        {
+            anim.SetTrigger(Fire);
+            gun.Shoot();
+        }
+
+        yield return new WaitForSeconds(2f);
+        anim.ResetTrigger(Fire);
+    }*/
 
     #endregion
 

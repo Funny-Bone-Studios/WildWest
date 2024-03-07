@@ -53,6 +53,7 @@ public class Grenade : MonoBehaviour
     public void Dropped()
     {
         ControlHands();
+        pinSphereCol.enabled = false;
         sphereCol.enabled = true;
     }
 

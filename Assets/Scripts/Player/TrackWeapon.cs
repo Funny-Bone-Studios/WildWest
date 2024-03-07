@@ -7,7 +7,18 @@ public class XRGrabVelocityTracked : XRGrabInteractable
 {
     private Vector3 originalScale;
 
-    protected override void Awake()
+    private void CheckForDynamicAttachment()
+    {
+        foreach (Transform child in transform)
+        {
+            if (child.name is "[Right Controller] Dynamic Attach" or "[Left Controller] Dynamic Attach")
+            {
+                SetParentToXRRig();
+            }
+        }
+    }
+
+protected override void Awake()
     {
         base.Awake();
         originalScale = transform.localScale;
@@ -23,6 +34,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     {
         SetParentToWorld();
         base.OnSelectExited(interactor);
+        CheckForDynamicAttachment();
     }
 
     private void SetParentToXRRig()
