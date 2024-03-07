@@ -15,6 +15,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     public bool isDead;
+    [SerializeField] private Animator anim;
     [SerializeField] private EnemyGun gun;
     
     //AI Vars
@@ -25,11 +26,21 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private float chaseStopDistance;
     [SerializeField] private int attackDistance;
     [SerializeField] private float attackRate;
+    [SerializeField] private float edgeThreshold = 2;
+    [SerializeField] private float navMeshRadius = 50;
     [SerializeField] private LayerMask playerLayer;
-    [SerializeField] private Animator anim;
+    
+    [Header("Gizmo Settings")]
+    [SerializeField] private bool drawNavMeshRadius;
+    [SerializeField] private bool drawEdgeThreshold;
+    [SerializeField] private bool drawWanderRadius;
+    [SerializeField] private bool drawChaseRange;
+    [SerializeField] private bool drawChaseStopDistance;
+    [SerializeField] private bool drawAttackDistance;
+    
     private float nextAttackTime;
     private Rigidbody rb;
-    
+    private bool firstSpawn = true;
     private NavMeshAgent navAgent;
     private enum State
     {
@@ -131,20 +142,37 @@ public class Enemy : MonoBehaviour, IDamageable
             currentState = State.Chasing;
             return;
         }
-        
-        if (isWandering) return; 
-        
-        var randX = Random.Range(-wanderRadius, wanderRadius);
-        var randZ = Random.Range(-wanderRadius, wanderRadius);
-        var position = transform.position;
-        var randPoint = new Vector3(position.x + randX, 0, position.z + randZ);
 
-        navAgent.SetDestination(randPoint);
+        if (isWandering) return;
+
+        Vector3 destinationPoint;
+
+        if (firstSpawn)
+        {
+            destinationPoint = transform.position + transform.forward * wanderRadius;
+            firstSpawn = false;
+        }
+        else if (Vector3.Distance(transform.position, Vector3.zero) < navMeshRadius - edgeThreshold)
+        {
+            var randX = Random.Range(-wanderRadius, wanderRadius);
+            var randZ = Random.Range(-wanderRadius, wanderRadius);
+            var position = transform.position;
+            destinationPoint = new Vector3(position.x + randX, 0, position.z + randZ);
+        }
+        else
+        {
+            // If the enemy is near the edge of the navMesh, move towards the center
+            Vector3 toCenter = Vector3.zero - transform.position;
+            toCenter = toCenter.normalized * wanderRadius;
+            destinationPoint = transform.position + toCenter;
+        }
+
+        navAgent.SetDestination(destinationPoint);
         isWandering = true;
         anim.SetTrigger(Walk);
         anim.ResetTrigger(Idle);
         anim.ResetTrigger(Idle2);
-        
+
         StartCoroutine(WanderDelay());
     }
 
@@ -214,6 +242,48 @@ public class Enemy : MonoBehaviour, IDamageable
         }
        
         nextAttackTime = Time.time + attackRate;
+    }
+    
+    void OnDrawGizmos()
+    {
+        // Draw the navMeshRadius
+        if (drawNavMeshRadius)
+        {
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius);
+        }
+        
+        // Draw the edgeThreshold
+        if (drawEdgeThreshold)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius - edgeThreshold);
+        }
+        
+        // Draw the wanderRadius
+        if (drawWanderRadius)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(transform.position, wanderRadius);
+        }
+
+        if (drawChaseRange)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, chaseRange);
+        }
+
+        if (drawChaseStopDistance)
+        {
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawWireSphere(transform.position, chaseStopDistance);
+        }
+
+        if (drawAttackDistance)
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(transform.position, attackDistance);
+        }
     }
 
     private IEnumerator WaitForAnimation()

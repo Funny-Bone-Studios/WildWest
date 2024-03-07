@@ -7,7 +7,13 @@ public class AmmoIncreaseModifier : BaseWeaponModifier
     [SerializeField, Range(0, 1)] private float ammoIncreasePercentage;
     public override void OnSelect(BaseGunManager gunManager)
     {
-        gunManager.BulletsAmount = (int)(gunManager.BulletsAmount * (1 + ammoIncreasePercentage));
+        // Since ammo is an int we need to make sure that we don't increase the ammo by less than 1
+        if (gunManager.MaxAmmo == 1 && ammoIncreasePercentage < 1)
+        {
+            ammoIncreasePercentage += 1;
+        }
+        
+        gunManager.MaxAmmo = (int)(gunManager.MaxAmmo * (ammoIncreasePercentage + 1));
     }
 
 }
