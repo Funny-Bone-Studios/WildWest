@@ -340,6 +340,22 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 5226923383398643739, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: health
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9058373365612599252, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_Radius
+      value: 0.3504679
+      objectReference: {fileID: 0}
+    - target: {fileID: 9058373365612599252, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_Center.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9058373365612599252, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_Center.z
+      value: -0.14953211
+      objectReference: {fileID: 0}
     - target: {fileID: 9147909939925981537, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_PositionInput.m_Action.m_Id
       value: eaf206dd-605c-4c09-8a4f-2e5ee0305b75

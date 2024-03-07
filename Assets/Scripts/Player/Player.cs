@@ -10,7 +10,7 @@ using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour, IDamageable
 {
-    public static Player Instance { get; private set; }
+    public static Player Instance { get; set; }
     [field: SerializeField] public int MaxHealth { get; set; } = 3;
     public BaseGunManager CurrentGun { get; set; }
 
