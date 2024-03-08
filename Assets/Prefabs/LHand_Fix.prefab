@@ -58,14 +58,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9150943, g: 0.10935081, b: 0.10935081, a: 1}
+  m_Color: {r: 0.1250148, g: 0.46226418, b: 0.18636264, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 83d67d78424a7e24fa4bef36e1e32541, type: 3}
+  m_Sprite: {fileID: 21300000, guid: dd2e7a239ff232b44a44cceb38b64b78, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -174,6 +174,7 @@ GameObject:
   - component: {fileID: 4047311217030167262}
   - component: {fileID: 1244180643200383051}
   - component: {fileID: 1523805695526007492}
+  - component: {fileID: 4598408123551025936}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -189,8 +190,8 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6754990827334196476}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.0264}
-  m_LocalScale: {x: 0.8767606, y: 0.8767606, z: 0.8767606}
+  m_LocalPosition: {x: 0, y: 0, z: -0.0214}
+  m_LocalScale: {x: 1.5311413, y: 1.17898, z: 1.17898}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3036761426314969417}
@@ -198,7 +199,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0.0006, y: 0.0029}
+  m_AnchoredPosition: {x: -0.0001, y: 0.0013}
   m_SizeDelta: {x: 0.05, y: 0.05}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &4047311217030167262
@@ -264,6 +265,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &4598408123551025936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6754990827334196476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6904e7e47ec1f2145ba9ec8281e56028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthImage: {fileID: 7400770834857935563}
 --- !u!1001 &8424186089766841238
 PrefabInstance:
   m_ObjectHideFlags: 0

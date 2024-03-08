@@ -10,5 +10,6 @@ public class HealthIncreaseModifier : BaseWeaponModifier
     {
         Player.Instance.MaxHealth += healthIncreaseAmount;
         Player.Instance.Health = Player.Instance.MaxHealth;
+        GameEvents.OnPlayerHealthChanged?.Invoke(Player.Instance.Health);
     }
 }
