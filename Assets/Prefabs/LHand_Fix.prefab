@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1250148, g: 0.46226418, b: 0.18636264, a: 1}
+  m_Color: {r: 0.023139866, g: 0.3679245, b: 0.023139866, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -278,6 +278,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthImage: {fileID: 7400770834857935563}
+  stage1Color: {r: 0.023529412, g: 0.36862746, b: 0.023529412, a: 1}
+  stage2Color: {r: 0.5943396, g: 0.54817325, b: 0.014951893, a: 1}
+  stage3Color: {r: 0.4811321, g: 0.057493728, b: 0.057493728, a: 1}
 --- !u!1001 &8424186089766841238
 PrefabInstance:
   m_ObjectHideFlags: 0
