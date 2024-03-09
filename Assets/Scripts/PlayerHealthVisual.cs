@@ -23,13 +23,18 @@ public class PlayerHealthVisual : MonoBehaviour
     private void UpdateHealthVisual(int health)
     {
         // proportionally reduce the circle fill amount in relation to the current health and the max health
-        healthImage.fillAmount = (float)health / Player.Instance.MaxHealth;
-        healthImage.color = healthImage.fillAmount switch
+        float healthPercentage = (float)health / Player.Instance.MaxHealth;
+        healthImage.fillAmount = healthPercentage;
+        
+        Debug.Log(health);
+        Debug.Log(healthPercentage);
+
+        healthImage.color = healthPercentage switch
         {
-            //change the color of the circle between three different colors based on the current health
-            > 0.5f => stage1Color,
-            > 0.25f => stage2Color,
-            _ => stage3Color,
+            // change the color based on the health percentage
+            > 0.7f => stage1Color,
+            > 0.3f => stage2Color,
+            _ => stage3Color
         };
     }
 }
