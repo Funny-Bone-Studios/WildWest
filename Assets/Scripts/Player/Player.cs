@@ -33,6 +33,8 @@ public class Player : MonoBehaviour, IDamageable
         Debug.Log("player hit");
         
         Health -= amount;
+        GameEvents.OnPlayerHealthChanged?.Invoke(Health);
+        
         if (Health <= 0)
         {
             GameEvents.OnPlayerDied?.Invoke();
