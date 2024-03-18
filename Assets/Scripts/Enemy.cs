@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour, IDamageable
 {
     public int MaxHealth { get; }
     public int Health { get; set; }
+    public bool CanShoot {get; set;}
     
 
     private GameObject player;
@@ -29,6 +30,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private float edgeThreshold = 2;
     [SerializeField] private float navMeshRadius = 50;
     [SerializeField] private LayerMask playerLayer;
+    
     
     [Header("Gizmo Settings")]
     [SerializeField] private bool drawNavMeshRadius;
@@ -288,22 +290,10 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private IEnumerator WaitForAnimation()
     {
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitUntil( () => CanShoot);
         gun.Shoot();
+        CanShoot = false;
     }
-
-    /*private IEnumerator WaitForAnimation()
-    {
-        yield return new WaitForSeconds(0.3f);
-        if (State.Attacking == currentState && !anim.GetBool(Fire))
-        {
-            anim.SetTrigger(Fire);
-            gun.Shoot();
-        }
-
-        yield return new WaitForSeconds(2f);
-        anim.ResetTrigger(Fire);
-    }*/
 
     #endregion
 
