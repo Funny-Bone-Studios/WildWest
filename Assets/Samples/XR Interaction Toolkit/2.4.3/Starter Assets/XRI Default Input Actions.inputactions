@@ -2219,6 +2219,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Rescale",
+                    "type": "Button",
+                    "id": "42dcebb2-129e-4ae8-922c-c18df6b454e3",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -2241,6 +2250,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "KillAllEnemies",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7389c455-9ccb-49cd-a17d-0e194d659fd9",
+                    "path": "<XRController>{RightHand}/primaryButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Rescale",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

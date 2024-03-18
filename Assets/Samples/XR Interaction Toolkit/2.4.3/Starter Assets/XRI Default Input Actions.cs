@@ -2241,6 +2241,15 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Rescale"",
+                    ""type"": ""Button"",
+                    ""id"": ""42dcebb2-129e-4ae8-922c-c18df6b454e3"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -2263,6 +2272,17 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""KillAllEnemies"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7389c455-9ccb-49cd-a17d-0e194d659fd9"",
+                    ""path"": ""<XRController>{RightHand}/primaryButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Rescale"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -2422,6 +2442,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_RestartLevel = m_Debug.FindAction("RestartLevel", throwIfNotFound: true);
         m_Debug_KillAllEnemies = m_Debug.FindAction("KillAllEnemies", throwIfNotFound: true);
+        m_Debug_Rescale = m_Debug.FindAction("Rescale", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -3365,12 +3386,14 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
     private readonly InputAction m_Debug_RestartLevel;
     private readonly InputAction m_Debug_KillAllEnemies;
+    private readonly InputAction m_Debug_Rescale;
     public struct DebugActions
     {
         private @XRIDefaultInputActions m_Wrapper;
         public DebugActions(@XRIDefaultInputActions wrapper) { m_Wrapper = wrapper; }
         public InputAction @RestartLevel => m_Wrapper.m_Debug_RestartLevel;
         public InputAction @KillAllEnemies => m_Wrapper.m_Debug_KillAllEnemies;
+        public InputAction @Rescale => m_Wrapper.m_Debug_Rescale;
         public InputActionMap Get() { return m_Wrapper.m_Debug; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -3386,6 +3409,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @KillAllEnemies.started += instance.OnKillAllEnemies;
             @KillAllEnemies.performed += instance.OnKillAllEnemies;
             @KillAllEnemies.canceled += instance.OnKillAllEnemies;
+            @Rescale.started += instance.OnRescale;
+            @Rescale.performed += instance.OnRescale;
+            @Rescale.canceled += instance.OnRescale;
         }
 
         private void UnregisterCallbacks(IDebugActions instance)
@@ -3396,6 +3422,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @KillAllEnemies.started -= instance.OnKillAllEnemies;
             @KillAllEnemies.performed -= instance.OnKillAllEnemies;
             @KillAllEnemies.canceled -= instance.OnKillAllEnemies;
+            @Rescale.started -= instance.OnRescale;
+            @Rescale.performed -= instance.OnRescale;
+            @Rescale.canceled -= instance.OnRescale;
         }
 
         public void RemoveCallbacks(IDebugActions instance)
@@ -3540,5 +3569,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     {
         void OnRestartLevel(InputAction.CallbackContext context);
         void OnKillAllEnemies(InputAction.CallbackContext context);
+        void OnRescale(InputAction.CallbackContext context);
     }
 }
