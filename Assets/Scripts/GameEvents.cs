@@ -12,4 +12,5 @@ public static class GameEvents
     public static readonly UnityEvent OnGameStart = new UnityEvent();
     public static readonly UnityEvent OnDroppedWeapon = new UnityEvent();
     public static readonly UnityEvent OnPickupWeapon = new UnityEvent();
+    public static readonly UnityEvent<int> OnPlayerHealthChanged = new UnityEvent<int>();
 }
