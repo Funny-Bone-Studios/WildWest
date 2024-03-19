@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 8415346154417987957}
   - component: {fileID: 6247531835299832847}
   m_Layer: 8
-  m_Name: Player(David)
+  m_Name: Player(David)_Old
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
   m_EnableFly: 0
   m_UseGravity: 1
   m_GravityApplicationMode: 0
-  m_ForwardSource: {fileID: 0}
+  m_ForwardSource: {fileID: 4197349767915995773}
   m_LeftHandMoveAction:
     m_UseReference: 1
     m_Action:
@@ -1114,10 +1114,10 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4523110591553573535}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1134152739
+  m_SortingLayer: 1
   m_SortingOrder: 5
-  m_SortAtRoot: 0
+  m_SortAtRoot: 1
 --- !u!1 &4532192101862547346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1757,7 +1757,7 @@ SortingGroup:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_SortAtRoot: 0
+  m_SortAtRoot: 1
 --- !u!1 &5929018783421476538
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,8 +12,8 @@ public class DebugTool : MonoBehaviour
     private void Awake()
     {
         inputActions = new XRIDefaultInputActions();
-        inputActions.Debug.RestartLevel.performed += _ => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        inputActions.Debug.KillAllEnemies.performed += KillAllEnemiesOnperformed;
+        //inputActions.Debug.RestartLevel.performed += _ => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        //inputActions.Debug.KillAllEnemies.performed += KillAllEnemiesOnperformed;
     }
 
     private void KillAllEnemiesOnperformed(InputAction.CallbackContext obj)

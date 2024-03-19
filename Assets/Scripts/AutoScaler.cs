@@ -2,34 +2,18 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class AutoScaler : MonoBehaviour
 {
-   [SerializeField] private float defaultHeight = 1.8f;
-   private XRIDefaultInputActions inputActions;
+   public float PlayerHeight { get; set; }
    
-   private Camera mainCamera;
-
-   private void Awake()
-   {
-      mainCamera = Camera.main;
-      inputActions = new XRIDefaultInputActions();
-      inputActions.Debug.Rescale.performed += _ => Resize();
-   }
-   private void Resize()
-   {
-      // Get the player's standing height
-      var playerStandingHeight = 1.8f; // Replace this with the actual standing height of the player
-
-      // Calculate the scale factor
-      var scale = playerStandingHeight / defaultHeight;
-
-      // Reset the object's local scale to 1 to avoid compounding the scale factor
-      transform.localScale = Vector3.one;
-
-      // Apply the scale factor to the object's local scale
-      transform.localScale = Vector3.one * scale;
-   }
+   // the value that represents the default height of the player in the scene view.
+   // Changing this value will change the value that the slider needs to be set to in order to match the height in the scene view
+   [field: SerializeField] public float referenceHeight { get; private set; } = 1.5f;
+   [field: SerializeField] public float minPlayerHeight { get; private set; } = 1;
+   [field: SerializeField] public float maxPlayerHeight { get; private set; } = 2;
+   
 
    private void Start()
    {
@@ -42,13 +26,19 @@ public class AutoScaler : MonoBehaviour
       Resize();
    }
    
-   private void OnEnable()
+   public void Resize()
    {
-      inputActions.Debug.Enable();
-   }
+      Vector3 initialPosition = transform.position;
+      
+      // Calculate the scale factor
+      float scale = PlayerHeight / referenceHeight;
 
-   private void OnDisable()
-   {
-      inputActions.Debug.Disable();
+      // Reset the object's local scale to 1 to avoid compounding the scale factor
+      transform.localScale = Vector3.one;
+
+      // Apply the scale factor to the object's local scale
+      transform.localScale = Vector3.one * scale;
+
+      transform.position = initialPosition;
    }
 }
