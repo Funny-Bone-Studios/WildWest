@@ -10,39 +10,39 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.005
+      value: 0.049999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.005
+      value: 0.049999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.005
+      value: 0.049999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.0000014
+      value: -45.000004
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -15
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -20
+      value: 44.999996
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
       propertyPath: m_LocalRotation.z
@@ -104,6 +104,6 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4538561658605699802, guid: 4782f0faa08f2d64cb31a8cae182184c, type: 3}
