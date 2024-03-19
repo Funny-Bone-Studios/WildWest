@@ -22,7 +22,6 @@ public class RocketLauncher : BaseGunManager
             var bulletRef = projectile.GetComponent<BaseBullet>();
 
             bulletRef.SetGun(this);
-            bulletRef.weaponModifiers = WeaponModifiers;
         }
 
         CurrentAmmo--;
