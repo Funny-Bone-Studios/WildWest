@@ -39,7 +39,10 @@ protected override void Awake()
 
     private void SetParentToXRRig()
     {
-        transform.SetParent(interactorsSelecting[0].transform);
+        foreach (var selector in interactorsSelecting)
+        {
+            transform.SetParent(selector.transform); 
+        }
         
         var gunManager = GetComponent<BaseGunManager>();
         if (gunManager == null) return;
