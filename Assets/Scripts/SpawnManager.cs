@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
@@ -61,11 +62,11 @@ public class SpawnManager : MonoBehaviour
         GameEvents.OnGameStart.AddListener(StartGame);
     }
 
-    private void Start() //Remove this method
+    /*private void Start() //Remove this method
     {
         StartCoroutine(SpawnWave());
         gameStarted = true;
-    }
+    }*/
 
     private void StartGame()
     {
@@ -160,6 +161,7 @@ public class SpawnManager : MonoBehaviour
         if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
         else
         {

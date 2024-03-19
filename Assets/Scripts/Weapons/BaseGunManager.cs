@@ -91,7 +91,7 @@ public abstract class BaseGunManager : MonoBehaviour
             StartCoroutine(ControlFireRate());
         }
     }
-
+    
     private IEnumerator DestroyGun()
     {
         yield return new WaitForSeconds(2);
