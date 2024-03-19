@@ -759,9 +759,6 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: HasGun
-    m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: Walk
     m_EventTreshold: 0
@@ -1170,7 +1167,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 1827226128182048838, guid: 54405b466ed505345822a5e6b43ef513, type: 3}
+  m_Motion: {fileID: 1827226128182048838, guid: 21cf499d827ba6940ab9135fd7270b43, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

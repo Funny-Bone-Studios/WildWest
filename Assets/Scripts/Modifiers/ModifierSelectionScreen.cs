@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
 using Random = UnityEngine.Random;
-
 public class ModifierSelectionScreen : MonoBehaviour
 {
     [SerializeField] private ModifierList currentGunModifiers;

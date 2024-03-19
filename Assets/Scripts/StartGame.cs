@@ -10,6 +10,8 @@ public class StartGame : MonoBehaviour
     [SerializeField] private Animator podiumAnimator;
     private static readonly int HasGun = Animator.StringToHash("HasGun");
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
+
+    private bool buttonPressed;
     
     private void Awake()
     {
@@ -22,6 +24,7 @@ public class StartGame : MonoBehaviour
         if (other.gameObject.CompareTag("Hand") && podiumAnimator.GetBool(HasGun))
         {
             podiumAnimator.SetBool(ButtonPress, true);
+            buttonPressed = true;
             boxAnimator.enabled = true;
             GameEvents.OnGameStart?.Invoke();
             StartCoroutine(DestroyBox());
@@ -44,7 +47,7 @@ public class StartGame : MonoBehaviour
     private void OnWeaponDropped()
     {
         podiumAnimator.SetBool(HasGun, false);
-        if (!gunList.Contains(Player.Instance.CurrentGun.prefab))
+        if (!gunList.Contains(Player.Instance.CurrentGun.prefab) && !buttonPressed)
         {
             gunList.Add(Player.Instance.CurrentGun.prefab);
             (Player.Instance.CurrentGun.transform).SetParent(gameObject.transform.root);
