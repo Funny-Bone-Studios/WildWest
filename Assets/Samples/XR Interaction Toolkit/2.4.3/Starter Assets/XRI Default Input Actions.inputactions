@@ -2201,20 +2201,17 @@
         {
             "name": "Debug",
             "id": "d3701fcf-3d13-4fb9-89fb-676587d4869f",
+            "actions": [],
+            "bindings": []
+        },
+        {
+            "name": "Utility",
+            "id": "723e568e-13a1-49e1-908b-a110e015e82a",
             "actions": [
                 {
-                    "name": "RestartLevel",
+                    "name": "SettingsMenu",
                     "type": "Button",
-                    "id": "2b2ef70a-8cb7-4509-9574-1e167aebaffd",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "KillAllEnemies",
-                    "type": "Button",
-                    "id": "fa5c0458-6112-41c8-9474-95badff595a0",
+                    "id": "9167962a-fd73-4ad0-ab7d-c45ee76952a8",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -2224,23 +2221,12 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "44d9bdd1-eeec-436c-8ab1-0190e8547186",
-                    "path": "<XRController>{LeftHand}/primaryButton",
+                    "id": "fb428fc4-9f92-4ba6-9431-045142257f4c",
+                    "path": "<XRController>{RightHand}/primaryButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "RestartLevel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7edd92ff-dd0a-47d6-90a7-73e16172d647",
-                    "path": "<XRController>{LeftHand}/secondaryButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "KillAllEnemies",
+                    "groups": "Generic XR Controller",
+                    "action": "SettingsMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

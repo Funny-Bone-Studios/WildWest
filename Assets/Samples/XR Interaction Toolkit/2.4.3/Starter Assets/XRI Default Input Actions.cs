@@ -2223,20 +2223,17 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         {
             ""name"": ""Debug"",
             ""id"": ""d3701fcf-3d13-4fb9-89fb-676587d4869f"",
+            ""actions"": [],
+            ""bindings"": []
+        },
+        {
+            ""name"": ""Utility"",
+            ""id"": ""723e568e-13a1-49e1-908b-a110e015e82a"",
             ""actions"": [
                 {
-                    ""name"": ""RestartLevel"",
+                    ""name"": ""SettingsMenu"",
                     ""type"": ""Button"",
-                    ""id"": ""2b2ef70a-8cb7-4509-9574-1e167aebaffd"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""KillAllEnemies"",
-                    ""type"": ""Button"",
-                    ""id"": ""fa5c0458-6112-41c8-9474-95badff595a0"",
+                    ""id"": ""9167962a-fd73-4ad0-ab7d-c45ee76952a8"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -2246,23 +2243,12 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""44d9bdd1-eeec-436c-8ab1-0190e8547186"",
-                    ""path"": ""<XRController>{LeftHand}/primaryButton"",
+                    ""id"": ""fb428fc4-9f92-4ba6-9431-045142257f4c"",
+                    ""path"": ""<XRController>{RightHand}/primaryButton"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""RestartLevel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""7edd92ff-dd0a-47d6-90a7-73e16172d647"",
-                    ""path"": ""<XRController>{LeftHand}/secondaryButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""KillAllEnemies"",
+                    ""groups"": ""Generic XR Controller"",
+                    ""action"": ""SettingsMenu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -2420,8 +2406,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRIUI_RightClick = m_XRIUI.FindAction("RightClick", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
-        m_Debug_RestartLevel = m_Debug.FindAction("RestartLevel", throwIfNotFound: true);
-        m_Debug_KillAllEnemies = m_Debug.FindAction("KillAllEnemies", throwIfNotFound: true);
+        // Utility
+        m_Utility = asset.FindActionMap("Utility", throwIfNotFound: true);
+        m_Utility_SettingsMenu = m_Utility.FindAction("SettingsMenu", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -3363,14 +3350,10 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     // Debug
     private readonly InputActionMap m_Debug;
     private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
-    private readonly InputAction m_Debug_RestartLevel;
-    private readonly InputAction m_Debug_KillAllEnemies;
     public struct DebugActions
     {
         private @XRIDefaultInputActions m_Wrapper;
         public DebugActions(@XRIDefaultInputActions wrapper) { m_Wrapper = wrapper; }
-        public InputAction @RestartLevel => m_Wrapper.m_Debug_RestartLevel;
-        public InputAction @KillAllEnemies => m_Wrapper.m_Debug_KillAllEnemies;
         public InputActionMap Get() { return m_Wrapper.m_Debug; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -3380,22 +3363,10 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         {
             if (instance == null || m_Wrapper.m_DebugActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_DebugActionsCallbackInterfaces.Add(instance);
-            @RestartLevel.started += instance.OnRestartLevel;
-            @RestartLevel.performed += instance.OnRestartLevel;
-            @RestartLevel.canceled += instance.OnRestartLevel;
-            @KillAllEnemies.started += instance.OnKillAllEnemies;
-            @KillAllEnemies.performed += instance.OnKillAllEnemies;
-            @KillAllEnemies.canceled += instance.OnKillAllEnemies;
         }
 
         private void UnregisterCallbacks(IDebugActions instance)
         {
-            @RestartLevel.started -= instance.OnRestartLevel;
-            @RestartLevel.performed -= instance.OnRestartLevel;
-            @RestartLevel.canceled -= instance.OnRestartLevel;
-            @KillAllEnemies.started -= instance.OnKillAllEnemies;
-            @KillAllEnemies.performed -= instance.OnKillAllEnemies;
-            @KillAllEnemies.canceled -= instance.OnKillAllEnemies;
         }
 
         public void RemoveCallbacks(IDebugActions instance)
@@ -3413,6 +3384,52 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         }
     }
     public DebugActions @Debug => new DebugActions(this);
+
+    // Utility
+    private readonly InputActionMap m_Utility;
+    private List<IUtilityActions> m_UtilityActionsCallbackInterfaces = new List<IUtilityActions>();
+    private readonly InputAction m_Utility_SettingsMenu;
+    public struct UtilityActions
+    {
+        private @XRIDefaultInputActions m_Wrapper;
+        public UtilityActions(@XRIDefaultInputActions wrapper) { m_Wrapper = wrapper; }
+        public InputAction @SettingsMenu => m_Wrapper.m_Utility_SettingsMenu;
+        public InputActionMap Get() { return m_Wrapper.m_Utility; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(UtilityActions set) { return set.Get(); }
+        public void AddCallbacks(IUtilityActions instance)
+        {
+            if (instance == null || m_Wrapper.m_UtilityActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_UtilityActionsCallbackInterfaces.Add(instance);
+            @SettingsMenu.started += instance.OnSettingsMenu;
+            @SettingsMenu.performed += instance.OnSettingsMenu;
+            @SettingsMenu.canceled += instance.OnSettingsMenu;
+        }
+
+        private void UnregisterCallbacks(IUtilityActions instance)
+        {
+            @SettingsMenu.started -= instance.OnSettingsMenu;
+            @SettingsMenu.performed -= instance.OnSettingsMenu;
+            @SettingsMenu.canceled -= instance.OnSettingsMenu;
+        }
+
+        public void RemoveCallbacks(IUtilityActions instance)
+        {
+            if (m_Wrapper.m_UtilityActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IUtilityActions instance)
+        {
+            foreach (var item in m_Wrapper.m_UtilityActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_UtilityActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public UtilityActions @Utility => new UtilityActions(this);
     private int m_GenericXRControllerSchemeIndex = -1;
     public InputControlScheme GenericXRControllerScheme
     {
@@ -3538,7 +3555,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     }
     public interface IDebugActions
     {
-        void OnRestartLevel(InputAction.CallbackContext context);
-        void OnKillAllEnemies(InputAction.CallbackContext context);
+    }
+    public interface IUtilityActions
+    {
+        void OnSettingsMenu(InputAction.CallbackContext context);
     }
 }
