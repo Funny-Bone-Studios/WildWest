@@ -203,6 +203,7 @@ public class Enemy : MonoBehaviour, IDamageable
             navAgent.stoppingDistance = chaseStopDistance;
         }
         navAgent.SetDestination(Player.Instance.transform.position);
+        //anim.SetTrigger(Walk);
 
         if (Vector3.Distance(transform.position, Player.Instance.transform.position) <= attackDistance)
         {

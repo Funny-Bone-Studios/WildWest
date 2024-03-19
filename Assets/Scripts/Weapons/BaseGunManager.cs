@@ -91,15 +91,10 @@ public abstract class BaseGunManager : MonoBehaviour
             StartCoroutine(ControlFireRate());
         }
     }
-
-    [Obsolete("Obsolete")]
+    
     private IEnumerator DestroyGun()
     {
         yield return new WaitForSeconds(2);
-        gameObject.GetComponent<XRGrabVelocityTracked>().enabled = false;
-        //gameObject.GetComponent<XRGrabVelocityTracked>().onSelectExit?.Invoke(null);
-        //gameObject.GetComponent<XRGrabVelocityTracked>().
-        yield return new WaitForSeconds(5f);
         Destroy(gameObject);
     }
 

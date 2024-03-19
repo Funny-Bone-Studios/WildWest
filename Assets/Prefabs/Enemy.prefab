@@ -212,14 +212,14 @@ MonoBehaviour:
   isDead: 0
   anim: {fileID: 3758373953100861702}
   gun: {fileID: 8061659058194598298}
-  wanderRadius: 5
+  wanderRadius: 2
   wanderWaitTime: 5
-  chaseRange: 5
-  chaseStopDistance: 5
+  chaseRange: 79
+  chaseStopDistance: 1.93
   attackDistance: 5
   attackRate: 1.3
-  edgeThreshold: 2
-  navMeshRadius: 50
+  edgeThreshold: 32.91
+  navMeshRadius: 59.46
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -382,7 +382,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 4310900110639163171}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.6
+  m_Radius: 0.73
   m_Speed: 2.8
   m_Acceleration: 8
   avoidancePriority: 0
