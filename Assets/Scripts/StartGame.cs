@@ -12,11 +12,13 @@ public class StartGame : MonoBehaviour
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
 
     private bool buttonPressed;
+    [SerializeField] private GameObject preventionCube;
     
     private void Awake()
     {
         GameEvents.OnDroppedWeapon?.AddListener(OnWeaponDropped);
         GameEvents.OnPickupWeapon?.AddListener(OnWeaponPickup);
+        preventionCube.SetActive(false);
     }
     
     private void OnTriggerEnter(Collider other)
@@ -38,6 +40,8 @@ public class StartGame : MonoBehaviour
             gunList.Remove(Player.Instance.CurrentGun.prefab);
         }
         
+        preventionCube.SetActive(true);
+        
         if (Player.Instance.CurrentGun != null)
         {
             podiumAnimator.SetBool(HasGun, true);
@@ -47,6 +51,8 @@ public class StartGame : MonoBehaviour
     private void OnWeaponDropped()
     {
         podiumAnimator.SetBool(HasGun, false);
+        Debug.Log(preventionCube);
+        Debug.Log("????");
         if (!gunList.Contains(Player.Instance.CurrentGun.prefab) && !buttonPressed)
         {
             gunList.Add(Player.Instance.CurrentGun.prefab);
