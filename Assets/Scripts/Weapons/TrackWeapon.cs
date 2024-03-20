@@ -13,7 +13,10 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         {
             if (child.name is "[Right Controller] Dynamic Attach" or "[Left Controller] Dynamic Attach")
             {
-                SetParentToXRRig();
+                foreach (var selector in interactorsSelecting)
+                {
+                    transform.SetParent(selector.transform); 
+                }
             }
         }
     }
@@ -32,6 +35,7 @@ protected override void Awake()
 
     protected override void OnSelectExited(SelectExitEventArgs interactor)
     {
+        Debug.Log("Select Exited");
         SetParentToWorld();
         base.OnSelectExited(interactor);
         CheckForDynamicAttachment();
