@@ -13,11 +13,12 @@ public class ExplosionLaunch : MonoBehaviour
     private void OnTriggerEnter(Collider collision)
     {
 
-        if (collision.gameObject.CompareTag("Player"))
+        /*if (collision.gameObject.CompareTag("Player"))
         {
             collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(50, transform.position, 5, 0.3f, ForceMode.Impulse);
-        }
-        else if (collision.gameObject.CompareTag("Body"))
+        }*/
+        
+        if (collision.gameObject.CompareTag("Body"))
         {
             var root = collision.transform.root;
             root.GetComponent<IDamageable>().ReceiveDamage(3, collision.GetComponent<Collider>(), gameObject);
