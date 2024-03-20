@@ -42,12 +42,20 @@ public abstract class BaseGunManager : MonoBehaviour
     public Rigidbody rb;
     private void Start()
     {
-        
         Player.Instance.GetComponent<HandManager>();
-        MeshRenderer = gameObject.GetComponent<MeshRenderer>();
+        
+        if (gameObject.GetComponent<MeshRenderer>())
+        {
+            MeshRenderer = gameObject.GetComponent<MeshRenderer>();
+        }
+        else
+        {
+            MeshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
+        }
+        
         initialPosition = transform.position;
         initialRotation = transform.rotation;
-        CurrentAmmo = _cumulativeWeaponEffects.MaxAmmo != 0 ? _cumulativeWeaponEffects.MaxAmmo : MaxAmmo;
+        CurrentAmmo = MaxAmmo;
         CanShoot = true;
     }
 
