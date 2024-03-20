@@ -18,6 +18,7 @@ public class Enemy : MonoBehaviour, IDamageable
     public bool isDead;
     [SerializeField] private Animator anim;
     [SerializeField] private EnemyGun gun;
+    [SerializeField] private AudioClip enemyShootSound;
     
     //AI Vars
     [Header("AI Settings")]
@@ -293,6 +294,7 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         yield return new WaitUntil( () => CanShoot);
         gun.Shoot();
+        AudioManager.Instance.PlaySFX(enemyShootSound, transform);
         CanShoot = false;
     }
 
