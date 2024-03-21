@@ -97,7 +97,7 @@ public class Enemy : MonoBehaviour, IDamageable
         
         if (!isDead)
         {
-            gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
+            AudioManager.Instance.PlaySFX(deathSounds[Random.Range(0, deathSounds.Length)], Random.Range(1f, 1.5f), transform);
             anim.enabled = false;
             isDead = true;
             rb.isKinematic = false;

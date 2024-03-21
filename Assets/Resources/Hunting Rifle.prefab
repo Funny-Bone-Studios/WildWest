@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 109659026218984066}
   - component: {fileID: 7407634602597419890}
   - component: {fileID: 3658888453464709913}
+  - component: {fileID: 6679672945332728962}
   m_Layer: 7
   m_Name: Hunting Rifle
   m_TagString: Weapon
@@ -160,9 +161,13 @@ MonoBehaviour:
   <CurrentAmmo>k__BackingField: 0
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 1
+  <BulletDestroyTime>k__BackingField: 5
   <BulletShootPos>k__BackingField:
   - {fileID: 8026462121836502435}
   isPlayerGun: 1
+  reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
+  gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
+  gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 296440767004159540}
@@ -337,7 +342,8 @@ MonoBehaviour:
   m_RetainTransformParent: 1
   m_AttachPointCompatibilityMode: 0
   m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 6679672945332728962}
   m_AddDefaultGrabTransformers: 1
 --- !u!114 &3658888453464709913
 MonoBehaviour:
@@ -355,8 +361,30 @@ MonoBehaviour:
   canMelee: 1
   velocityThrowCap: 15
   velocityMeleeCap: 3
+  swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
   intensity: 0.784
   duration: 0.3
+--- !u!114 &6679672945332728962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296440767004159540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PermittedDisplacementAxes: -1
+  m_ConstrainedAxisDisplacementMode: 0
+  m_TwoHandedRotationMode: 1
+  m_AllowTwoHandedScaling: 0
+  m_ThresholdMoveRatioForScale: 0.05
+  m_ClampScaling: 1
+  m_MinimumScaleRatio: 0.25
+  m_MaximumScaleRatio: 2
+  m_ScaleMultiplier: 0.25
 --- !u!1 &2567940185461533292
 GameObject:
   m_ObjectHideFlags: 0
@@ -366,7 +394,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2666935000838135582}
-  - component: {fileID: 7936766098622347477}
   m_Layer: 7
   m_Name: AttachPoint1
   m_TagString: Untagged
@@ -383,33 +410,12 @@ Transform:
   m_GameObject: {fileID: 2567940185461533292}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.00544, y: -0, z: -0.0187}
+  m_LocalPosition: {x: -0.00437, y: 0, z: -0.0038}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7730461008767915703}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 90}
---- !u!65 &7936766098622347477
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2567940185461533292}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0053386274, y: 0.01, z: 0.0006352433}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8026462121836502435
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,7 +456,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9112990480784715332}
-  - component: {fileID: 1562210379326689310}
   m_Layer: 7
   m_Name: AttachPoint2
   m_TagString: Untagged
@@ -467,30 +472,9 @@ Transform:
   m_GameObject: {fileID: 8526567510896617858}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.00309, y: -0, z: -0.0053}
+  m_LocalPosition: {x: 0.00062, y: -0, z: -0.0053}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7730461008767915703}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 90}
---- !u!65 &1562210379326689310
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8526567510896617858}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0053386274, y: 0.01, z: 0.0006352433}
-  m_Center: {x: 0, y: 0, z: 0}
