@@ -12,6 +12,7 @@ public class Shotgun : BaseGunManager
         {
             case > 0 when !base.Reloading && base.CanShoot:
             {
+                AudioManager.Instance.PlaySFX(gunShootSound, transform);
                 CurrentAmmo--;
                 for (var i = 0; i < 9; i++)
                 {
@@ -30,8 +31,15 @@ public class Shotgun : BaseGunManager
             }
             case <= 0 when !Reloading:
                 Reloading = true;
-                var material = gunMaterialReloading;
-                base.MeshRenderer.material = material;
+                AudioManager.Instance.PlaySFX(reloadingSound, transform);
+                var materialArray = new Material[MeshRenderer.materials.Length];
+
+                for (var i = 0; i < MeshRenderer.materials.Length; i++)
+                {
+                    materialArray[i] = gunMaterialReloading;
+                }
+                
+                MeshRenderer.materials = materialArray;
                 GameEvents.OnReload?.Invoke();
                 StartCoroutine(DestroyGun());
                 break;

@@ -4,12 +4,25 @@ using UnityEngine;
 
 public class RocketLauncher : BaseGunManager
 {
+    
     public override void Shoot()
     {
+        if (CurrentAmmo > 0)
+        {
+            AudioManager.Instance.PlaySFX(gunShootSound, transform);
+        }
+
         if (CurrentAmmo <= 0)
         {
-            var material = gunMaterialReloading;
-            MeshRenderer.material = material;
+            AudioManager.Instance.PlaySFX(reloadingSound, transform);
+            var materialArray = new Material[MeshRenderer.materials.Length];
+
+            for (var i = 0; i < MeshRenderer.materials.Length; i++)
+            {
+                materialArray[i] = gunMaterialReloading;
+            }
+                
+            MeshRenderer.materials = materialArray;
             StartCoroutine(DestroyGun());
             return;
         }

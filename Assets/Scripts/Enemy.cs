@@ -18,6 +18,7 @@ public class Enemy : MonoBehaviour, IDamageable
     public bool isDead;
     [SerializeField] private Animator anim;
     [SerializeField] private EnemyGun gun;
+    [SerializeField] private AudioClip enemyShootSound;
     
     //AI Vars
     [Header("AI Settings")]
@@ -96,7 +97,7 @@ public class Enemy : MonoBehaviour, IDamageable
         
         if (!isDead)
         {
-            gameObject.GetComponent<AudioSource>().PlayOneShot(deathSounds[Random.Range(0, deathSounds.Length)]);
+            AudioManager.Instance.PlaySFX(deathSounds[Random.Range(0, deathSounds.Length)], Random.Range(1f, 1.5f), transform);
             anim.enabled = false;
             isDead = true;
             rb.isKinematic = false;
@@ -293,6 +294,7 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         yield return new WaitUntil( () => CanShoot);
         gun.Shoot();
+        AudioManager.Instance.PlaySFX(enemyShootSound, transform);
         CanShoot = false;
     }
 

@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class ExplosionLaunch : MonoBehaviour
 {
+    
+    [SerializeField] AudioClip explosionSound;
+    
     void Start()
     {
         StartCoroutine(Explode());
+        AudioManager.Instance.PlaySFX(explosionSound, Player.Instance.transform, 0f, 10f);
     }
 
 

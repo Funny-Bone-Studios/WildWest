@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +10,7 @@ public class ThrowMelee : MonoBehaviour
     [SerializeField] private bool canMelee;
     [SerializeField] private float velocityThrowCap;
     [SerializeField] private float velocityMeleeCap;
+    [SerializeField] private AudioClip swingSound;
     private Rigidbody rb;
     private Vector3 velocityThrowCapVector;
     private Vector3 velocityMeleeCapVector;
@@ -33,6 +35,14 @@ public class ThrowMelee : MonoBehaviour
         rHand = hands[1];
         xrbcL = lHand.GetComponent<XRBaseController>();
         xrbcR = rHand.GetComponent<XRBaseController>();
+    }
+
+    private void FixedUpdate()
+    {
+        if (rb.angularVelocity.magnitude >= velocityMeleeCap)
+        {
+            AudioManager.Instance.PlaySFX(swingSound, transform, 0.5f);
+        }
     }
 
     private void ControlHaptics()
@@ -80,7 +90,7 @@ public class ThrowMelee : MonoBehaviour
             
             var enemyInstance = collision.gameObject.GetComponent<Enemy>();
             var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-            enemyInstance.ReceiveDamage(1, collision.collider, gameObject);
+            enemyInstance.ReceiveDamage(4, collision.collider, gameObject);
         }
     }
 }

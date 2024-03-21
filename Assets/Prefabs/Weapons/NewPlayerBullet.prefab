@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5127, y: 1.5127, z: 1.5127}
+  m_LocalScale: {x: 1.9004049, y: 1.9004049, z: 1.9004049}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1006254865102479562}
@@ -95,8 +95,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dad446832e35cc46b1c613c8b897fc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletSpeed: 5
   bulletDestroyTime: 5
+  GunManager: {fileID: 0}
 --- !u!1 &4280542883929558095
 GameObject:
   m_ObjectHideFlags: 0

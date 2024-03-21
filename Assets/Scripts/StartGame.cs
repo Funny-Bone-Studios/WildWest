@@ -10,9 +10,9 @@ public class StartGame : MonoBehaviour
     [SerializeField] private Animator podiumAnimator;
     private static readonly int HasGun = Animator.StringToHash("HasGun");
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
-
+    
     private bool buttonPressed;
-    [SerializeField] string handType;
+    [SerializeField] private AudioClip wallsFallingSound;
     [SerializeField] private GameObject protectionBox;
     private int handContactCount;
     
@@ -30,6 +30,7 @@ public class StartGame : MonoBehaviour
             podiumAnimator.SetBool(ButtonPress, true);
             buttonPressed = true;
             boxAnimator.enabled = true;
+            AudioManager.Instance.PlaySFX(wallsFallingSound, transform);
             GameEvents.OnGameStart?.Invoke();
             StartCoroutine(DestroyBox());
         }
@@ -42,11 +43,12 @@ public class StartGame : MonoBehaviour
             gunList.Remove(Player.Instance.CurrentGun.prefab);
         }
         
+        Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
+        
         if (Player.Instance.CurrentGun != null)
         {
             handContactCount++;
             Debug.Log(handContactCount);
-            //DetectHand();
             protectionBox.SetActive(true);
             podiumAnimator.SetBool(HasGun, true);
         }
@@ -57,7 +59,6 @@ public class StartGame : MonoBehaviour
         handContactCount--;
         gunList.Remove(Player.Instance.CurrentGun.prefab);
         Debug.Log(handContactCount);
-        //DetectHand();
         if (!gunList.Contains(Player.Instance.CurrentGun.prefab) && !buttonPressed)
         {
             if (handContactCount == 0)
@@ -69,21 +70,9 @@ public class StartGame : MonoBehaviour
             gunList.Add(Player.Instance.CurrentGun.prefab);
             (Player.Instance.CurrentGun.transform).SetParent(gameObject.transform.root);
             Player.Instance.CurrentGun.transform.SetPositionAndRotation(Player.Instance.CurrentGun.initialPosition, Player.Instance.CurrentGun.initialRotation);
-        }
-    }
-    
-    public void DetectHand()
-    {
-        //if (Player.Instance.CurrentGun == null || !Player.Instance.CurrentGun.transform.hasChanged) return;
-        
-        foreach (Transform child in Player.Instance.CurrentGun.transform)
-        {
-            handType = child.name switch
-            {
-                "[Right Controller] Dynamic Attach" => "right",
-                "[Left Controller] Dynamic Attach" => "left",
-                _ => "none"
-            };
+            Player.Instance.CurrentGun.rb.velocity = Vector3.zero;
+            Player.Instance.CurrentGun.rb.angularVelocity = Vector3.zero;
+            Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.FreezeAll;
         }
     }
     

@@ -22,8 +22,13 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public int CurrentAmmo { get; protected set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
+    
+    [field: SerializeField] public float BulletDestroyTime { get; set; }
     [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
     [SerializeField] private bool isPlayerGun;
+    [SerializeField] protected AudioClip reloadingSound;
+    [SerializeField] protected AudioClip gunPickUpSound;
+    [SerializeField] protected AudioClip gunShootSound;
     
     private static CumulativeWeaponEffects _cumulativeWeaponEffects;
     private static Type _lastGunType;
@@ -70,8 +75,9 @@ public abstract class BaseGunManager : MonoBehaviour
         {
             case > 0 when !Reloading && CanShoot:
             {
+                AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.3f);
                 CurrentAmmo--;
-
+                
                 foreach (var position in BulletShootPos)
                 {
                     var spawnPos = position.transform.position;
@@ -87,8 +93,16 @@ public abstract class BaseGunManager : MonoBehaviour
             }
             case <= 0 when !Reloading:
                 Reloading = true;
-                var material = gunMaterialReloading;
-                MeshRenderer.material = material;
+                AudioManager.Instance.PlaySFX(reloadingSound, transform);
+                var materialArray = new Material[MeshRenderer.materials.Length];
+
+                for (var i = 0; i < MeshRenderer.materials.Length; i++)
+                {
+                    materialArray[i] = gunMaterialReloading;
+                }
+                
+                MeshRenderer.materials = materialArray;
+                
                 GameEvents.OnReload?.Invoke();
                 StartCoroutine(DestroyGun());
                 break;
@@ -133,6 +147,8 @@ public abstract class BaseGunManager : MonoBehaviour
 
     public void ChangeWeapon()
     {
+        AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0f, 6.5f);
+        
         Player.Instance.CurrentGun = this;
 
         if (_lastGunType != Player.Instance.CurrentGun.GetType())
