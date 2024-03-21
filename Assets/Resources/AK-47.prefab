@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1810437441782075326}
-  - component: {fileID: 3374946448385421368}
   m_Layer: 7
   m_Name: AttachPoint1
   m_TagString: Untagged
@@ -26,33 +25,12 @@ Transform:
   m_GameObject: {fileID: 3317932754391793492}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0395, y: -0.0312, z: 0}
+  m_LocalPosition: {x: 0.0395, y: -0.0122, z: 0.00361}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8780647355503663615}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!65 &3374946448385421368
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3317932754391793492}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.01, y: 0.01, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4123583543131750596
 GameObject:
   m_ObjectHideFlags: 0
@@ -62,7 +40,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2158849377400311524}
-  - component: {fileID: 7025694102450187931}
   m_Layer: 7
   m_Name: AttachPoint2
   m_TagString: Untagged
@@ -79,33 +56,12 @@ Transform:
   m_GameObject: {fileID: 4123583543131750596}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0643, y: -0.0094, z: 0}
+  m_LocalPosition: {x: -0.0643, y: -0.0094, z: 0.0051}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8780647355503663615}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!65 &7025694102450187931
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4123583543131750596}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.01, y: 0.01, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5651773975486609083
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,6 +162,7 @@ GameObject:
   - component: {fileID: 5795065815604813506}
   - component: {fileID: 3673815082804293450}
   - component: {fileID: 6695779680779260335}
+  - component: {fileID: 736618518734121653}
   m_Layer: 7
   m_Name: AK-47
   m_TagString: Weapon
@@ -381,6 +338,7 @@ MonoBehaviour:
   <CurrentAmmo>k__BackingField: 0
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
+  <BulletDestroyTime>k__BackingField: 5
   <BulletShootPos>k__BackingField:
   - {fileID: 5651773975486609083}
   isPlayerGun: 1
@@ -438,7 +396,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5795065815604813506}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: ControlHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
@@ -457,6 +427,18 @@ MonoBehaviour:
       - m_Target: {fileID: 3673815082804293450}
         m_TargetAssemblyTypeName: BaseGunManager, Assembly-CSharp
         m_MethodName: UnfreezeWeapon
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 5795065815604813506}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: OpenHands
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -582,5 +564,27 @@ MonoBehaviour:
   m_RetainTransformParent: 1
   m_AttachPointCompatibilityMode: 0
   m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 736618518734121653}
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &736618518734121653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550105833420904608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PermittedDisplacementAxes: -1
+  m_ConstrainedAxisDisplacementMode: 0
+  m_TwoHandedRotationMode: 1
+  m_AllowTwoHandedScaling: 0
+  m_ThresholdMoveRatioForScale: 0.05
+  m_ClampScaling: 1
+  m_MinimumScaleRatio: 0.25
+  m_MaximumScaleRatio: 2
+  m_ScaleMultiplier: 0.25

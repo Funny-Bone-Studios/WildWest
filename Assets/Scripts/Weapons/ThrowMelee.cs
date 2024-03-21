@@ -80,7 +80,7 @@ public class ThrowMelee : MonoBehaviour
             
             var enemyInstance = collision.gameObject.GetComponent<Enemy>();
             var enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-            enemyInstance.ReceiveDamage(1, collision.collider, gameObject);
+            enemyInstance.ReceiveDamage(4, collision.collider, gameObject);
         }
     }
 }

@@ -92,7 +92,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1038265187983714374}
-  - component: {fileID: 8549578300590082012}
   m_Layer: 7
   m_Name: AttachPoint2
   m_TagString: Untagged
@@ -109,33 +108,12 @@ Transform:
   m_GameObject: {fileID: 3600883545522602034}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.1144, y: -0.0096, z: -0}
+  m_LocalPosition: {x: -0.1144, y: -0.0096, z: 0.00311}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 302499080627981059}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!65 &8549578300590082012
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3600883545522602034}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.01, y: 0.01, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4495710418971343083
 GameObject:
   m_ObjectHideFlags: 0
@@ -319,6 +297,7 @@ GameObject:
   - component: {fileID: 395192286666589642}
   - component: {fileID: 6696175712849670685}
   - component: {fileID: 1450383125007884282}
+  - component: {fileID: 5294150080091932152}
   m_Layer: 7
   m_Name: Shotgun
   m_TagString: Weapon
@@ -505,6 +484,7 @@ MonoBehaviour:
   <CurrentAmmo>k__BackingField: 0
   <BulletSpeed>k__BackingField: 40
   <FireRate>k__BackingField: 0.8
+  <BulletDestroyTime>k__BackingField: 0.3
   <BulletShootPos>k__BackingField:
   - {fileID: 258597470094722423}
   - {fileID: 8578406941473713561}
@@ -715,8 +695,30 @@ MonoBehaviour:
   m_RetainTransformParent: 1
   m_AttachPointCompatibilityMode: 0
   m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 5294150080091932152}
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &5294150080091932152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5930732055827096432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PermittedDisplacementAxes: -1
+  m_ConstrainedAxisDisplacementMode: 0
+  m_TwoHandedRotationMode: 1
+  m_AllowTwoHandedScaling: 0
+  m_ThresholdMoveRatioForScale: 0.05
+  m_ClampScaling: 1
+  m_MinimumScaleRatio: 0.25
+  m_MaximumScaleRatio: 2
+  m_ScaleMultiplier: 0.25
 --- !u!1 &6073493629794170287
 GameObject:
   m_ObjectHideFlags: 0
@@ -726,7 +728,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2938510748208218999}
-  - component: {fileID: 8960577872831269872}
   m_Layer: 7
   m_Name: AttachPoint1
   m_TagString: Untagged
@@ -743,33 +744,12 @@ Transform:
   m_GameObject: {fileID: 6073493629794170287}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0604, y: -0.0046, z: -0}
+  m_LocalPosition: {x: -0.0506, y: 0.0004, z: 0.00329}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 302499080627981059}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!65 &8960577872831269872
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6073493629794170287}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.01, y: 0.01, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7143500444234713598
 GameObject:
   m_ObjectHideFlags: 0

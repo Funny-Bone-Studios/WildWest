@@ -22,6 +22,8 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public int CurrentAmmo { get; protected set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
+    
+    [field: SerializeField] public float BulletDestroyTime { get; set; }
     [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
     [SerializeField] private bool isPlayerGun;
     
