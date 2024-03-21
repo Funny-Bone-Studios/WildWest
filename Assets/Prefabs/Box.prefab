@@ -10293,7 +10293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a370cfa50c9fb3a4d82584fce9452868, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.094
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a370cfa50c9fb3a4d82584fce9452868, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10341,7 +10341,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 43563b01762ad424aaefcfaf4e80bb76, type: 2}
     - target: {fileID: 919132149155446097, guid: a370cfa50c9fb3a4d82584fce9452868, type: 3}
       propertyPath: m_Name
-      value: Podium
+      value: StartGameButton
       objectReference: {fileID: 0}
     - target: {fileID: 5103843300041715509, guid: a370cfa50c9fb3a4d82584fce9452868, type: 3}
       propertyPath: m_LocalScale.x
@@ -10469,7 +10469,7 @@ MonoBehaviour:
   gunList: []
   boxAnimator: {fileID: 1939051984288530461}
   podiumAnimator: {fileID: 7925902385218611919}
-  handType: 
+  wallsFallingSound: {fileID: 8300000, guid: dc8ad980af6bca546b822829c440b9a1, type: 3}
   protectionBox: {fileID: 1122836282341231904}
 --- !u!1001 &5538060863690122291
 PrefabInstance:
