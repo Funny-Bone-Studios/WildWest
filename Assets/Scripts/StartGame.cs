@@ -10,8 +10,9 @@ public class StartGame : MonoBehaviour
     [SerializeField] private Animator podiumAnimator;
     private static readonly int HasGun = Animator.StringToHash("HasGun");
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
-
+    
     private bool buttonPressed;
+    [SerializeField] private AudioClip wallsFallingSound;
     [SerializeField] private GameObject protectionBox;
     private int handContactCount;
     
@@ -29,6 +30,7 @@ public class StartGame : MonoBehaviour
             podiumAnimator.SetBool(ButtonPress, true);
             buttonPressed = true;
             boxAnimator.enabled = true;
+            AudioManager.Instance.PlaySFX(wallsFallingSound, transform);
             GameEvents.OnGameStart?.Invoke();
             StartCoroutine(DestroyBox());
         }

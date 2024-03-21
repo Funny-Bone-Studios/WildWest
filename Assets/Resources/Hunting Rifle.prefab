@@ -165,6 +165,9 @@ MonoBehaviour:
   <BulletShootPos>k__BackingField:
   - {fileID: 8026462121836502435}
   isPlayerGun: 1
+  reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
+  gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
+  gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 296440767004159540}
@@ -358,6 +361,7 @@ MonoBehaviour:
   canMelee: 1
   velocityThrowCap: 15
   velocityMeleeCap: 3
+  swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
   intensity: 0.784
   duration: 0.3
 --- !u!114 &6679672945332728962

@@ -7,6 +7,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class Player : MonoBehaviour, IDamageable
 {
@@ -17,6 +18,11 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private int health;
     [FormerlySerializedAs("Hands")]
     [SerializeField] private GameObject[] hands;
+
+    [SerializeField] private AudioClip playerHurtSound;
+    [SerializeField] private AudioClip playerFootsteps;
+    private Rigidbody rb;
+    private ContinuousMoveProviderBase continuousMoveProvider;
     
     
     public int Health
@@ -34,6 +40,8 @@ public class Player : MonoBehaviour, IDamageable
         
         Health -= amount;
         GameEvents.OnPlayerHealthChanged?.Invoke(Health);
+        AudioManager.Instance.PlaySFX(playerHurtSound, transform, 0.1f);
+        
         
         if (Health <= 0)
         {
@@ -50,6 +58,9 @@ public class Player : MonoBehaviour, IDamageable
     
     private void Awake()
     {
+        rb = GetComponent<Rigidbody>();
+        continuousMoveProvider = GetComponent<ContinuousMoveProviderBase>();
+        
         if (Instance != null && Instance != this)
         {
             Destroy(this);
@@ -57,6 +68,14 @@ public class Player : MonoBehaviour, IDamageable
         else
         {
             Instance = this;
+        }
+    }
+
+    private void Update()
+    {
+        if (continuousMoveProvider.locomotionPhase == LocomotionPhase.Moving)
+        {
+            AudioManager.Instance.PlaySFX(playerFootsteps, transform, 0.5f);
         }
     }
 
