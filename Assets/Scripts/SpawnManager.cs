@@ -84,7 +84,7 @@ public class SpawnManager : MonoBehaviour
             NextWave();
         }
         
-        if (!stopSpawning)
+        if (!stopSpawning && ModifierSelectionScreen.Instance.ModifierSelected)
         {
             StartCoroutine(SpawnWave());
         }
@@ -96,7 +96,6 @@ public class SpawnManager : MonoBehaviour
         if (waveNumber >= 1)
         {
             yield return new WaitUntil(() => ModifierSelectionScreen.Instance.ModifierSelected);
-            yield return new WaitForSeconds(spawnRate);
         }
         
         var currentWave = waves[waveNumber];
@@ -138,10 +137,6 @@ public class SpawnManager : MonoBehaviour
         {
             availableSpawnLocations.AddRange(spawnLocations);
         }
-        
-        /*var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
-        Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
-        RemainingEnemies++;*/
         
         var randIndex = Random.Range(0, availableSpawnLocations.Count);
         var randSpawnPoint = availableSpawnLocations[randIndex];
