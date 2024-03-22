@@ -155,6 +155,8 @@ public class SpawnManager : MonoBehaviour
         if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
+            BaseGunManager.ResetWeaponEffects();
+            BaseGunManager._lastGunType = null;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
         else

@@ -31,7 +31,7 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip gunShootSound;
     
     private static CumulativeWeaponEffects _cumulativeWeaponEffects;
-    private static Type _lastGunType;
+    public static Type _lastGunType;
     protected List<BaseWeaponModifier> WeaponModifiers = new List<BaseWeaponModifier>();
 
     protected bool Reloading;
@@ -181,5 +181,10 @@ public abstract class BaseGunManager : MonoBehaviour
         _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
         _cumulativeWeaponEffects.FireRate = FireRate;
         _cumulativeWeaponEffects.WeaponModifiers = WeaponModifiers;
+    }
+    
+    public static void ResetWeaponEffects()
+    {
+        _cumulativeWeaponEffects = new CumulativeWeaponEffects();
     }
 }
