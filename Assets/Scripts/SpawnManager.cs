@@ -34,7 +34,8 @@ public class Wave
 public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }
-    public int RemainingEnemies = 0;
+    public int RemainingEnemies;
+    private int enemiesSpawned;
 
     [SerializeField] private List<Wave> waves;
     [SerializeField] private WaveModifierBase[] modifiers;
@@ -83,7 +84,7 @@ public class SpawnManager : MonoBehaviour
             NextWave();
         }
         
-        if (!stopSpawning)
+        if (!stopSpawning && ModifierSelectionScreen.Instance.ModifierSelected)
         {
             StartCoroutine(SpawnWave());
         }
@@ -92,14 +93,9 @@ public class SpawnManager : MonoBehaviour
 
     private IEnumerator SpawnWave()
     {
-        if (waveNumber >= 1)
-        {
-            yield return new WaitUntil(() => ModifierSelectionScreen.Instance.ModifierSelected);
-        }
-        
         var currentWave = waves[waveNumber];
         
-        while (RemainingEnemies < currentWave.enemiesToSpawn)
+        while (enemiesSpawned < currentWave.enemiesToSpawn)
         {
             
             foreach (var enemyType in currentWave.enemyTypes)
@@ -137,16 +133,13 @@ public class SpawnManager : MonoBehaviour
             availableSpawnLocations.AddRange(spawnLocations);
         }
         
-        /*var randSpawnpoint = spawnLocations[Random.Range(0, spawnLocations.Length)];
-        Instantiate(enemyType.prefab, randSpawnpoint.position, enemyType.prefab.transform.rotation);
-        RemainingEnemies++;*/
-        
         var randIndex = Random.Range(0, availableSpawnLocations.Count);
         var randSpawnPoint = availableSpawnLocations[randIndex];
         availableSpawnLocations.RemoveAt(randIndex);
         
         Instantiate(enemyType.prefab, randSpawnPoint.position, enemyType.prefab.transform.rotation);
         RemainingEnemies++;
+        enemiesSpawned++;
     }
 
 
@@ -156,11 +149,14 @@ public class SpawnManager : MonoBehaviour
         
         waveNumber++;
         RemainingEnemies = 0;
+        enemiesSpawned = 0;
         canAdvanceWave = false;
 
         if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
+            BaseGunManager.ResetWeaponEffects();
+            BaseGunManager._lastGunType = null;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
         else

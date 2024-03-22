@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 1efd79f586b869941acf0c67bc4710d7, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 4b3be6d4e3b2cc041ab22071a1cda6cb, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: e28ba1550ef7aa24ca124cce861031b7, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -29974,6 +29974,10 @@ PrefabInstance:
       value: Spawn Manager
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
+      propertyPath: canAdvanceWave
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: spawnLocations.Array.data[0]
       value: 
       objectReference: {fileID: 710611627}
@@ -37841,6 +37845,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5410589368187107225, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_SortAtRoot
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5410589368187107225, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5410589368187107225, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7159280324384334086, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_SortAtRoot
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
