@@ -93,11 +93,6 @@ public class SpawnManager : MonoBehaviour
 
     private IEnumerator SpawnWave()
     {
-        if (waveNumber >= 1)
-        {
-            yield return new WaitUntil(() => ModifierSelectionScreen.Instance.ModifierSelected);
-        }
-        
         var currentWave = waves[waveNumber];
         
         while (enemiesSpawned < currentWave.enemiesToSpawn)

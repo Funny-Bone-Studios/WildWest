@@ -159,6 +159,7 @@ public abstract class BaseGunManager : MonoBehaviour
         }
         
         SetWeaponStats();
+        CurrentAmmo = MaxAmmo;
 
         _lastGunType = Player.Instance.CurrentGun.GetType();
     }
