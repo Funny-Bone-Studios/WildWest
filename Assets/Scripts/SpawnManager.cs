@@ -34,7 +34,8 @@ public class Wave
 public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }
-    public int RemainingEnemies = 0;
+    public int RemainingEnemies;
+    private int enemiesSpawned;
 
     [SerializeField] private List<Wave> waves;
     [SerializeField] private WaveModifierBase[] modifiers;
@@ -95,11 +96,12 @@ public class SpawnManager : MonoBehaviour
         if (waveNumber >= 1)
         {
             yield return new WaitUntil(() => ModifierSelectionScreen.Instance.ModifierSelected);
+            yield return new WaitForSeconds(spawnRate);
         }
         
         var currentWave = waves[waveNumber];
         
-        while (RemainingEnemies < currentWave.enemiesToSpawn)
+        while (enemiesSpawned < currentWave.enemiesToSpawn)
         {
             
             foreach (var enemyType in currentWave.enemyTypes)
@@ -147,6 +149,7 @@ public class SpawnManager : MonoBehaviour
         
         Instantiate(enemyType.prefab, randSpawnPoint.position, enemyType.prefab.transform.rotation);
         RemainingEnemies++;
+        enemiesSpawned++;
     }
 
 
@@ -156,6 +159,7 @@ public class SpawnManager : MonoBehaviour
         
         waveNumber++;
         RemainingEnemies = 0;
+        enemiesSpawned = 0;
         canAdvanceWave = false;
 
         if (waveNumber > waves.Count - 1)
