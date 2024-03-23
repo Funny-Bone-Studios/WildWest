@@ -41,10 +41,21 @@ public class Backpack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Hand") && canGrab)
         {
-            var weaponInstance = Instantiate(weapon, transform.position, Quaternion.identity);
+            var weaponInstance = Instantiate(weapon, transform.position, transform.rotation);
             weaponInstance.transform.parent = transform;
             weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
             canGrab = false;
+            if (weaponInstance.GetComponent<BaseGunManager>().scaleCollider == true)
+            {
+                StartCoroutine(ScaleCollider(weaponInstance));
+            
+            }
         }
+    }
+
+    private IEnumerator ScaleCollider(GameObject weaponInstance)
+    {
+        yield return new WaitForSeconds(0.1f);
+        weaponInstance.GetComponent<BoxCollider>().size *= 3;
     }
 }
