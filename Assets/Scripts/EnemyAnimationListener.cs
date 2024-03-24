@@ -24,9 +24,7 @@ public class EnemyAnimationListener : MonoBehaviour
 
     public void FootSounds()
     {
-        Debug.Log("footstep");
         audioSource.PlayOneShot(enemyFootStepSound, 4);
-        
     }
 
     
