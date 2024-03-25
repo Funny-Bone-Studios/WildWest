@@ -13,6 +13,8 @@ public class GameOver : MonoBehaviour
     
     private static void PlayerDeath()
     {
+        BaseGunManager.ResetWeaponEffects();
+        BaseGunManager._lastGunType = null;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

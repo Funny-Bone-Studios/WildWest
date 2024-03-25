@@ -31,11 +31,12 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip gunShootSound;
     
     private static CumulativeWeaponEffects _cumulativeWeaponEffects;
-    private static Type _lastGunType;
+    public static Type _lastGunType;
     protected List<BaseWeaponModifier> WeaponModifiers = new List<BaseWeaponModifier>();
 
     protected bool Reloading;
     protected bool CanShoot;
+    public bool scaleCollider;
 
 
     protected MeshRenderer MeshRenderer;
@@ -43,10 +44,15 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
+    
+    private BoxCollider bc;
+    private Vector3 boxColliderSize;
 
     public Rigidbody rb;
     private void Start()
     {
+        bc = GetComponent<BoxCollider>();
+        boxColliderSize = bc.size;
         Player.Instance.GetComponent<HandManager>();
         
         if (gameObject.GetComponent<MeshRenderer>())
@@ -67,6 +73,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public void UnfreezeWeapon()
     {
         rb.isKinematic = false;
+        bc.size = boxColliderSize;
     }
 
     public virtual void Shoot()
@@ -159,6 +166,7 @@ public abstract class BaseGunManager : MonoBehaviour
         }
         
         SetWeaponStats();
+        CurrentAmmo = MaxAmmo;
 
         _lastGunType = Player.Instance.CurrentGun.GetType();
     }
@@ -180,5 +188,10 @@ public abstract class BaseGunManager : MonoBehaviour
         _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
         _cumulativeWeaponEffects.FireRate = FireRate;
         _cumulativeWeaponEffects.WeaponModifiers = WeaponModifiers;
+    }
+    
+    public static void ResetWeaponEffects()
+    {
+        _cumulativeWeaponEffects = new CumulativeWeaponEffects();
     }
 }

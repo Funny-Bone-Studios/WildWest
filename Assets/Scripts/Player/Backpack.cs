@@ -9,6 +9,7 @@ public class Backpack : MonoBehaviour
 {
     public GameObject weapon;
     public bool canGrab;
+    [SerializeField] private XRInteractionManager interactionManager;
     public static Backpack Instance { get; private set; }
 
     private void Awake()
@@ -39,12 +40,43 @@ public class Backpack : MonoBehaviour
     
     private void OnTriggerStay(Collider collision)
     {
+       
+
         if (collision.gameObject.CompareTag("Hand") && canGrab)
         {
-            var weaponInstance = Instantiate(weapon, transform.position, Quaternion.identity);
+            BoxCollider backpackCollider = GetComponent<BoxCollider>();
+            var weaponInstance = Instantiate(weapon, backpackCollider.bounds.center, transform.rotation);
             weaponInstance.transform.parent = transform;
             weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
             canGrab = false;
+            
+            weaponInstance.transform.position += new Vector3(0, 0.1f, 0); // Change 0.1f to the desired amount
+
+            if (weaponInstance.GetComponent<BaseGunManager>().scaleCollider)
+            {
+                StartCoroutine(ScaleCollider(weaponInstance));
+            }
+
+            /*List<IXRInteractor> interactors = new List<IXRInteractor>();
+            interactionManager.GetRegisteredInteractors(interactors);
+            foreach (var interactor in interactors)
+            {
+                interactor.transform.GetComponent<XRRayInteractor>().selectActionTrigger = XRBaseControllerInteractor.InputTriggerType.Toggle;
+            }
+            
+            
+            interactionManager.TryGetInteractableForCollider(collision, out var interactable);
+            
+            Debug.Log(interactable.transform.name);*/
+
+            //interactionManager.SelectEnter(collision.GetComponentInChildren<IXRSelectInteractor>(), weaponInstance.GetComponent<IXRSelectInteractable>());
+
         }
+    }
+
+    private IEnumerator ScaleCollider(GameObject weaponInstance)
+    {
+        yield return new WaitForSeconds(0.1f);
+        weaponInstance.GetComponent<BoxCollider>().size *= 3;
     }
 }
