@@ -19985,19 +19985,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7228504874718245823, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
   m_PrefabInstance: {fileID: 2036342086}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1026292567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1026292561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f18aad3f057f02b49b3058da956d1bcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  podiumAnimator: {fileID: 122865920}
 --- !u!1001 &1026983239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27940,18 +27927,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
-    - target: {fileID: 3410727059934090200, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
-      propertyPath: gameMusic
-      value: 
-      objectReference: {fileID: 8300000, guid: 7830751205cbdcc4d9e7678438bf7e02, type: 3}
-    - target: {fileID: 3410727059934090200, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
-      propertyPath: transitionMusic
-      value: 
-      objectReference: {fileID: 8300000, guid: 9c64af28e5cfad6459286e8ec07aeace, type: 3}
-    - target: {fileID: 4347686764775215439, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
-      propertyPath: m_PlayOnAwake
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5478681215503717357, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -30441,10 +30416,6 @@ PrefabInstance:
     - target: {fileID: 3384775420948640493, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: m_Name
       value: Spawn Manager
-      objectReference: {fileID: 0}
-    - target: {fileID: 3384775420948640493, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: spawnLocations.Array.data[0]
@@ -33297,10 +33268,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Axe
       objectReference: {fileID: 0}
-    - target: {fileID: 7466365481840230594, guid: a178f881d1ac7164e950442acc2a074b, type: 3}
-      propertyPath: swingSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38272,10 +38239,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7228504874718245823, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1026292567}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
 --- !u!1001 &2038599856
 PrefabInstance:
