@@ -12,6 +12,13 @@ public struct CumulativeWeaponEffects
     public List<BaseWeaponModifier> WeaponModifiers;
 }
 
+public class GunPositionData
+{
+    public Vector3 position;
+    public Quaternion rotation;
+    public Transform parent;
+}
+
 public abstract class BaseGunManager : MonoBehaviour
 {
     [SerializeField] protected GameObject bullet;
@@ -22,14 +29,14 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public int CurrentAmmo { get; protected set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
-    
+
     [field: SerializeField] public float BulletDestroyTime { get; set; }
     [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
     [SerializeField] private bool isPlayerGun;
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
-    
+
     private static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
     protected List<BaseWeaponModifier> WeaponModifiers = new List<BaseWeaponModifier>();
@@ -44,17 +51,18 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
-    
+
     private BoxCollider bc;
     private Vector3 boxColliderSize;
 
     public Rigidbody rb;
+
     private void Start()
     {
         bc = GetComponent<BoxCollider>();
         boxColliderSize = bc.size;
         Player.Instance.GetComponent<HandManager>();
-        
+
         if (gameObject.GetComponent<MeshRenderer>())
         {
             MeshRenderer = gameObject.GetComponent<MeshRenderer>();
@@ -63,7 +71,7 @@ public abstract class BaseGunManager : MonoBehaviour
         {
             MeshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
         }
-        
+
         initialPosition = transform.position;
         initialRotation = transform.rotation;
         CurrentAmmo = MaxAmmo;
@@ -84,7 +92,7 @@ public abstract class BaseGunManager : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.3f);
                 CurrentAmmo--;
-                
+
                 foreach (var position in BulletShootPos)
                 {
                     var spawnPos = position.transform.position;
@@ -107,9 +115,9 @@ public abstract class BaseGunManager : MonoBehaviour
                 {
                     materialArray[i] = gunMaterialReloading;
                 }
-                
+
                 MeshRenderer.materials = materialArray;
-                
+
                 GameEvents.OnReload?.Invoke();
                 StartCoroutine(DestroyGun());
                 break;
@@ -120,7 +128,7 @@ public abstract class BaseGunManager : MonoBehaviour
             StartCoroutine(ControlFireRate());
         }
     }
-    
+
     private IEnumerator DestroyGun()
     {
         yield return new WaitForSeconds(2);
@@ -143,7 +151,7 @@ public abstract class BaseGunManager : MonoBehaviour
     {
         caller.Invoke();
     }
-    
+
     public void AddModifier(BaseWeaponModifier modifier)
     {
         modifier.OnSelect(this);
@@ -155,23 +163,32 @@ public abstract class BaseGunManager : MonoBehaviour
     public void ChangeWeapon()
     {
         AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0f, 6.5f);
-        
+
         Player.Instance.CurrentGun = this;
 
         if (_lastGunType != Player.Instance.CurrentGun.GetType())
         {
-           UpdateWeaponEffects();
-           _lastGunType = Player.Instance.CurrentGun.GetType();
-           return;
+            UpdateWeaponEffects();
+            _lastGunType = Player.Instance.CurrentGun.GetType();
+            return;
         }
-        
+
         SetWeaponStats();
         CurrentAmmo = MaxAmmo;
 
         _lastGunType = Player.Instance.CurrentGun.GetType();
     }
 
-    private void SetWeaponStats()
+    public void SetGunPosition(GunPositionData data)
+    {
+        transform.SetParent(data.parent);
+        transform.SetPositionAndRotation(data.position, data.rotation);
+        rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+    }
+
+private void SetWeaponStats()
     {
 
         Damage = _cumulativeWeaponEffects.Damage;
