@@ -36,6 +36,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     protected bool Reloading;
     protected bool CanShoot;
+    public bool scaleCollider;
 
 
     protected MeshRenderer MeshRenderer;
@@ -43,10 +44,15 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
+    
+    private BoxCollider bc;
+    private Vector3 boxColliderSize;
 
     public Rigidbody rb;
     private void Start()
     {
+        bc = GetComponent<BoxCollider>();
+        boxColliderSize = bc.size;
         Player.Instance.GetComponent<HandManager>();
         
         if (gameObject.GetComponent<MeshRenderer>())
@@ -67,6 +73,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public void UnfreezeWeapon()
     {
         rb.isKinematic = false;
+        bc.size = boxColliderSize;
     }
 
     public virtual void Shoot()
