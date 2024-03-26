@@ -12,13 +12,15 @@ public class ModifierSelectionScreen : MonoBehaviour
     [SerializeField] private ModifierList currentGunModifiers;
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
-    [SerializeField] private float choicesContainerZOffset = 5;
-    [SerializeField] private float choicesContainerYOffset = 1;
+    [SerializeField] private float yOffset;
+    [SerializeField] private float zOffset;
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
     private WeaponModifierScriptableObject[] randomModifiers;
     private float initialMoveSpeed;
     private float initialTurnSpeed;
+    private Vector3 initialPlayerPosition;
+    private Quaternion initialPlayerRotation;
     
 
     private void Awake()
@@ -40,23 +42,19 @@ public class ModifierSelectionScreen : MonoBehaviour
         choicesContainer.SetActive(false);
         initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
         initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
+        initialPlayerPosition = Player.Instance.transform.position;
+        initialPlayerRotation = Player.Instance.transform.rotation;
     }
+    
+    private Vector3 initialChoicesContainerPosition;
 
     private void OnNextWave()
     {
         ModifierSelected = false;
-        
+        Player.Instance.transform.position = initialPlayerPosition;
+        Player.Instance.transform.rotation = initialPlayerRotation;
         choicesContainer.SetActive(true);
-        var playerCam = Camera.main;
-        
-        if (playerCam != null)
-        {
-            var playerCamTransform = playerCam.transform;
-            Vector3 newPosition = playerCamTransform.position + playerCamTransform.forward * choicesContainerZOffset;
-            newPosition.y += choicesContainerYOffset;
-        
-            choicesContainer.transform.position = newPosition;
-        }
+
         
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0;
