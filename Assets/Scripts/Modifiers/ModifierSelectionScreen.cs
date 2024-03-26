@@ -12,6 +12,8 @@ public class ModifierSelectionScreen : MonoBehaviour
     [SerializeField] private ModifierList currentGunModifiers;
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
+    [SerializeField] private float choicesContainerZOffset = 5;
+    [SerializeField] private float choicesContainerYOffset = 1;
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
     private WeaponModifierScriptableObject[] randomModifiers;
@@ -45,6 +47,17 @@ public class ModifierSelectionScreen : MonoBehaviour
         ModifierSelected = false;
         
         choicesContainer.SetActive(true);
+        var playerCam = Camera.main;
+        
+        if (playerCam != null)
+        {
+            var playerCamTransform = playerCam.transform;
+            Vector3 newPosition = playerCamTransform.position + playerCamTransform.forward * choicesContainerZOffset;
+            newPosition.y += choicesContainerYOffset;
+        
+            choicesContainer.transform.position = newPosition;
+        }
+        
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0;
         
