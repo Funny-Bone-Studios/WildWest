@@ -12,7 +12,7 @@ public class RocketLauncher : BaseGunManager
             AudioManager.Instance.PlaySFX(gunShootSound, transform);
         }
 
-        if (CurrentAmmo <= 0)
+        if (CurrentAmmo <= 1)
         {
             AudioManager.Instance.PlaySFX(reloadingSound, transform);
             var materialArray = new Material[MeshRenderer.materials.Length];

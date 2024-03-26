@@ -52,8 +52,8 @@ public abstract class BaseGunManager : MonoBehaviour
     public Quaternion initialRotation;
     public GameObject prefab;
 
-    private BoxCollider bc;
-    private Vector3 boxColliderSize;
+    public BoxCollider bc;
+    public Vector3 boxColliderSize;
 
     public Rigidbody rb;
 
@@ -78,12 +78,6 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
 
-    public void UnfreezeWeapon()
-    {
-        rb.isKinematic = false;
-        bc.size = boxColliderSize;
-    }
-
     public virtual void Shoot()
     {
         switch (CurrentAmmo)
@@ -91,7 +85,10 @@ public abstract class BaseGunManager : MonoBehaviour
             case > 0 when !Reloading && CanShoot:
             {
                 AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.3f);
-                CurrentAmmo--;
+                if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
+                {
+                    CurrentAmmo--;
+                }
 
                 foreach (var position in BulletShootPos)
                 {
@@ -106,7 +103,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
                 break;
             }
-            case <= 0 when !Reloading:
+            case <= 1 when !Reloading:
                 Reloading = true;
                 AudioManager.Instance.PlaySFX(reloadingSound, transform);
                 var materialArray = new Material[MeshRenderer.materials.Length];
@@ -162,7 +159,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     public void ChangeWeapon()
     {
-        AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0f, 6.5f);
+        AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
 
         Player.Instance.CurrentGun = this;
 
@@ -183,8 +180,6 @@ public abstract class BaseGunManager : MonoBehaviour
     {
         transform.SetParent(data.parent);
         transform.SetPositionAndRotation(data.position, data.rotation);
-        rb.velocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
         rb.constraints = RigidbodyConstraints.FreezeAll;
     }
 

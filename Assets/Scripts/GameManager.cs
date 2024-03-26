@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,8 +16,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject button;
     [SerializeField] private GameObject box;
     
+    public static GameManager Instance { get; private set; }
+    
     private static readonly int HasGun = Animator.StringToHash("HasGun");
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
+    
+    private List<XRGrabInteractable> grabInteractables;
     
     private bool buttonPressed;
     private int handContactCount;
@@ -33,7 +38,17 @@ public class GameManager : MonoBehaviour
         GameEvents.OnDroppedWeapon?.AddListener(OnWeaponDropped);
         GameEvents.OnPickupWeapon?.AddListener(OnWeaponPickup);
         GameEvents.OnGameStart.AddListener((_) => {StartGame();});
-        protectionBox.SetActive(false);
+        grabInteractables = new List<XRGrabInteractable>(box.GetComponentsInChildren<XRGrabInteractable>());
+        
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+        
     }
 
     private void StartGame()
@@ -42,7 +57,8 @@ public class GameManager : MonoBehaviour
         buttonPressed = true;
         boxAnimator.enabled = true;
         AudioManager.Instance.PlaySFX(wallsFallingSound, transform);
-        StartCoroutine(DestroyBox());
+        var destroyBox = box.GetComponent<DestroyBox>();
+        destroyBox.StartDestroyBox();
         currentState = BoxState.OutOfBox;
     }
 
@@ -56,6 +72,16 @@ public class GameManager : MonoBehaviour
                 {
                     gunList.Remove(Player.Instance.CurrentGun.prefab);
                 }
+                
+                foreach (var grabInteractable in grabInteractables)
+                {
+                    if (grabInteractable.gameObject == Player.Instance.CurrentGun.gameObject)
+                    {
+                        continue;
+                    }
+
+                    grabInteractable.enabled = false;
+                }
         
                 Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
         
@@ -63,7 +89,6 @@ public class GameManager : MonoBehaviour
                 {
                     handContactCount++;
                     Debug.Log(handContactCount);
-                    protectionBox.SetActive(true);
                     podiumAnimator.SetBool(HasGun, true);
                 }
 
@@ -90,12 +115,20 @@ public class GameManager : MonoBehaviour
                 {
                     if (handContactCount == 0)
                     {
-                        protectionBox.SetActive(false);
                         podiumAnimator.SetBool(HasGun, false);
                     }
            
                     gunList.Add(Player.Instance.CurrentGun.prefab);
+                    
+                    foreach (var grabInteractable in grabInteractables)
+                    {
+                        if (grabInteractable.gameObject == Player.Instance.CurrentGun.gameObject)
+                        {
+                            continue;
+                        }
 
+                        grabInteractable.enabled = true;
+                    }
                 
                     positionData = new GunPositionData
                     {
@@ -105,25 +138,42 @@ public class GameManager : MonoBehaviour
                     };
                 }
             
-                SetPositionToBackpack(positionData);
+                SetPosition(positionData);
                 break;
             }
             case BoxState.OutOfBox:
             {
                
                 Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
-                StartCoroutine(WaitSetPositionToBackpack());
+                Player.Instance.CurrentGun.rb.isKinematic = false;
+                
+                    StartCoroutine(WaitSetPosition());
+                    SetScale();
+
                 break;
             }
         }
     }
 
-    private void SetPositionToBackpack(GunPositionData positionData)
+    private static void SetPosition(GunPositionData positionData)
     {
         Player.Instance.CurrentGun.SetGunPosition(positionData);
+        SetScale();
     }
     
-    private IEnumerator WaitSetPositionToBackpack()
+    private static void SetScale()
+    {
+        if (Player.Instance.CurrentGun.scaleCollider && Player.Instance.CurrentGun.transform.parent == Backpack.Instance.transform)
+        {
+            Player.Instance.CurrentGun.bc.size *= 3;
+        }
+        else
+        {
+            Player.Instance.CurrentGun.bc.size = Player.Instance.CurrentGun.boxColliderSize;
+        }
+    }
+    
+    private static IEnumerator WaitSetPosition()
     {
         yield return new WaitForSeconds(3f);
         var backpackTransform = Backpack.Instance.transform;
@@ -133,13 +183,7 @@ public class GameManager : MonoBehaviour
             rotation = backpackTransform.rotation,
             parent = backpackTransform
         };
-        SetPositionToBackpack(positionData);
-    }
-    
-    private IEnumerator DestroyBox()
-    {
-        yield return new WaitForSeconds(2f);
-        Destroy(box);
+        SetPosition(positionData);
     }
     
 }

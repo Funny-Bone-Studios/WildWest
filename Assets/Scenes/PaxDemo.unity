@@ -31462,11 +31462,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8225699612031670884, guid: f1b91c4fef869a04689b4c653ba9f560, type: 3}
   m_PrefabInstance: {fileID: 1621454575}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1630017010 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1122836282341231904, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
-  m_PrefabInstance: {fileID: 2036342086}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1634705209
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39526,7 +39521,7 @@ MonoBehaviour:
   boxAnimator: {fileID: 2082950740}
   podiumAnimator: {fileID: 122865920}
   wallsFallingSound: {fileID: 8300000, guid: dc8ad980af6bca546b822829c440b9a1, type: 3}
-  protectionBox: {fileID: 1630017010}
+  protectionBox: {fileID: 0}
   button: {fileID: 1026292561}
   box: {fileID: 2082950739}
 --- !u!4 &2136429020
@@ -40578,13 +40573,13 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2136429020}
+  - {fileID: 1586027906}
   - {fileID: 1328176114}
   - {fileID: 1839352768}
   - {fileID: 1637657384}
   - {fileID: 2036342086}
   - {fileID: 68470748}
   - {fileID: 600174326}
-  - {fileID: 1586027906}
   - {fileID: 1708329803}
   - {fileID: 1399751449}
   - {fileID: 678589001}

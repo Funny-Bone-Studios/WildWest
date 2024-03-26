@@ -29,7 +29,7 @@ public class Shotgun : BaseGunManager
 
                 break;
             }
-            case <= 0 when !Reloading:
+            case <= 1 when !Reloading:
                 Reloading = true;
                 AudioManager.Instance.PlaySFX(reloadingSound, transform);
                 var materialArray = new Material[MeshRenderer.materials.Length];
