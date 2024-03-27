@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2473161135670772602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1462551950865522482}
+  m_Layer: 0
+  m_Name: Blue_Robot_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1462551950865522482
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2473161135670772602}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5486227319847912924}
+  - {fileID: 4816494615598607975}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &71693236889150107
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1462551950865522482}
+    m_Modifications:
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.000000052154064
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0000007599592
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288004860866008646, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_Name
+      value: Parented_Enemy_Blue 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288004860866008646, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+--- !u!4 &4816494615598607975 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4767364546900086012, guid: fd6d9485f837925498f05be6e190322b, type: 3}
+  m_PrefabInstance: {fileID: 71693236889150107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6063944425111780472
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1462551950865522482}
+    m_Modifications:
+    - target: {fileID: 1391149738662503198, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_Name
+      value: Gun_Arm_Robot_Blue 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+--- !u!4 &5486227319847912924 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1730943552833943972, guid: 89cbbb613d7fed94f8830ddd0b9853e6, type: 3}
+  m_PrefabInstance: {fileID: 6063944425111780472}
+  m_PrefabAsset: {fileID: 0}
