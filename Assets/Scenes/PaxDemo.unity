@@ -11452,6 +11452,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -116.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4998645013660395163, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
+      propertyPath: <MaxAmmo>k__BackingField
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241393043190931197, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -5703265613459779382, guid: df3cfbff278e22d4ca65dd7aff1c9e63, type: 3}
     - target: {fileID: 8832989229724382138, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
       propertyPath: m_Name
       value: Rocket Launcher
@@ -19861,6 +19869,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1198604266274199601, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2782336273881174291, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -19945,6 +19961,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.427
       objectReference: {fileID: 0}
+    - target: {fileID: 5122125961586019613, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 5410589368187107225, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_SortAtRoot
       value: 0
@@ -19953,9 +19973,17 @@ PrefabInstance:
       propertyPath: m_SortingLayer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6093483394725528763, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7159280324384334086, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_SortAtRoot
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8173484343698870453, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9058373365612599252, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_Radius

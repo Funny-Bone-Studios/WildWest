@@ -13,7 +13,12 @@ public class Shotgun : BaseGunManager
             case > 0 when !base.Reloading && base.CanShoot:
             {
                 AudioManager.Instance.PlaySFX(gunShootSound, transform);
-                CurrentAmmo--;
+                
+                if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
+                {
+                    CurrentAmmo--;
+                }
+                
                 for (var i = 0; i < 9; i++)
                 {
                     var randomRotation = Quaternion.Euler(Random.Range(spreadRate, -spreadRate),
