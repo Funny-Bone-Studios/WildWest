@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4154857491200245922
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1208048692408382352}
+  m_Layer: 0
+  m_Name: Blue_Robot_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1208048692408382352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4154857491200245922}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 378547266235212820}
+  - {fileID: 4533496454394597084}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1130543433743425404
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1208048692408382352}
+    m_Modifications:
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00000023841858
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0000001937151
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4184293679918467866, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_Name
+      value: Parented_Enemy_Blue 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4184293679918467866, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+--- !u!4 &4533496454394597084 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3556234304633934240, guid: 538af228d0f132a4caadf46c760664bd, type: 3}
+  m_PrefabInstance: {fileID: 1130543433743425404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2846528210408548153
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1208048692408382352}
+    m_Modifications:
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2993741757492156823, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+      propertyPath: m_Name
+      value: Gun_Arm_Robot_Blue 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+--- !u!4 &378547266235212820 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2504063965359932205, guid: ceeb3d244d06db546968328b4e41f0f2, type: 3}
+  m_PrefabInstance: {fileID: 2846528210408548153}
+  m_PrefabAsset: {fileID: 0}
