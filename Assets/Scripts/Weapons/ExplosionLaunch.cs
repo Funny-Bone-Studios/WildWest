@@ -32,6 +32,10 @@ public class ExplosionLaunch : MonoBehaviour
         {
             collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
         }
+        else
+        {
+            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+        }
         
         //collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
         

@@ -16,13 +16,18 @@ public class Player : MonoBehaviour, IDamageable
     public BaseGunManager CurrentGun { get; set; }
 
     [SerializeField] private int health;
-    [FormerlySerializedAs("Hands")]
     [SerializeField] private GameObject[] hands;
-
     [SerializeField] private AudioClip playerHurtSound;
     [SerializeField] private AudioClip playerFootsteps;
+    
     private Rigidbody rb;
     private ContinuousMoveProviderBase continuousMoveProvider;
+
+    [Header("Player Bounds")]
+    
+    [SerializeField] private float yLimit;
+    
+    public GameObject Level;
     
     
     public int Health
@@ -69,6 +74,22 @@ public class Player : MonoBehaviour, IDamageable
         {
             Instance = this;
         }
+        
+        /*var renderers = Level.GetComponentsInChildren<Renderer>();
+        var minPoint = renderers[0].bounds.min;
+        var maxPoint = renderers[0].bounds.max;
+
+        foreach (var renderer in renderers)
+        {
+            minPoint = Vector3.Min(minPoint, renderer.bounds.min);
+            maxPoint = Vector3.Max(maxPoint, renderer.bounds.max);
+        }
+
+        negativeLimits = minPoint;
+        positiveLimits = maxPoint;
+        Debug.Log(positiveLimits);
+        Debug.Log(negativeLimits);*/
+        
     }
 
     private void Update()
@@ -77,6 +98,26 @@ public class Player : MonoBehaviour, IDamageable
         {
             AudioManager.Instance.PlaySFX(playerFootsteps, transform, 0.5f);
         }
+    }
+
+    private void FixedUpdate()
+    {
+        KeepInBounds();
+    }
+
+    private void KeepInBounds()
+    {
+        // Calculates what the position will be at the end of the current FixedUpdate frame based on the current
+        // position and velocity of the rigid body. 
+        var positionAtEndOfFrame = rb.position + rb.velocity * Time.deltaTime;
+        
+        // Adjusts the calculated position to be within the allowed y axis range.
+        positionAtEndOfFrame.y = Mathf.Clamp(positionAtEndOfFrame.y, -math.INFINITY, yLimit);
+        // Calculates a new velocity that will take the player to the adjusted position which is inside the x range.
+        var clampedVelocity = (positionAtEndOfFrame - rb.position) / Time.deltaTime;
+        // Sets the velocity to the new velocity
+        rb.velocity = clampedVelocity;
+        
     }
 
     public GameObject[] GetHands()

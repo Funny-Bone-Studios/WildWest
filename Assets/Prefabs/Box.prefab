@@ -5067,7 +5067,7 @@ Transform:
   - {fileID: 7664273901399224178}
   - {fileID: 4428798761993466664}
   - {fileID: 2654622016086637948}
-  - {fileID: 8532129319563129487}
+  - {fileID: 7013632519337724479}
   - {fileID: 6165196834640447214}
   - {fileID: 6494960664026812412}
   - {fileID: 1584292610272010402}
@@ -18003,7 +18003,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
---- !u!1001 &1131272491306953584
+--- !u!1001 &1769437064711115712
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -18011,45 +18011,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8091602515263709809}
     m_Modifications:
-    - target: {fileID: 2463740246560349903, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
-      propertyPath: m_Constraints
-      value: 126
-      objectReference: {fileID: 0}
     - target: {fileID: 6550105833420904608, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_Name
       value: AK-47
       objectReference: {fileID: 0}
-    - target: {fileID: 6695779680779260335, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
-      propertyPath: m_MovementType
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 6
-      objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.987
+      value: 3.041
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9949
+      value: 1.727
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.625
+      value: -4.628
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalRotation.x
@@ -18057,7 +18037,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalRotation.z
@@ -18069,7 +18049,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -18080,10 +18060,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
---- !u!4 &8532129319563129487 stripped
+--- !u!4 &7013632519337724479 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8780647355503663615, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
-  m_PrefabInstance: {fileID: 1131272491306953584}
+  m_PrefabInstance: {fileID: 1769437064711115712}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2051678333188352260
 PrefabInstance:
