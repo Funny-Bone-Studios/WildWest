@@ -60,7 +60,7 @@ public class SpawnManager : MonoBehaviour
             Instance = this; 
         } 
         
-        GameEvents.OnGameStart.AddListener(StartGame);
+        GameEvents.OnGameStart.AddListener((_) => {StartGame();});
     }
 
     /*private void Start() //Remove this method

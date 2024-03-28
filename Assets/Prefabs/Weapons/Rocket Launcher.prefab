@@ -210,7 +210,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -267,19 +267,7 @@ MonoBehaviour:
       m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4998645013660395163}
-        m_TargetAssemblyTypeName: BaseGunManager, Assembly-CSharp
-        m_MethodName: UnfreezeWeapon
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -423,7 +411,7 @@ MonoBehaviour:
   bullet: {fileID: 1220409200578163758, guid: d5b6eb419e0fd9c4985c212d0304145e, type: 3}
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   <Damage>k__BackingField: 3
-  <MaxAmmo>k__BackingField: 1
+  <MaxAmmo>k__BackingField: 3
   <CurrentAmmo>k__BackingField: 0
   <BulletSpeed>k__BackingField: 30
   <FireRate>k__BackingField: 0.8
@@ -434,9 +422,12 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
+  scaleCollider: 0
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 8832989229724382138}
+  bc: {fileID: 0}
+  boxColliderSize: {x: 0, y: 0, z: 0}
   rb: {fileID: 8870645501852981821}
 --- !u!114 &7703648013404347158
 MonoBehaviour:

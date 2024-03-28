@@ -1,0 +1,189 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+
+public class GameManager : MonoBehaviour
+{
+    
+    public BoxState currentState;
+    
+    [SerializeField] private List<GameObject> gunList;
+    [SerializeField] private Animator boxAnimator;
+    [SerializeField] private Animator podiumAnimator;
+    [SerializeField] private AudioClip wallsFallingSound;
+    [SerializeField] private GameObject protectionBox;
+    [SerializeField] private GameObject button;
+    [SerializeField] private GameObject box;
+    
+    public static GameManager Instance { get; private set; }
+    
+    private static readonly int HasGun = Animator.StringToHash("HasGun");
+    private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
+    
+    private List<XRGrabInteractable> grabInteractables;
+    
+    private bool buttonPressed;
+    private int handContactCount;
+    
+    public enum BoxState
+    {
+        InBox,
+        OutOfBox,
+    }
+    
+    private void Awake()
+    {
+        currentState = BoxState.InBox;
+        GameEvents.OnDroppedWeapon?.AddListener(OnWeaponDropped);
+        GameEvents.OnPickupWeapon?.AddListener(OnWeaponPickup);
+        GameEvents.OnGameStart.AddListener((_) => {StartGame();});
+        grabInteractables = new List<XRGrabInteractable>(box.GetComponentsInChildren<XRGrabInteractable>());
+        
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+        
+    }
+
+    private void StartGame()
+    {
+        podiumAnimator.SetBool(ButtonPress, true);
+        buttonPressed = true;
+        boxAnimator.enabled = true;
+        AudioManager.Instance.PlaySFX(wallsFallingSound, transform);
+        var destroyBox = box.GetComponent<DestroyBox>();
+        destroyBox.StartDestroyBox();
+        currentState = BoxState.OutOfBox;
+    }
+
+    private void OnWeaponPickup()
+    {
+        switch (currentState)
+        {
+            case BoxState.InBox:
+            {
+                if (gunList.Contains(Player.Instance.CurrentGun.prefab))
+                {
+                    gunList.Remove(Player.Instance.CurrentGun.prefab);
+                }
+                
+                foreach (var grabInteractable in grabInteractables)
+                {
+                    if (grabInteractable.gameObject == Player.Instance.CurrentGun.gameObject)
+                    {
+                        continue;
+                    }
+
+                    grabInteractable.enabled = false;
+                }
+        
+                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
+        
+                if (Player.Instance.CurrentGun != null)
+                {
+                    handContactCount++;
+                    Debug.Log(handContactCount);
+                    podiumAnimator.SetBool(HasGun, true);
+                }
+
+                break;
+            }
+            case BoxState.OutOfBox:
+                StopAllCoroutines();
+                break;
+        }
+    }
+
+    private void OnWeaponDropped()
+    {
+        var positionData = new GunPositionData();
+
+        switch (currentState)
+        {
+            case BoxState.InBox:
+            {
+                handContactCount--;
+                gunList.Remove(Player.Instance.CurrentGun.prefab);
+                Debug.Log(handContactCount);
+                if (!gunList.Contains(Player.Instance.CurrentGun.prefab) && !buttonPressed)
+                {
+                    if (handContactCount == 0)
+                    {
+                        podiumAnimator.SetBool(HasGun, false);
+                    }
+           
+                    gunList.Add(Player.Instance.CurrentGun.prefab);
+                    
+                    foreach (var grabInteractable in grabInteractables)
+                    {
+                        if (grabInteractable.gameObject == Player.Instance.CurrentGun.gameObject)
+                        {
+                            continue;
+                        }
+
+                        grabInteractable.enabled = true;
+                    }
+                
+                    positionData = new GunPositionData
+                    {
+                        position = Player.Instance.CurrentGun.initialPosition,
+                        rotation = Player.Instance.CurrentGun.initialRotation,
+                        parent = box.transform
+                    };
+                }
+            
+                SetPosition(positionData);
+                break;
+            }
+            case BoxState.OutOfBox:
+            {
+               
+                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
+                Player.Instance.CurrentGun.rb.isKinematic = false;
+                
+                    StartCoroutine(WaitSetPosition());
+                    SetScale();
+
+                break;
+            }
+        }
+    }
+
+    private static void SetPosition(GunPositionData positionData)
+    {
+        Player.Instance.CurrentGun.SetGunPosition(positionData);
+        SetScale();
+    }
+    
+    private static void SetScale()
+    {
+        if (Player.Instance.CurrentGun.scaleCollider && Player.Instance.CurrentGun.transform.parent == Backpack.Instance.transform)
+        {
+            Player.Instance.CurrentGun.bc.size *= 3;
+        }
+        else
+        {
+            Player.Instance.CurrentGun.bc.size = Player.Instance.CurrentGun.boxColliderSize;
+        }
+    }
+    
+    private static IEnumerator WaitSetPosition()
+    {
+        yield return new WaitForSeconds(3f);
+        var backpackTransform = Backpack.Instance.transform;
+        var positionData = new GunPositionData
+        {
+            position = Backpack.Instance.boxCollider.bounds.center,
+            rotation = backpackTransform.rotation,
+            parent = backpackTransform
+        };
+        SetPosition(positionData);
+    }
+    
+}

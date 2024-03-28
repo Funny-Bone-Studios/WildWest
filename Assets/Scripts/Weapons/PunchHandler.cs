@@ -11,6 +11,10 @@ public class PunchHandler : MonoBehaviour
         IDamageable damageable = col.gameObject.GetComponent<IDamageable>();
         if (damageable is Enemy)
         {
+            
+            if (!HandManager.Instance.canPunchLHand || !HandManager.Instance.canPunchRHand) return;
+            
+            Debug.Log("Punching!");
             damageable.ReceiveDamage(1, col);
         }
     }

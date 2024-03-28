@@ -13,7 +13,12 @@ public class Shotgun : BaseGunManager
             case > 0 when !base.Reloading && base.CanShoot:
             {
                 AudioManager.Instance.PlaySFX(gunShootSound, transform);
-                CurrentAmmo--;
+                
+                if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
+                {
+                    CurrentAmmo--;
+                }
+                
                 for (var i = 0; i < 9; i++)
                 {
                     var randomRotation = Quaternion.Euler(Random.Range(spreadRate, -spreadRate),
@@ -29,7 +34,7 @@ public class Shotgun : BaseGunManager
 
                 break;
             }
-            case <= 0 when !Reloading:
+            case <= 1 when !Reloading:
                 Reloading = true;
                 AudioManager.Instance.PlaySFX(reloadingSound, transform);
                 var materialArray = new Material[MeshRenderer.materials.Length];

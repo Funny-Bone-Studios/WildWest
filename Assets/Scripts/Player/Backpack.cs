@@ -9,11 +9,13 @@ public class Backpack : MonoBehaviour
 {
     public GameObject weapon;
     public bool canGrab;
+    public BoxCollider boxCollider;
     [SerializeField] private XRInteractionManager interactionManager;
     public static Backpack Instance { get; private set; }
 
     private void Awake()
     {
+        boxCollider = GetComponent<BoxCollider>();
         
         if (Instance != null && Instance != this) 
         { 
@@ -44,8 +46,7 @@ public class Backpack : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Hand") && canGrab)
         {
-            BoxCollider backpackCollider = GetComponent<BoxCollider>();
-            var weaponInstance = Instantiate(weapon, backpackCollider.bounds.center, transform.rotation);
+            var weaponInstance = Instantiate(weapon, boxCollider.bounds.center, transform.rotation);
             weaponInstance.transform.parent = transform;
             weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
             canGrab = false;
