@@ -94,11 +94,10 @@ public class SpawnManager : MonoBehaviour
     private IEnumerator SpawnWave()
     {
         var currentWave = waves[waveNumber];
-        
-        while (enemiesSpawned < currentWave.enemiesToSpawn)
+
+        foreach (var enemyType in currentWave.enemyTypes)
         {
-            
-            foreach (var enemyType in currentWave.enemyTypes)
+            while (enemiesSpawned < currentWave.enemiesToSpawn)
             {
                 yield return StartCoroutine(SpawnDelay(enemyType));
             }
