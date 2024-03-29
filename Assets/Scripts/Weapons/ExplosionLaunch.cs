@@ -16,32 +16,20 @@ public class ExplosionLaunch : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-
-        /*if (collision.gameObject.CompareTag("Player"))
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position, 5, Vector3.up, 0);
+        foreach (var hit in hits)
         {
-            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(50, transform.position, 5, 0.3f, ForceMode.Impulse);
-        }*/
-        
-        if (collision.gameObject.CompareTag("Body"))
-        {
-            var root = collision.transform.root;
-            root.GetComponent<IDamageable>().ReceiveDamage(3, collision.GetComponent<Collider>(), gameObject);
-            root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+            if (!hit.collider.gameObject.CompareTag("Body")) continue;
+            
+            var damageable = hit.collider.gameObject.GetComponent<IDamageable>();
+            var damageableRb = hit.collider.gameObject.GetComponent<Rigidbody>();
+                
+            damageable.ReceiveDamage(damageable.MaxHealth, hit.collider);
+            damageableRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
         }
-        else if (!collision.gameObject.CompareTag("Player"))
-        {
-            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
-        }
-        else
-        {
-            collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
-        }
-        
-        //collision.transform.root.GetComponent<Rigidbody>().AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
-        
     }
 
-    IEnumerator Explode()
+    private IEnumerator Explode()
     {
         yield return new WaitForSeconds(0.6f);
         Destroy(gameObject);
