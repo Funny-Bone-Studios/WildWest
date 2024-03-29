@@ -41,8 +41,9 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private WaveModifierBase[] modifiers;
     [SerializeField] private Transform[] spawnLocations;
     [SerializeField] private float spawnRate = 1.5f;
-
-    private int waveNumber;
+    [SerializeField] private int waveNumber;
+    [SerializeField] private bool debugMode;
+    
     private bool stopSpawning;
     public bool canAdvanceWave;
     private bool gameStarted;
@@ -63,11 +64,13 @@ public class SpawnManager : MonoBehaviour
         GameEvents.OnGameStart.AddListener((_) => {StartGame();});
     }
 
-    /*private void Start() //Remove this method
+    private void Start()
     {
-        StartCoroutine(SpawnWave());
-        gameStarted = true;
-    }*/
+        if (debugMode)
+        {
+            StartGame();
+        }
+    }
 
     private void StartGame()
     {
@@ -95,9 +98,17 @@ public class SpawnManager : MonoBehaviour
     {
         var currentWave = waves[waveNumber];
 
-        foreach (var enemyType in currentWave.enemyTypes)
+        /*foreach (var enemyType in currentWave.enemyTypes)
         {
             while (enemiesSpawned < currentWave.enemiesToSpawn)
+            {
+                yield return StartCoroutine(SpawnDelay(enemyType));
+            }
+        }*/
+        
+        while (enemiesSpawned < currentWave.enemiesToSpawn)
+        {
+            foreach (var enemyType in currentWave.enemyTypes)
             {
                 yield return StartCoroutine(SpawnDelay(enemyType));
             }
@@ -119,9 +130,20 @@ public class SpawnManager : MonoBehaviour
         if (shouldSpawnEnemy && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
         {
             SpawnEnemy(enemyType);
+            yield return WaitForSpawnDelay();
         }
-
-        yield return WaitForSpawnDelay();
+        
+        yield return null;
+    }
+    
+    private IEnumerator WaitForSpawnDelay()
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < spawnRate)
+        {
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
     }
 
     private void SpawnEnemy(EnemyType enemyType)
@@ -174,16 +196,6 @@ public class SpawnManager : MonoBehaviour
             
             modifier.Effect(waves[waveNumber]);
             break;
-        }
-    }
-
-    private IEnumerator WaitForSpawnDelay()
-    {
-        float elapsedTime = 0f;
-        while (elapsedTime < spawnRate)
-        {
-            elapsedTime += Time.deltaTime;
-            yield return null;
         }
     }
 }

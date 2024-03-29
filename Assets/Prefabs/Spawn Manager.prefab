@@ -53,12 +53,18 @@ MonoBehaviour:
     enemiesToSpawn: 10
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
-      spawnChance: 1
+      spawnChance: 0.8
+      tag: 1
+    - prefab: {fileID: 4310900110639163171, guid: 4500d2f711f96514185fc9bce68568af, type: 3}
+      spawnChance: 0.2
       tag: 1
     enemiesToSpawn: 15
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
-      spawnChance: 1
+      spawnChance: 0.05
+      tag: 1
+    - prefab: {fileID: 4310900110639163171, guid: 4500d2f711f96514185fc9bce68568af, type: 3}
+      spawnChance: 0.95
       tag: 1
     enemiesToSpawn: 20
   - enemyTypes:
@@ -78,4 +84,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   spawnRate: 3
+  waveNumber: 0
+  debugMode: 0
   canAdvanceWave: 0

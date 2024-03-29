@@ -30390,6 +30390,10 @@ PrefabInstance:
       value: Spawn Manager
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
+      propertyPath: debugMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: waveNumber
       value: 1
       objectReference: {fileID: 0}
@@ -30435,11 +30439,11 @@ PrefabInstance:
       objectReference: {fileID: 4310900110639163171, guid: 4500d2f711f96514185fc9bce68568af, type: 3}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: waves.Array.data[1].enemyTypes.Array.data[0].spawnChance
-      value: 0
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: waves.Array.data[1].enemyTypes.Array.data[1].spawnChance
-      value: 1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: waves.Array.data[2].enemyTypes.Array.data[0].spawnChance
