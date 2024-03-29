@@ -19845,9 +19845,65 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 293454103819367901, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486816631030573092, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 1048319
+      objectReference: {fileID: 0}
     - target: {fileID: 805052796423422320, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996439410393640690, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372377188535520545, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3568139205266483984, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 1048319
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalPosition.x

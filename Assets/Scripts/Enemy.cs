@@ -1,19 +1,25 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour, IDamageable
 {
-    public int MaxHealth { get; }
-    public int Health { get; set; }
+    [field: SerializeField] public int MaxHealth { get; set; } = 3;
+    public int Health
+    {
+        get => health;
+
+        set => health = math.clamp(value, 0, MaxHealth);
+    }
     public bool CanShoot {get; set;}
+    private int health = 3;
     
 
     private GameObject player;
     public AudioClip[] deathSounds;
-    [SerializeField] private int health = 3;
     [SerializeField] private int deathDelay;
     public bool isDead;
     [SerializeField] private Animator anim;
@@ -65,6 +71,7 @@ public class Enemy : MonoBehaviour, IDamageable
         navAgent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
+        Health = MaxHealth;
     }
 
     private void FixedUpdate()
@@ -80,7 +87,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
         
         var normalDamage = amount;
-        var critDamage = health;
+        var critDamage = MaxHealth;
         
         if (col.gameObject.CompareTag("Body") && !isDead)
         {
