@@ -81,27 +81,26 @@ public abstract class BaseGunManager : MonoBehaviour
     
     public virtual void Shoot()
     {
+        if (!CanShoot || Reloading) return;
 
-        if (!CanShoot) return;
-
-        if (CurrentAmmo == 1 && !Reloading)
+        if (CurrentAmmo <= 1)
         {
-            CurrentAmmo = 0;
             FireBullets();
             StartReloading();
             return;
         }
         
-        if (!Reloading && GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
+        if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
         {
             CurrentAmmo--;
-            FireBullets();
         }
+        
+        FireBullets();
             
         StartCoroutine(ControlFireRate());
     }
 
-    private void FireBullets()
+    protected virtual void FireBullets()
     {
         AudioManager.Instance.PlaySFX(gunShootSound, transform);
 
@@ -116,8 +115,8 @@ public abstract class BaseGunManager : MonoBehaviour
             bulletRef.weaponModifiers = WeaponModifiers;
         }
     }
-    
-    private void StartReloading()
+
+    protected void StartReloading()
     {
         Reloading = true;
         PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
@@ -142,7 +141,7 @@ public abstract class BaseGunManager : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private IEnumerator ControlFireRate()
+    protected IEnumerator ControlFireRate()
     {
         CanShoot = false;
         yield return new WaitForSeconds(FireRate);
