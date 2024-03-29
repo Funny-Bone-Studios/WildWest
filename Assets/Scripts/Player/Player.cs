@@ -7,6 +7,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
+using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class Player : MonoBehaviour, IDamageable
@@ -26,9 +27,21 @@ public class Player : MonoBehaviour, IDamageable
     [Header("Player Bounds")]
     
     [SerializeField] private float yLimit;
-    
-    public GameObject Level;
-    
+
+
+    public Transform head;
+    public Transform origin;
+    public Transform target;
+
+    private bool Recentered;
+
+    public void Recenter()
+    {
+        Recentered = true;
+        XROrigin xrOrigin = GetComponent<XROrigin>();
+        xrOrigin.MoveCameraToWorldLocation(target.position);
+        xrOrigin.MatchOriginUpCameraForward(target.up, target.forward);
+    }
     
     public int Health
     {
@@ -75,21 +88,6 @@ public class Player : MonoBehaviour, IDamageable
             Instance = this;
         }
         
-        /*var renderers = Level.GetComponentsInChildren<Renderer>();
-        var minPoint = renderers[0].bounds.min;
-        var maxPoint = renderers[0].bounds.max;
-
-        foreach (var renderer in renderers)
-        {
-            minPoint = Vector3.Min(minPoint, renderer.bounds.min);
-            maxPoint = Vector3.Max(maxPoint, renderer.bounds.max);
-        }
-
-        negativeLimits = minPoint;
-        positiveLimits = maxPoint;
-        Debug.Log(positiveLimits);
-        Debug.Log(negativeLimits);*/
-        
     }
 
     private void Update()
@@ -98,6 +96,18 @@ public class Player : MonoBehaviour, IDamageable
         {
             AudioManager.Instance.PlaySFX(playerFootsteps, transform, 0.5f);
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (Recentered) return;
+        StartCoroutine(RecenterCoroutine());
+    }
+    
+    private IEnumerator RecenterCoroutine()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Recenter();
     }
 
     private void FixedUpdate()

@@ -52,7 +52,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     {
         ModifierSelected = false;
         Player.Instance.transform.position = initialPlayerPosition;
-        Player.Instance.transform.rotation = initialPlayerRotation;
+        Player.Instance.Recenter();
         choicesContainer.SetActive(true);
 
         
