@@ -15,7 +15,7 @@ public class Player : MonoBehaviour, IDamageable
     [field: SerializeField] public int MaxHealth { get; set; } = 3;
     public BaseGunManager CurrentGun { get; set; }
 
-    [SerializeField] private int health;
+    private int health;
     [FormerlySerializedAs("Hands")]
     [SerializeField] private GameObject[] hands;
 
@@ -59,6 +59,7 @@ public class Player : MonoBehaviour, IDamageable
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        Health = MaxHealth;
         continuousMoveProvider = GetComponent<ContinuousMoveProviderBase>();
         
         if (Instance != null && Instance != this)
