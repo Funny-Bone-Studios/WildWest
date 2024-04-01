@@ -28,6 +28,11 @@ public class AudioManager : MonoBehaviour
         GameEvents.OnGameStart.AddListener((_) => {PlayGameMusic();});
     }
 
+    private void OnDestroy()
+    {
+        GameEvents.OnGameStart.RemoveListener((_) => {PlayGameMusic();});
+    }
+
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();

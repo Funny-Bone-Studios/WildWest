@@ -10,7 +10,12 @@ public class GameOver : MonoBehaviour
     {
         GameEvents.OnPlayerDied.AddListener(PlayerDeath);
     }
-    
+
+    private void OnDestroy()
+    {
+        GameEvents.OnPlayerDied.RemoveListener(PlayerDeath);
+    }
+
     private static void PlayerDeath()
     {
         BaseGunManager.ResetWeaponEffects();
