@@ -28,7 +28,12 @@ public class Backpack : MonoBehaviour
         
         GameEvents.OnReload?.AddListener(Reload);
     }
-    
+
+    private void OnDestroy()
+    {
+        GameEvents.OnReload.RemoveListener(Reload);
+    }
+
     public void ChangeWeapon(GameObject prefab)
     {
         prefab.name = prefab.name.Replace("(Clone)", "");

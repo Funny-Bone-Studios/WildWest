@@ -78,52 +78,61 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
 
+    
     public virtual void Shoot()
     {
-        switch (CurrentAmmo)
+        if (!CanShoot || Reloading) return;
+
+        if (CurrentAmmo <= 1)
         {
-            case > 0 when !Reloading && CanShoot:
-            {
-                AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.3f);
-                if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
-                {
-                    CurrentAmmo--;
-                }
-
-                foreach (var position in BulletShootPos)
-                {
-                    var spawnPos = position.transform.position;
-                    var spawnRot = position.gameObject.transform.rotation;
-                    var projectile = Instantiate(bullet, spawnPos, spawnRot);
-                    var bulletRef = projectile.GetComponent<BaseBullet>();
-
-                    bulletRef.SetGun(this);
-                    bulletRef.weaponModifiers = WeaponModifiers;
-                }
-
-                break;
-            }
-            case <= 1 when !Reloading:
-                Reloading = true;
-                AudioManager.Instance.PlaySFX(reloadingSound, transform);
-                var materialArray = new Material[MeshRenderer.materials.Length];
-
-                for (var i = 0; i < MeshRenderer.materials.Length; i++)
-                {
-                    materialArray[i] = gunMaterialReloading;
-                }
-
-                MeshRenderer.materials = materialArray;
-
-                GameEvents.OnReload?.Invoke();
-                StartCoroutine(DestroyGun());
-                break;
+            FireBullets();
+            StartReloading();
+            return;
         }
-
-        if (CanShoot)
+        
+        if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
         {
-            StartCoroutine(ControlFireRate());
+            CurrentAmmo--;
         }
+        
+        FireBullets();
+            
+        StartCoroutine(ControlFireRate());
+    }
+
+    protected virtual void FireBullets()
+    {
+        AudioManager.Instance.PlaySFX(gunShootSound, transform);
+
+        foreach (var position in BulletShootPos)
+        {
+            var spawnPos = position.transform.position;
+            var spawnRot = position.gameObject.transform.rotation;
+            var projectile = Instantiate(bullet, spawnPos, spawnRot);
+            var bulletRef = projectile.GetComponent<BaseBullet>();
+
+            bulletRef.SetGun(this);
+            bulletRef.weaponModifiers = WeaponModifiers;
+        }
+    }
+
+    protected void StartReloading()
+    {
+        Reloading = true;
+        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
+        GameEvents.OnReload?.Invoke();
+        StartCoroutine(DestroyGun());
+    }
+
+    private void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
+    {
+        AudioManager.Instance.PlaySFX(sound, transform);
+        var materialArray = new Material[MeshRenderer.materials.Length];
+        for (var i = 0; i < MeshRenderer.materials.Length; i++)
+        {
+            materialArray[i] = material;
+        }
+        MeshRenderer.materials = materialArray;
     }
 
     private IEnumerator DestroyGun()
@@ -132,7 +141,7 @@ public abstract class BaseGunManager : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private IEnumerator ControlFireRate()
+    protected IEnumerator ControlFireRate()
     {
         CanShoot = false;
         yield return new WaitForSeconds(FireRate);

@@ -37,6 +37,11 @@ public class ModifierSelectionScreen : MonoBehaviour
         GameEvents.OnNextWave?.AddListener(OnNextWave);
     }
 
+    private void OnDestroy()
+    {
+        GameEvents.OnNextWave.RemoveListener(OnNextWave);
+    }
+
     private void Start()
     {
         choicesContainer.SetActive(false);
@@ -52,7 +57,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     {
         ModifierSelected = false;
         Player.Instance.transform.position = initialPlayerPosition;
-        Player.Instance.transform.rotation = initialPlayerRotation;
+        Player.Instance.Recenter();
         choicesContainer.SetActive(true);
 
         

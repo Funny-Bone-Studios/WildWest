@@ -7,6 +7,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
+using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class Player : MonoBehaviour, IDamageable
@@ -18,12 +19,30 @@ public class Player : MonoBehaviour, IDamageable
     private int health;
     [FormerlySerializedAs("Hands")]
     [SerializeField] private GameObject[] hands;
-
     [SerializeField] private AudioClip playerHurtSound;
     [SerializeField] private AudioClip playerFootsteps;
+    
     private Rigidbody rb;
     private ContinuousMoveProviderBase continuousMoveProvider;
+
+    [Header("Player Bounds")]
     
+    [SerializeField] private float yLimit;
+
+
+    public Transform head;
+    public Transform origin;
+    public Transform target;
+
+    private bool Recentered;
+
+    public void Recenter()
+    {
+        Recentered = true;
+        XROrigin xrOrigin = GetComponent<XROrigin>();
+        xrOrigin.MoveCameraToWorldLocation(target.position);
+        xrOrigin.MatchOriginUpCameraForward(target.up, target.forward);
+    }
     
     public int Health
     {
@@ -70,6 +89,7 @@ public class Player : MonoBehaviour, IDamageable
         {
             Instance = this;
         }
+        
     }
 
     private void Update()
@@ -78,6 +98,38 @@ public class Player : MonoBehaviour, IDamageable
         {
             AudioManager.Instance.PlaySFX(playerFootsteps, transform, 0.5f);
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (Recentered) return;
+        StartCoroutine(RecenterCoroutine());
+    }
+    
+    private IEnumerator RecenterCoroutine()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Recenter();
+    }
+
+    private void FixedUpdate()
+    {
+        KeepInBounds();
+    }
+
+    private void KeepInBounds()
+    {
+        // Calculates what the position will be at the end of the current FixedUpdate frame based on the current
+        // position and velocity of the rigid body. 
+        var positionAtEndOfFrame = rb.position + rb.velocity * Time.deltaTime;
+        
+        // Adjusts the calculated position to be within the allowed y axis range.
+        positionAtEndOfFrame.y = Mathf.Clamp(positionAtEndOfFrame.y, -math.INFINITY, yLimit);
+        // Calculates a new velocity that will take the player to the adjusted position which is inside the x range.
+        var clampedVelocity = (positionAtEndOfFrame - rb.position) / Time.deltaTime;
+        // Sets the velocity to the new velocity
+        rb.velocity = clampedVelocity;
+        
     }
 
     public GameObject[] GetHands()

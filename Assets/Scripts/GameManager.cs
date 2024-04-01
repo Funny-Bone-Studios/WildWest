@@ -186,4 +186,11 @@ public class GameManager : MonoBehaviour
         SetPosition(positionData);
     }
     
+    private void OnDestroy()
+    {
+        GameEvents.OnDroppedWeapon?.RemoveListener(OnWeaponDropped);
+        GameEvents.OnPickupWeapon?.RemoveListener(OnWeaponPickup);
+        GameEvents.OnGameStart.RemoveListener((_) => {StartGame();});
+    }
+    
 }
