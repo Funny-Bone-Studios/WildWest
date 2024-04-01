@@ -15,16 +15,24 @@ public class Enemy : MonoBehaviour, IDamageable
         set => health = math.clamp(value, 0, MaxHealth);
     }
     public bool CanShoot {get; set;}
-    private int health = 3;
-    
-
-    private GameObject player;
-    public AudioClip[] deathSounds;
-    [SerializeField] private int deathDelay;
     public bool isDead;
-    [SerializeField] private Animator anim;
+    public AudioClip[] deathSounds;
+    
+    private int health = 3;
+    private GameObject player;
+    private Animator anim;
+    private BoxCollider rootRobotCollider;
+    private Animator critLightAnim;
+    
+    [SerializeField] private int deathDelay;
+    [SerializeField] private AudioClip enemyExplodeSound;
+    [SerializeField] private AudioClip enemyFallApartSound;
     [SerializeField] private EnemyGun gun;
     [SerializeField] private AudioClip enemyShootSound;
+    [SerializeField] private GameObject riggedRobot;
+    [SerializeField] private GameObject unriggedRobot;
+    [SerializeField] private GameObject critLight;
+    [SerializeField] private GameObject sparks;
     
     //AI Vars
     [Header("AI Settings")]
@@ -71,6 +79,8 @@ public class Enemy : MonoBehaviour, IDamageable
         navAgent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
+        critLightAnim = critLight.GetComponent<Animator>();
+        rootRobotCollider = GetComponent<BoxCollider>();
         Health = MaxHealth;
     }
 
@@ -98,28 +108,42 @@ public class Enemy : MonoBehaviour, IDamageable
             health -= critDamage;
         }
         
+        
+        if (health <= MaxHealth / 2 && health > 3)
+        {
+            critLight.GetComponent<Light>().color = Color.yellow;
+        }
+        else if (health <= 3)
+        {
+            critLightAnim.enabled = true;
+            critLight.GetComponent<Light>().color = Color.red;
+            sparks.SetActive(true);
+        }
+        
         //Destroy(weaponRef);
         
         if (health > 0) return;
         
         if (!isDead)
         {
-            AudioManager.Instance.PlaySFX(deathSounds[Random.Range(0, deathSounds.Length)], Random.Range(1f, 1.5f), transform);
-            anim.enabled = false;
+            AudioManager.Instance.PlaySFX(deathSounds[Random.Range(0, deathSounds.Length)], 1f, transform, 1f, 1f);
             isDead = true;
+            anim.Play("Die");
+            critLightAnim.speed = 2f;
             rb.isKinematic = false;
-            gameObject.GetComponent<Rigidbody>().AddExplosionForce(3, transform.position, 5, 0.3f, ForceMode.Impulse);
-            StartCoroutine(Death());
         }
-        
         
     }
 
-    public IEnumerator Death()
+    public void Death()
     {
-        yield return new WaitForSeconds(deathDelay);
+        AudioManager.Instance.PlaySFX(enemyExplodeSound, 1f, transform, 1f, 5f);
+        AudioManager.Instance.PlaySFX(enemyFallApartSound, 1f, transform, 1f, 1f);
+        rb.isKinematic = true;
+        rootRobotCollider.enabled = false;
+        riggedRobot.SetActive(false);
+        unriggedRobot.SetActive(true);
         SpawnManager.Instance.RemainingEnemies--;
-        Destroy(transform.root.gameObject);
     }
     
     #region AI
