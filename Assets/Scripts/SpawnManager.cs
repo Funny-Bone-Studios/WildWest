@@ -64,6 +64,11 @@ public class SpawnManager : MonoBehaviour
         GameEvents.OnGameStart.AddListener((_) => {StartGame();});
     }
 
+    private void OnDestroy()
+    {
+        GameEvents.OnGameStart.RemoveListener((_) => {StartGame();});
+    }
+
     private void Start()
     {
         if (debugMode)

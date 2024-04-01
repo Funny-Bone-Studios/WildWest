@@ -16,6 +16,11 @@ public class PlayerHealthVisual : MonoBehaviour
         GameEvents.OnPlayerHealthChanged.AddListener(UpdateHealthVisual);
     }
 
+    private void OnDestroy()
+    {
+        GameEvents.OnPlayerHealthChanged.RemoveListener(UpdateHealthVisual);
+    }
+
     private void Start()
     {
         UpdateHealthVisual(Player.Instance.Health);

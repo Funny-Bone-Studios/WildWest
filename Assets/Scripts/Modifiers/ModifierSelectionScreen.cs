@@ -37,6 +37,11 @@ public class ModifierSelectionScreen : MonoBehaviour
         GameEvents.OnNextWave?.AddListener(OnNextWave);
     }
 
+    private void OnDestroy()
+    {
+        GameEvents.OnNextWave.RemoveListener(OnNextWave);
+    }
+
     private void Start()
     {
         choicesContainer.SetActive(false);
