@@ -64,15 +64,18 @@ MonoBehaviour:
       spawnChance: 0.2
       tag: 1
     - prefab: {fileID: 4310900110639163171, guid: 4500d2f711f96514185fc9bce68568af, type: 3}
-      spawnChance: 0.8
+      spawnChance: 0.6
+      tag: 1
+    - prefab: {fileID: 4310900110639163171, guid: d0025b9d8376ddf418f184f60f22af06, type: 3}
+      spawnChance: 0.2
       tag: 1
     enemiesToSpawn: 20
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 4500d2f711f96514185fc9bce68568af, type: 3}
-      spawnChance: 0.8
+      spawnChance: 0.6
       tag: 1
     - prefab: {fileID: 4310900110639163171, guid: d0025b9d8376ddf418f184f60f22af06, type: 3}
-      spawnChance: 0.2
+      spawnChance: 0.4
       tag: 1
     enemiesToSpawn: 25
   - enemyTypes:
