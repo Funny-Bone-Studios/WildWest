@@ -20090,6 +20090,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1122360971}
+    - target: {fileID: 5226923383398643739, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: <MaxHealth>k__BackingField
+      value: 9999
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30605,6 +30609,10 @@ PrefabInstance:
       value: Spawn Manager
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
+      propertyPath: debugMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: spawnLocations.Array.data[0]
       value: 
       objectReference: {fileID: 710611627}
@@ -30621,32 +30629,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1267969127}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[2].enemyTypes.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[2].enemyTypes.Array.data[2].tag
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[2].enemyTypes.Array.data[2].prefab
-      value: 
-      objectReference: {fileID: 4310900110639163171, guid: d0025b9d8376ddf418f184f60f22af06, type: 3}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[2].enemyTypes.Array.data[1].spawnChance
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[2].enemyTypes.Array.data[2].spawnChance
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[3].enemyTypes.Array.data[0].spawnChance
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[3].enemyTypes.Array.data[1].spawnChance
-      value: 0.4
+      propertyPath: waves.Array.data[0].groupSize
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
