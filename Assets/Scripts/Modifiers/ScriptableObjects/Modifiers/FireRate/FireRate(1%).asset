@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f821164ec20a18946a5966622c1d0e44, type: 3}
+  m_Name: FireRate(1%)
+  m_EditorClassIdentifier: 
+  ModifierName: 1% Fire Rate Increase
+  ModifierDescription: Increases fire rate for the current gun by 1%
+  ModifierIcon: {fileID: 2800000, guid: 823c5f3730d770143b28f31215064b77, type: 3}
+  Modifier: {fileID: 4735807232616542221, guid: 7fe4fa0a472d2c547bc5d4b0d1d3dc41, type: 3}
+  spawnChance: 0.14

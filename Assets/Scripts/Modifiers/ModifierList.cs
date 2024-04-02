@@ -7,6 +7,7 @@ using UnityEngine.Serialization;
 public class ModifierList : ScriptableObject
 {
     public WeaponModifierScriptableObject[] modifiers;
+    public BaseGunManager gunType;
     
     public WeaponModifierScriptableObject GetRandomModifier()
     {

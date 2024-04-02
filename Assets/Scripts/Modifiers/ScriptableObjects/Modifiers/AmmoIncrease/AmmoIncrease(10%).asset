@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f821164ec20a18946a5966622c1d0e44, type: 3}
+  m_Name: AmmoIncrease(10%)
+  m_EditorClassIdentifier: 
+  ModifierName: 10% Ammo Increase
+  ModifierDescription: Increases your bullet capacity by 10%
+  ModifierIcon: {fileID: 2800000, guid: 823c5f3730d770143b28f31215064b77, type: 3}
+  Modifier: {fileID: 2704178186874033496, guid: 2a5377105870aa4469359b9e99db3852, type: 3}
+  spawnChance: 0.14

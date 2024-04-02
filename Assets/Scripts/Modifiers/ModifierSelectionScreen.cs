@@ -9,18 +9,16 @@ using UnityEngine.XR.Interaction.Toolkit;
 using Random = UnityEngine.Random;
 public class ModifierSelectionScreen : MonoBehaviour
 {
-    [SerializeField] private ModifierList currentGunModifiers;
+    [SerializeField]private ModifierList[] gunModifiers;
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
-    [SerializeField] private float yOffset;
-    [SerializeField] private float zOffset;
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
+    private ModifierList currentGunModifiers;
     private WeaponModifierScriptableObject[] randomModifiers;
     private float initialMoveSpeed;
     private float initialTurnSpeed;
     private Vector3 initialPlayerPosition;
-    private Quaternion initialPlayerRotation;
     
 
     private void Awake()
@@ -35,6 +33,7 @@ public class ModifierSelectionScreen : MonoBehaviour
         }
         
         GameEvents.OnNextWave?.AddListener(OnNextWave);
+        GameEvents.OnGameStart?.AddListener((_) => SelectList());
     }
 
     private void OnDestroy()
@@ -48,7 +47,22 @@ public class ModifierSelectionScreen : MonoBehaviour
         initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
         initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
         initialPlayerPosition = Player.Instance.transform.position;
-        initialPlayerRotation = Player.Instance.transform.rotation;
+    }
+
+    private void SelectList()
+    {
+        foreach (var gunModifier in gunModifiers)
+        {
+            if (gunModifier.gunType == Player.Instance.CurrentGun)
+            {
+                currentGunModifiers = gunModifier;
+            }
+        }
+
+        if (currentGunModifiers == null)
+        {
+            Debug.LogError("No modifiers found for the current gun", this);
+        }
     }
     
     private Vector3 initialChoicesContainerPosition;
