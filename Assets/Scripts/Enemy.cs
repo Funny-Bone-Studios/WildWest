@@ -30,7 +30,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private EnemyGun gun;
     [SerializeField] private AudioClip enemyShootSound;
     [SerializeField] private GameObject riggedRobot;
-    [SerializeField] private GameObject unriggedRobot;
+    [SerializeField] private GameObject parentedRobot;
     [SerializeField] private GameObject critLight;
     [SerializeField] private GameObject sparks;
     
@@ -142,7 +142,7 @@ public class Enemy : MonoBehaviour, IDamageable
         rb.isKinematic = true;
         rootRobotCollider.enabled = false;
         riggedRobot.SetActive(false);
-        unriggedRobot.SetActive(true);
+        parentedRobot.SetActive(true);
         SpawnManager.Instance.RemainingEnemies--;
     }
     

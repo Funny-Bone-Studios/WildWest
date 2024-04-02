@@ -22,11 +22,11 @@ public class ExplosionLaunch : MonoBehaviour
             if (!hit.collider.gameObject.CompareTag("Body")) continue;
             
             var damageable = hit.collider.gameObject.GetComponent<IDamageable>();
-            var damageableRb = hit.collider.gameObject.GetComponent<Rigidbody>();
                 
             damageable.ReceiveDamage(damageable.MaxHealth, hit.collider);
-            damageableRb.AddExplosionForce(10, transform.position, 5, 0.3f, ForceMode.Impulse);
+            
         }
+        collision.GetComponent<Rigidbody>().AddExplosionForce(10f, transform.position, 5, 0.3f, ForceMode.Impulse);
     }
 
     private IEnumerator Explode()
