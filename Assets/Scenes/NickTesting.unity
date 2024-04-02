@@ -14225,7 +14225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5345380472909112281, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.03
+      value: -3.3
       objectReference: {fileID: 0}
     - target: {fileID: 5345380472909112281, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20090,10 +20090,6 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1122360971}
-    - target: {fileID: 5226923383398643739, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
-      propertyPath: <MaxHealth>k__BackingField
-      value: 9999
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30609,10 +30605,6 @@ PrefabInstance:
       value: Spawn Manager
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: debugMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: spawnLocations.Array.data[0]
       value: 
       objectReference: {fileID: 710611627}
@@ -30628,10 +30620,6 @@ PrefabInstance:
       propertyPath: spawnLocations.Array.data[3]
       value: 
       objectReference: {fileID: 1267969127}
-    - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
-      propertyPath: waves.Array.data[0].groupSize
-      value: 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

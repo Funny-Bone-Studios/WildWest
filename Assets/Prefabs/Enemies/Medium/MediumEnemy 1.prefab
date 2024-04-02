@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <bulletSpeed>k__BackingField: 50
-  <Damage>k__BackingField: 1
+  <Damage>k__BackingField: 2
   bullet: {fileID: 1190613028808608853, guid: 39a140b2eae307e4db055ec6ebb4171f, type: 3}
   bulletShootPos: {fileID: 7639819195190737609}
 --- !u!1 &4310900110639163171
@@ -184,9 +184,9 @@ MonoBehaviour:
   wanderRadius: 2
   wanderWaitTime: 5
   chaseRange: 79
-  chaseStopDistance: 13.9
+  chaseStopDistance: 14
   attackDistance: 14
-  attackRate: 0.7
+  attackRate: 0.5
   edgeThreshold: 32.91
   navMeshRadius: 59.46
   playerLayer:

@@ -51,6 +51,7 @@ MonoBehaviour:
       spawnChance: 1
       tag: 1
     enemiesToSpawn: 10
+    groupSize: 1
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
       spawnChance: 0.8
@@ -59,6 +60,7 @@ MonoBehaviour:
       spawnChance: 0.2
       tag: 1
     enemiesToSpawn: 15
+    groupSize: 1
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
       spawnChance: 0.2
@@ -70,6 +72,7 @@ MonoBehaviour:
       spawnChance: 0.2
       tag: 1
     enemiesToSpawn: 20
+    groupSize: 1
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: 4500d2f711f96514185fc9bce68568af, type: 3}
       spawnChance: 0.6
@@ -78,11 +81,13 @@ MonoBehaviour:
       spawnChance: 0.4
       tag: 1
     enemiesToSpawn: 25
+    groupSize: 1
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: d0025b9d8376ddf418f184f60f22af06, type: 3}
       spawnChance: 1
       tag: 1
     enemiesToSpawn: 30
+    groupSize: 1
   modifiers: []
   spawnLocations:
   - {fileID: 0}
