@@ -15,7 +15,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
     private ModifierList currentGunModifiers;
-    private WeaponModifierScriptableObject[] randomModifiers;
+    private BaseModifierSO[] randomModifiers;
     private float initialMoveSpeed;
     private float initialTurnSpeed;
     private Vector3 initialPlayerPosition;
@@ -84,6 +84,9 @@ public class ModifierSelectionScreen : MonoBehaviour
         for (var i = 0; i < UIPanels.Length; i++)
         {
             var panel = UIPanels[i].GetComponent<UIChoicePanel>();
+            randomModifiers[i].OnDisplay();
+            randomModifiers[i].ReplaceStringWithValue(randomModifiers[i].modifierValueString);
+            
             
             panel.title.text = randomModifiers[i].ModifierName;
             panel.description.text = randomModifiers[i].ModifierDescription;
@@ -97,7 +100,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void SelectModifier(int index)
     {
         var gunManager = Player.Instance.CurrentGun;
-        gunManager.AddModifier(randomModifiers[index].Modifier);
+        gunManager.AddModifier(randomModifiers[index]);
         
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = initialMoveSpeed;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
@@ -115,7 +118,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void GenerateModifierOptions()
     {
         // Create a HashSet to store unique modifiers
-        var uniqueModifiers = new HashSet<WeaponModifierScriptableObject>();
+        var uniqueModifiers = new HashSet<BaseModifierSO>();
 
         const int requiredNumberOfModifiers = 3;
         while (uniqueModifiers.Count < requiredNumberOfModifiers)
@@ -131,7 +134,7 @@ public class ModifierSelectionScreen : MonoBehaviour
         }
 
         // Convert the HashSet to an array
-        randomModifiers = new WeaponModifierScriptableObject[uniqueModifiers.Count];
+        randomModifiers = new BaseModifierSO[uniqueModifiers.Count];
         uniqueModifiers.CopyTo(randomModifiers);
     }
     

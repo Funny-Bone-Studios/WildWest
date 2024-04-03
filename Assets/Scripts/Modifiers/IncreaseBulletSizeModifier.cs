@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IncreaseBulletSizeModifier : BaseWeaponModifier
+public class IncreaseBulletSizeModifier : BaseModifierSO
 {
     [SerializeField] private float bulletSizeIncrease;
     

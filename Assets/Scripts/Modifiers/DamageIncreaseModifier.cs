@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class DamageIncreaseModifier : BaseWeaponModifier
+public class DamageIncreaseModifier : BaseModifierSO
 {
     [SerializeField] private int increaseAmount;
     

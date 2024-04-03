@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AmmoIncreaseModifier : BaseWeaponModifier
+public class AmmoIncreaseModifier : BaseModifierSO
 {
     [SerializeField, Range(0, 1)] private float ammoIncreasePercentage;
     public override void OnSelect(BaseGunManager gunManager)

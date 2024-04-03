@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HealthIncreaseModifier : BaseWeaponModifier
+public class HealthIncreaseModifier : BaseModifierSO
 {
     [SerializeField] private int healthIncreaseAmount;
 
