@@ -695,6 +695,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4384955595037524873}
+    - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3555027313942976941}
     - targetCorrespondingSourceObject: {fileID: 4023600263331513340, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3980569642441441325}
@@ -726,6 +729,38 @@ MonoBehaviour:
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
   intensity: 0.183
   duration: 0.5
+--- !u!114 &3555027313942976941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033943005298008099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82099713f1a91e4aa27ce55a2c6b176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 0}
+  gunMaterialReloading: {fileID: 0}
+  <Damage>k__BackingField: 0
+  <MaxAmmo>k__BackingField: 0
+  <CurrentAmmo>k__BackingField: 0
+  <BulletSpeed>k__BackingField: 0
+  <FireRate>k__BackingField: 0
+  <BulletDestroyTime>k__BackingField: 0
+  <BulletShootPos>k__BackingField: []
+  isPlayerGun: 0
+  reloadingSound: {fileID: 0}
+  gunPickUpSound: {fileID: 0}
+  gunShootSound: {fileID: 0}
+  scaleCollider: 0
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
+  prefab: {fileID: 0}
+  bc: {fileID: 0}
+  boxColliderSize: {x: 0, y: 0, z: 0}
+  rb: {fileID: 0}
 --- !u!1 &1397371730561506741 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4908120633111738935, guid: e3910869363befc42bb6b05b913c6893, type: 3}
