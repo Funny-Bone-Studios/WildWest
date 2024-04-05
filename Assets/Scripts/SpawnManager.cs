@@ -28,6 +28,7 @@ public class Wave
 {
     public List<EnemyType> enemyTypes;
     public int enemiesToSpawn;
+    public int groupSize = 1;
 }
 
 
@@ -102,21 +103,22 @@ public class SpawnManager : MonoBehaviour
     private IEnumerator SpawnWave()
     {
         var currentWave = waves[waveNumber];
-
-        /*foreach (var enemyType in currentWave.enemyTypes)
-        {
-            while (enemiesSpawned < currentWave.enemiesToSpawn)
-            {
-                yield return StartCoroutine(SpawnDelay(enemyType));
-            }
-        }*/
         
+        var enemyTypeIndex = 0;
+
         while (enemiesSpawned < currentWave.enemiesToSpawn)
         {
-            foreach (var enemyType in currentWave.enemyTypes)
+            var enemyType = currentWave.enemyTypes[enemyTypeIndex];
+            for (var i = 0; i < currentWave.groupSize; i++)
             {
-                yield return StartCoroutine(SpawnDelay(enemyType));
+                if (enemiesSpawned >= currentWave.enemiesToSpawn)
+                {
+                    yield break;
+                }
+                SpawnEnemy(enemyType);
             }
+            yield return StartCoroutine(SpawnDelay(enemyType));
+            enemyTypeIndex = (enemyTypeIndex + 1) % currentWave.enemyTypes.Count;
         }
         canAdvanceWave = true;
     }
@@ -134,7 +136,7 @@ public class SpawnManager : MonoBehaviour
         
         if (shouldSpawnEnemy && RemainingEnemies < waves[waveNumber].enemiesToSpawn)
         {
-            SpawnEnemy(enemyType);
+            //SpawnEnemy(enemyType);
             yield return WaitForSpawnDelay();
         }
         

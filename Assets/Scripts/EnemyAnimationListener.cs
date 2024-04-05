@@ -27,5 +27,11 @@ public class EnemyAnimationListener : MonoBehaviour
         audioSource.PlayOneShot(enemyFootStepSound, 1);
     }
 
+    public void Explode()
+    {
+        var enemy = GetComponentInParent<Enemy>();
+        enemy.Death();
+    }
+
     
 }
