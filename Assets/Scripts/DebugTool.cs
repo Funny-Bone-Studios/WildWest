@@ -21,7 +21,7 @@ public class DebugTool : MonoBehaviour
         var enemies = GameObject.FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (var enemy in enemies)
         {
-            enemy.StartCoroutine(enemy.Death());
+            enemy.Death();
         }
     }
 
