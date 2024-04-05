@@ -1,16 +1,14 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-[CreateAssetMenu(fileName = "DamageIncrease", menuName = "ScriptableObjects/Modifiers/FireRateModifier")]
+[CreateAssetMenu(fileName = "DamageIncreaseModifier", menuName = "ScriptableObjects/Modifiers/DamageIncreaseModifier")]
 public class DamageIncreaseModifier : BaseModifierSO
 {
-    [SerializeField] private int increaseAmount;
+    private int increaseAmount;
 
     public override void OnDisplay()
     {
+        increaseAmount = Convert.ToInt32(GetRandomValue());
         modifierValueString = increaseAmount.ToString();
     }
 
