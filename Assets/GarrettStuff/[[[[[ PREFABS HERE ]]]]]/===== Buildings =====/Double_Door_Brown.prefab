@@ -10,43 +10,43 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0075
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0075
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.0075
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.003
+      value: -423.03156
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.924
+      value: 256.53336
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -13.512437
+      value: 425.15286
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.9238795
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: -0.38268346
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -64,7 +64,27 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7376732182761454738, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -7376732182761454738, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -6756918691090026992, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -6756918691090026992, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -6099152635200416222, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -6099152635200416222, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -72,6 +92,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: be7d873ac859e0742af81b24b2ac6f7b, type: 2}
+    - target: {fileID: -4726884178389580889, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: -4726884178389580889, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -83,6 +107,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_Name
       value: Double_Door_Brown
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1033200153738407353, guid: c2449ec7b22a55841b2c2bac11677f6b, type: 3}
       propertyPath: m_Materials.Array.data[0]
