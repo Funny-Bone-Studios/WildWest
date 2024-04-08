@@ -14173,8 +14173,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4338931435401323609, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
       propertyPath: gunModifiers.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4338931435401323609, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
+      propertyPath: gunModifiers.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 64dbad04332819740ace7b103dcccbe9, type: 2}
+    - target: {fileID: 4338931435401323609, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
+      propertyPath: gunModifiers.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 2e41b5ca2bdc1094e9bc52223921016c, type: 2}
     - target: {fileID: 4508598056534321446, guid: 2fd785699bb518d42a13d29694aa865c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

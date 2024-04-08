@@ -53,7 +53,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     {
         foreach (var gunModifier in gunModifiers)
         {
-            if (gunModifier.gunType == Player.Instance.CurrentGun)
+            if (gunModifier.gunType.GetType() == Player.Instance.CurrentGun.GetType())
             {
                 currentGunModifiers = gunModifier;
             }
@@ -85,11 +85,12 @@ public class ModifierSelectionScreen : MonoBehaviour
         {
             var panel = UIPanels[i].GetComponent<UIChoicePanel>();
             randomModifiers[i].OnDisplay();
-            randomModifiers[i].ReplaceStringWithValue(randomModifiers[i].modifierValueString);
+            //randomModifiers[i].ReplaceStringWithValue(randomModifiers[i].modifierValueString);
             
             
             panel.title.text = randomModifiers[i].ModifierName;
-            panel.description.text = randomModifiers[i].ModifierDescription;
+            //panel.description.text = randomModifiers[i].ModifierDescription;
+            panel.description.text= panel.description.text.Replace("<value>", randomModifiers[i].modifierValueString);
             panel.icon.texture = randomModifiers[i].ModifierIcon;
             var tempI = i;
             panel.selectButton.onClick.AddListener(() => SelectModifier(tempI));
@@ -127,7 +128,7 @@ public class ModifierSelectionScreen : MonoBehaviour
             var spawnChance = 1 - randModifier.spawnChance;
 
             // Check if the modifier is unique and meets the spawn chance condition
-            if (Random.value <= spawnChance)
+            if (Random.value > spawnChance)
             {
                 uniqueModifiers.Add(randModifier);
             }
