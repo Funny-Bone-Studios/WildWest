@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -46,27 +47,53 @@ public class Grenade : MonoBehaviour
     public void Grabbed()
     {
         ControlHands();
-        pinSphereCol.enabled = true;
-        sphereCol.enabled = false;
+        //pinSphereCol.enabled = true;
+        //sphereCol.enabled = false;
     }
 
     public void Dropped()
     {
         ControlHands();
-        pinSphereCol.enabled = false;
-        sphereCol.enabled = true;
+        //pinSphereCol.enabled = false;
+        //sphereCol.enabled = true;
     }
 
     public void Tick()
     {
         ControlHands();
-        Destroy(pinHinge);
+        //Destroy(pinHinge);
         IsTicked = true;
         StartCoroutine(BlowUp());
     }
 
+    private void Update()
+    {
+        float delay = 0.5f;
+        
+        if (!(Time.time > delay)) return;
+        
+        delay = Time.time + delay;
+    }
+
     private IEnumerator BlowUp()
     {
+        Material originalMaterial = meshRend.material;
+        Material redMaterial = new Material(originalMaterial);
+        redMaterial.color = Color.red;
+
+        float initialTime = 5f;
+        float time = initialTime;
+        float decrement = initialTime / 100; // This will make the time decrease by 1% each iteration
+
+        while (time > 0)
+        {
+            // Start flashing the material
+            StartCoroutine(FlashMaterial(originalMaterial, redMaterial));
+
+            yield return new WaitForSeconds(time);
+            time -= decrement;
+        }
+
         yield return new WaitForSeconds(3f);
         var grenadeTransform = transform;
         Instantiate(Explosion, grenadeTransform.position, grenadeTransform.rotation);
@@ -74,7 +101,31 @@ public class Grenade : MonoBehaviour
         sphereCol.enabled = false;
         yield return new WaitForSeconds(3f);
         var grenade = gameObject;
-        Pin.transform.parent = grenade.transform;
         Destroy(grenade);
     }
+
+    private IEnumerator FlashMaterial(Material originalMaterial, Material redMaterial)
+    {
+        float duration = 0.5f; // Duration of one flash
+        float lerpTime = 0;
+
+        while (lerpTime < duration)
+        {
+            // Lerp from original color to red
+            meshRend.material.Lerp(originalMaterial, redMaterial, lerpTime / duration);
+            lerpTime += Time.deltaTime;
+            yield return null;
+        }
+
+        lerpTime = 0;
+
+        while (lerpTime < duration)
+        {
+            // Lerp from red back to original color
+            meshRend.material.Lerp(redMaterial, originalMaterial, lerpTime / duration);
+            lerpTime += Time.deltaTime;
+            yield return null;
+        }
+    }
+    
 }
