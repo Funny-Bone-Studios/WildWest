@@ -6,42 +6,22 @@ using UnityEngine.Serialization;
 
 public class Grenade : MonoBehaviour
 {
-    [SerializeField] private GameObject Explosion;
+    [SerializeField] private GameObject explosion;
     [SerializeField] private Material originalMaterial;
     [SerializeField] private Material redMaterial;
-    [SerializeField] private MeshRenderer meshRend;
+    [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private float tickTime;
-    
+
     private float timer;
     private bool startTimer;
 
     private void Update()
     {
         if (!startTimer) return;
-        
-        timer += Time.deltaTime;
-            
-        const float maxDuration = 0.7f;
-        const float minDuration = 0.1f;
-        
-        var remainingTime = tickTime - timer;
-        var duration = Mathf.Lerp(minDuration, maxDuration, remainingTime / tickTime);
-        var lerpTime = timer % duration;
-        
-        if (lerpTime < duration / 2)
-        {
-            meshRend.material.Lerp(originalMaterial, redMaterial, lerpTime / (duration / 2));
-        }
-        else
-        {
-            meshRend.material.Lerp(redMaterial, originalMaterial, (lerpTime - duration / 2) / (duration / 2));
-        }
 
-        if (!(timer >= tickTime)) return;
-        
-        startTimer = false;
-        timer = 0f;
-        BlowUp();
+        timer += Time.deltaTime;
+        UpdateMaterialColor();
+        CheckExplosionCondition();
     }
 
     public void Tick()
@@ -49,10 +29,38 @@ public class Grenade : MonoBehaviour
         startTimer = true;
     }
 
-    private void BlowUp()
+    private void UpdateMaterialColor()
     {
-        var grenadeTransform = transform;
-        Instantiate(Explosion, grenadeTransform.position, grenadeTransform.rotation);
+        var maxDuration = 0.7f;
+        var minDuration = 0.1f;
+
+        var remainingTime = tickTime - timer;
+        var duration = Mathf.Lerp(minDuration, maxDuration, remainingTime / tickTime);
+        var lerpTime = timer % duration;
+
+        if (lerpTime < duration / 2)
+        {
+            meshRenderer.material.Lerp(originalMaterial, redMaterial, lerpTime / (duration / 2));
+        }
+        else
+        {
+            meshRenderer.material.Lerp(redMaterial, originalMaterial, (lerpTime - duration / 2) / (duration / 2));
+        }
+    }
+
+    private void CheckExplosionCondition()
+    {
+        if (timer >= tickTime)
+        {
+            startTimer = false;
+            timer = 0f;
+            Explode();
+        }
+    }
+
+    private void Explode()
+    {
+        Instantiate(explosion, transform.position, transform.rotation);
         Destroy(gameObject);
     }
     
