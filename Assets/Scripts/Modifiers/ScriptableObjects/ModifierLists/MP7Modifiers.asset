@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6437be78b75ff34f91a5af3c283bacc, type: 3}
+  m_Name: MP7Modifiers
+  m_EditorClassIdentifier: 
+  modifiers:
+  - {fileID: 11400000, guid: 364e6dc272fd43f4f950e57aa4cb1204, type: 2}
+  - {fileID: 11400000, guid: 52ab8a233631d2f479549091853de9f9, type: 2}
+  - {fileID: 11400000, guid: 7a9463c3fdd750c48a93b6559bcf7a80, type: 2}
+  - {fileID: 11400000, guid: d422a22eade440e4f8548978522c4834, type: 2}
+  gunType: {fileID: 8508396275063103761, guid: c475dddcff4b8ad4783594788a97343c, type: 3}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -29,8 +30,10 @@ public abstract class BaseModifierSO : ScriptableObject
     public Texture2D ModifierIcon;
     public ModifierValue[] modifierValues;
     [HideInInspector] public String modifierValueString;
+    [HideInInspector] public bool isRare;
     [Range(0, 1)]
     public float spawnChance;
+    
     
     public virtual void OnImpact(ModifierData data)
     {
@@ -51,29 +54,52 @@ public abstract class BaseModifierSO : ScriptableObject
     {
         
     }
-    
-    public void ReplaceStringWithValue<T>(T value)
-    {
-        ModifierDescription = ModifierDescription.Replace("<value>", value.ToString());
-    }
 
     protected float GetRandomValue()
     {
         float valueToReturn = 0;
+        float largestSpawnChance = 0;
         while (valueToReturn == 0)
         {
-            foreach (var value in modifierValues)
+            // Create a copy of the modifierValues array
+            ModifierValue[] shuffledModifierValues = (ModifierValue[])modifierValues.Clone();
+
+            // Shuffle the copied array
+            var randomGenerator = new System.Random();
+            int arrayLength = shuffledModifierValues.Length;
+            while (arrayLength > 1)
             {
-                var valueSpawnChance = 1 - value.spawnChance;
-                if (Random.value > valueSpawnChance)
-                {
-                    valueToReturn = value.value;
-                    break;
-                }
+                arrayLength--;
+                int randomIndex = randomGenerator.Next(arrayLength + 1);
+                //tuple swap (a,b) = (b,a)
+                (shuffledModifierValues[randomIndex], shuffledModifierValues[arrayLength]) = (shuffledModifierValues[arrayLength], shuffledModifierValues[randomIndex]);
+            }
+
+            // Iterate over the shuffled array
+            foreach (ModifierValue value in shuffledModifierValues)
+            {
+                float valueSpawnChance = 1 - value.spawnChance;
+                if (!(Random.value > valueSpawnChance)) continue;
+
+                valueToReturn = value.value;
+                break;
             }
         }
 
+        isRare = IsMaxValue(valueToReturn);
+        
         return valueToReturn;
+    }
+
+
+    private bool IsMaxValue(float value)
+    {
+        List<float> valuesList = modifierValues.Select(modifierValue => modifierValue.value).ToList();
+        
+        float maxValue = valuesList.Max();
+
+        return value == maxValue;
+
     }
 
     

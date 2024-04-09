@@ -84,15 +84,14 @@ public class ModifierSelectionScreen : MonoBehaviour
         for (var i = 0; i < UIPanels.Length; i++)
         {
             var panel = UIPanels[i].GetComponent<UIChoicePanel>();
+            var tempI = i;
             randomModifiers[i].OnDisplay();
-            //randomModifiers[i].ReplaceStringWithValue(randomModifiers[i].modifierValueString);
             
             
             panel.title.text = randomModifiers[i].ModifierName;
-            //panel.description.text = randomModifiers[i].ModifierDescription;
-            panel.description.text= panel.description.text.Replace("<value>", randomModifiers[i].modifierValueString);
+            panel.description.text= randomModifiers[i].ModifierDescription.Replace("<value>", randomModifiers[i].modifierValueString);
             panel.icon.texture = randomModifiers[i].ModifierIcon;
-            var tempI = i;
+            panel.outline.effectColor = randomModifiers[i].isRare ? Color.yellow : Color.white;
             panel.selectButton.onClick.AddListener(() => SelectModifier(tempI));
         }
         

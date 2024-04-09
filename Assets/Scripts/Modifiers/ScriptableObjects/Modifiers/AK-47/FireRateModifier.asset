@@ -16,9 +16,10 @@ MonoBehaviour:
   ModifierDescription: Increases fire rate by <value>
   ModifierIcon: {fileID: 2800000, guid: 823c5f3730d770143b28f31215064b77, type: 3}
   modifierValues:
-  - value: 0.03
-    spawnChance: 1
-  - value: 0.05
-    spawnChance: 1
-  modifierValueString: 3%
+  - value: 0.1
+    spawnChance: 0.8
+  - value: 0.15
+    spawnChance: 0.2
+  modifierValueString: 15%
+  isRare: 0
   spawnChance: 1
