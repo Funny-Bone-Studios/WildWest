@@ -621,18 +621,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -116.5
       objectReference: {fileID: 0}
-    - target: {fileID: 4998645013660395163, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-      propertyPath: <MaxAmmo>k__BackingField
-      value: 999
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998645013660395163, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-      propertyPath: <FireRate>k__BackingField
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998645013660395163, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-      propertyPath: <CurrentAmmo>k__BackingField
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8832989229724382138, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
       propertyPath: m_Name
       value: Rocket Launcher
@@ -689,9 +677,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2733972020319752902, guid: 4828ab352dd7b7040be097926def5834, type: 3}
+      propertyPath: meshRend
+      value: 
+      objectReference: {fileID: 910083888}
+    - target: {fileID: 2733972020319752902, guid: 4828ab352dd7b7040be097926def5834, type: 3}
+      propertyPath: tickTime
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3226785367825041053, guid: 4828ab352dd7b7040be097926def5834, type: 3}
       propertyPath: m_Name
       value: Grenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226785367825041053, guid: 4828ab352dd7b7040be097926def5834, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7940405269836713468, guid: 4828ab352dd7b7040be097926def5834, type: 3}
       propertyPath: m_LocalPosition.x
@@ -911,6 +911,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ef01fc2c1bb99f748ac9216aa619ad75, type: 3}
   m_PrefabInstance: {fileID: 744518224}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &910083888 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3168036592645187281, guid: 4828ab352dd7b7040be097926def5834, type: 3}
+  m_PrefabInstance: {fileID: 678589001}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1026280791
 PrefabInstance:

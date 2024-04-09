@@ -391,11 +391,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LHandAnimator: {fileID: 244391598831572710, guid: 7dac0592f0ea56c49b375a14ebfcc64e, type: 3}
-  RHandAnimator: {fileID: 7913443855835386649, guid: 4996e59d0abbcdd4784b5f4bcfdc00bd, type: 3}
   Explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
-  IsTicked: 0
-  Pin: {fileID: 8381247685073398847}
+  originalMaterial: {fileID: 4874126678125670354, guid: aa9e7d243402d9d428588402a5f914c9, type: 3}
+  redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
+  tickTime: 5
+  meshRend: {fileID: 0}
 --- !u!114 &1543449125170628442
 MonoBehaviour:
   m_ObjectHideFlags: 0

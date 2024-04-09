@@ -6,126 +6,54 @@ using UnityEngine.Serialization;
 
 public class Grenade : MonoBehaviour
 {
-    public Animator LHandAnimator;
-    public Animator RHandAnimator; 
-    public GameObject Explosion; 
-    public bool IsTicked; 
-    public GameObject Pin;
+    [SerializeField] private GameObject Explosion;
+    [SerializeField] private Material originalMaterial;
+    [SerializeField] private Material redMaterial;
+    [SerializeField] private MeshRenderer meshRend;
+    [SerializeField] private float tickTime;
+    
+    private float timer;
+    private bool startTimer;
 
-    private HandManager handManager;
-    private MeshRenderer meshRend;
-    private SphereCollider sphereCol;
-    private SphereCollider pinSphereCol;
-    private HingeJoint pinHinge;
-
-
-    private void Start()
+    private void Update()
     {
-        handManager = Player.Instance.GetComponent<HandManager>();
-        meshRend = GetComponent<MeshRenderer>();
-        sphereCol = GetComponent<SphereCollider>();
-        pinSphereCol = Pin.GetComponent<SphereCollider>();
-        pinHinge = Pin.GetComponent<HingeJoint>();
-    }
-
-    private void ControlHands()
-    {
-        foreach (Transform child in transform)
+        if (!startTimer) return;
+        
+        timer += Time.deltaTime;
+            
+        const float maxDuration = 0.7f;
+        const float minDuration = 0.1f;
+        
+        var remainingTime = tickTime - timer;
+        var duration = Mathf.Lerp(minDuration, maxDuration, remainingTime / tickTime);
+        var lerpTime = timer % duration;
+        
+        if (lerpTime < duration / 2)
         {
-            switch (child.name)
-            {
-                case "[Right Controller] Dynamic Attach":
-                    handManager.CloseRight();
-                    break;
-                case "[Left Controller] Dynamic Attach":
-                    handManager.CloseLeft();
-                    break;
-            }
+            meshRend.material.Lerp(originalMaterial, redMaterial, lerpTime / (duration / 2));
         }
-    }
+        else
+        {
+            meshRend.material.Lerp(redMaterial, originalMaterial, (lerpTime - duration / 2) / (duration / 2));
+        }
 
-    public void Grabbed()
-    {
-        ControlHands();
-        //pinSphereCol.enabled = true;
-        //sphereCol.enabled = false;
-    }
-
-    public void Dropped()
-    {
-        ControlHands();
-        //pinSphereCol.enabled = false;
-        //sphereCol.enabled = true;
+        if (!(timer >= tickTime)) return;
+        
+        startTimer = false;
+        timer = 0f;
+        BlowUp();
     }
 
     public void Tick()
     {
-        ControlHands();
-        //Destroy(pinHinge);
-        IsTicked = true;
-        StartCoroutine(BlowUp());
+        startTimer = true;
     }
 
-    private void Update()
+    private void BlowUp()
     {
-        float delay = 0.5f;
-        
-        if (!(Time.time > delay)) return;
-        
-        delay = Time.time + delay;
-    }
-
-    private IEnumerator BlowUp()
-    {
-        Material originalMaterial = meshRend.material;
-        Material redMaterial = new Material(originalMaterial);
-        redMaterial.color = Color.red;
-
-        float initialTime = 5f;
-        float time = initialTime;
-        float decrement = initialTime / 100; // This will make the time decrease by 1% each iteration
-
-        while (time > 0)
-        {
-            // Start flashing the material
-            StartCoroutine(FlashMaterial(originalMaterial, redMaterial));
-
-            yield return new WaitForSeconds(time);
-            time -= decrement;
-        }
-
-        yield return new WaitForSeconds(3f);
         var grenadeTransform = transform;
         Instantiate(Explosion, grenadeTransform.position, grenadeTransform.rotation);
-        meshRend.enabled = false;
-        sphereCol.enabled = false;
-        yield return new WaitForSeconds(3f);
-        var grenade = gameObject;
-        Destroy(grenade);
-    }
-
-    private IEnumerator FlashMaterial(Material originalMaterial, Material redMaterial)
-    {
-        float duration = 0.5f; // Duration of one flash
-        float lerpTime = 0;
-
-        while (lerpTime < duration)
-        {
-            // Lerp from original color to red
-            meshRend.material.Lerp(originalMaterial, redMaterial, lerpTime / duration);
-            lerpTime += Time.deltaTime;
-            yield return null;
-        }
-
-        lerpTime = 0;
-
-        while (lerpTime < duration)
-        {
-            // Lerp from red back to original color
-            meshRend.material.Lerp(redMaterial, originalMaterial, lerpTime / duration);
-            lerpTime += Time.deltaTime;
-            yield return null;
-        }
+        Destroy(gameObject);
     }
     
 }
