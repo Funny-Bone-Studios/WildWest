@@ -35,7 +35,6 @@ protected override void Awake()
 
     protected override void OnSelectExited(SelectExitEventArgs interactor)
     {
-        Debug.Log("Select Exited");
         SetParentToWorld();
         base.OnSelectExited(interactor);
         CheckForDynamicAttachment();

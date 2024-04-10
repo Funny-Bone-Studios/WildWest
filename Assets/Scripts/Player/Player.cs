@@ -55,7 +55,6 @@ public class Player : MonoBehaviour, IDamageable
         String[] disallowedTags = {"Player", "Weapon"};
         
         if (!weaponRef.gameObject.CompareTag("EnemyBullet")) { return; }
-        Debug.Log("player hit");
         
         Health -= amount;
         GameEvents.OnPlayerHealthChanged?.Invoke(Health);
@@ -66,8 +65,6 @@ public class Player : MonoBehaviour, IDamageable
         {
             GameEvents.OnPlayerDied?.Invoke();
         }
-        
-        Debug.Log(col.name);
 
         /*if (!disallowedTags.Contains(col.tag))
         {
