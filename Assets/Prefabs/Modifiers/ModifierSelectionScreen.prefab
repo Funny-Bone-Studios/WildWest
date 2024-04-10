@@ -220,7 +220,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &8232065366916089872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,7 +269,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b1222d4ab525f488c0a3d066f3d397, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentGunModifiers: {fileID: 11400000, guid: 64dbad04332819740ace7b103dcccbe9, type: 2}
+  gunModifiers:
+  - {fileID: 11400000, guid: 64dbad04332819740ace7b103dcccbe9, type: 2}
+  - {fileID: 11400000, guid: 2e41b5ca2bdc1094e9bc52223921016c, type: 2}
+  - {fileID: 11400000, guid: 6177e0ff51864f34c9669ea46d701e06, type: 2}
+  - {fileID: 11400000, guid: c2cc474c0c143d2429138bd5a48c8e46, type: 2}
+  - {fileID: 11400000, guid: 30e7f1674d56392498eb930d4ffeae03, type: 2}
   UIPanels:
   - {fileID: 2516692511162138990}
   - {fileID: 3379290747548803543}
@@ -286,6 +291,7 @@ GameObject:
   - component: {fileID: 4421852818827896365}
   - component: {fileID: 5506660024277492826}
   - component: {fileID: 321591105808261445}
+  - component: {fileID: 4531720784578201041}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -354,6 +360,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4531720784578201041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051081611432484532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1299647615769695478
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,6 +627,7 @@ MonoBehaviour:
   description: {fileID: 7296497896829120984}
   icon: {fileID: 4916824211840406481}
   selectButton: {fileID: 148882491884744203}
+  outline: {fileID: 2534067735456171752}
 --- !u!1 &2916000140607294716
 GameObject:
   m_ObjectHideFlags: 0
@@ -750,6 +772,7 @@ GameObject:
   - component: {fileID: 6304304376882432729}
   - component: {fileID: 106252751006634577}
   - component: {fileID: 6085192345993144359}
+  - component: {fileID: 6248186870487985616}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -818,6 +841,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6248186870487985616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3048635426824455784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3379290747548803543
 GameObject:
   m_ObjectHideFlags: 0
@@ -871,6 +909,7 @@ MonoBehaviour:
   description: {fileID: 4898567688405051241}
   icon: {fileID: 3755768445495749727}
   selectButton: {fileID: 6784170910607168391}
+  outline: {fileID: 4531720784578201041}
 --- !u!1 &3471679301508053364
 GameObject:
   m_ObjectHideFlags: 0
@@ -882,6 +921,7 @@ GameObject:
   - component: {fileID: 7261958105628396108}
   - component: {fileID: 3765682485231273633}
   - component: {fileID: 919764126568021735}
+  - component: {fileID: 2534067735456171752}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -950,6 +990,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2534067735456171752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3471679301508053364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3790891413804839344
 GameObject:
   m_ObjectHideFlags: 0
@@ -2290,6 +2345,7 @@ MonoBehaviour:
   description: {fileID: 3293363895795582564}
   icon: {fileID: 6541894500431786333}
   selectButton: {fileID: 679468747390233247}
+  outline: {fileID: 6248186870487985616}
 --- !u!1 &9150541468491009523
 GameObject:
   m_ObjectHideFlags: 0

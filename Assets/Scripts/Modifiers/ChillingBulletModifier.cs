@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class ChillingBulletModifier : BaseWeaponModifier
+public class ChillingBulletModifier : BaseModifierSO
 {
     private float initialSpeed;
     [SerializeField] float chillSpeed;
@@ -12,7 +12,6 @@ public class ChillingBulletModifier : BaseWeaponModifier
     
     public override void OnImpact(ModifierData data)
     {
-        base.OnImpact(data);
         if (data.Col.TryGetComponent(typeof(Enemy), out var enemy))
         {
             initialSpeed = enemy.GetComponent<NavMeshAgent>().speed;
