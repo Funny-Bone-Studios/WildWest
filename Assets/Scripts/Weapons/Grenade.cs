@@ -14,6 +14,12 @@ public class Grenade : MonoBehaviour
 
     private float timer;
     private bool startTimer;
+    private Rigidbody rb;
+    
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     private void Update()
     {
@@ -22,6 +28,11 @@ public class Grenade : MonoBehaviour
         timer += Time.deltaTime;
         UpdateMaterialColor();
         CheckExplosionCondition();
+    }
+
+    public void Dropped()
+    {
+        rb.isKinematic = false;
     }
 
     public void Tick()

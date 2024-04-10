@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 457528894933296236}
   - component: {fileID: 2733972020319752902}
   - component: {fileID: 1543449125170628442}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Grenade
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -201,18 +201,6 @@ MonoBehaviour:
   m_SelectEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2733972020319752902}
-        m_TargetAssemblyTypeName: Grenade, Assembly-CSharp
-        m_MethodName: Grabbed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1543449125170628442}
         m_TargetAssemblyTypeName: HandController, Assembly-CSharp
         m_MethodName: ControlHands
@@ -228,9 +216,9 @@ MonoBehaviour:
   m_SelectExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2733972020319752902}
-        m_TargetAssemblyTypeName: Grenade, Assembly-CSharp
-        m_MethodName: Dropped
+      - m_Target: {fileID: 1543449125170628442}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: OpenHands
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -240,9 +228,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1543449125170628442}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: OpenHands
+      - m_Target: {fileID: 2733972020319752902}
+        m_TargetAssemblyTypeName: Grenade, Assembly-CSharp
+        m_MethodName: Dropped
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -391,7 +379,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosion: {fileID: 0}
+  explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
   originalMaterial: {fileID: 4874126678125670354, guid: aa9e7d243402d9d428588402a5f914c9, type: 3}
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 3168036592645187281}

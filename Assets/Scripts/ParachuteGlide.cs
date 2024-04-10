@@ -29,8 +29,11 @@ public class ParachuteGlide : MonoBehaviour
             transform.Translate(0, fallSpeed * Time.deltaTime, 0);
         }
 
+        
+        if (itemHolder == null) return;
         if (!HasNoChildren(itemHolder) || itemGrabbed) return;
 
+        Destroy(itemHolder);
         itemGrabbed = true;
         StartCoroutine(FlyAway());
     }
