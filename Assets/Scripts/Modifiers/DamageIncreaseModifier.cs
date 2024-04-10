@@ -1,13 +1,17 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-public class DamageIncreaseModifier : BaseWeaponModifier
+[CreateAssetMenu(fileName = "DamageIncreaseModifier", menuName = "ScriptableObjects/Modifiers/DamageIncreaseModifier")]
+public class DamageIncreaseModifier : BaseModifierSO
 {
-    [SerializeField] private int increaseAmount;
-    
+    private int increaseAmount;
+
+    public override void OnDisplay()
+    {
+        increaseAmount = Convert.ToInt32(GetRandomValue());
+        modifierValueString = increaseAmount.ToString();
+    }
+
     public override void OnSelect(BaseGunManager gunManager)
     {
         gunManager.Damage += increaseAmount;

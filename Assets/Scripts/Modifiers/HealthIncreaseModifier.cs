@@ -1,10 +1,18 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HealthIncreaseModifier : BaseWeaponModifier
+[CreateAssetMenu(fileName = "HealthIncreaseModifier", menuName = "ScriptableObjects/Modifiers/HealthIncreaseModifier")]
+public class HealthIncreaseModifier : BaseModifierSO
 {
-    [SerializeField] private int healthIncreaseAmount;
+    private int healthIncreaseAmount;
+    
+    public override void OnDisplay()
+    {
+        healthIncreaseAmount = Convert.ToInt32(GetRandomValue());
+        modifierValueString = healthIncreaseAmount.ToString();
+    }
 
     public override void OnSelect(BaseGunManager gunManager)
     {

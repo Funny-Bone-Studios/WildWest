@@ -9,7 +9,7 @@ public struct CumulativeWeaponEffects
     public int MaxAmmo;
     public float BulletSpeed;
     public float FireRate;
-    public List<BaseWeaponModifier> WeaponModifiers;
+    public List<BaseModifierSO> WeaponModifiers;
 }
 
 public class GunPositionData
@@ -39,7 +39,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     private static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
-    protected List<BaseWeaponModifier> WeaponModifiers = new List<BaseWeaponModifier>();
+    protected List<BaseModifierSO> WeaponModifiers = new List<BaseModifierSO>();
 
     protected bool Reloading;
     protected bool CanShoot;
@@ -158,7 +158,7 @@ public abstract class BaseGunManager : MonoBehaviour
         caller.Invoke();
     }
 
-    public void AddModifier(BaseWeaponModifier modifier)
+    public void AddModifier(BaseModifierSO modifier)
     {
         modifier.OnSelect(this);
         WeaponModifiers.Add(modifier);

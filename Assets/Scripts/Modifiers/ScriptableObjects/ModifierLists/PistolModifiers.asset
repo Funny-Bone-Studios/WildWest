@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6437be78b75ff34f91a5af3c283bacc, type: 3}
+  m_Name: PistolModifiers
+  m_EditorClassIdentifier: 
+  modifiers:
+  - {fileID: 11400000, guid: d422a22eade440e4f8548978522c4834, type: 2}
+  - {fileID: 11400000, guid: a3ee226bfdfcce74084525d905d81a0c, type: 2}
+  - {fileID: 11400000, guid: 8bf8ffbe86b071e4a91b58c81431cee1, type: 2}
+  - {fileID: 11400000, guid: 304cbb35c0fe99744afb97c9a8e1ea61, type: 2}
+  - {fileID: 11400000, guid: d422a22eade440e4f8548978522c4834, type: 2}
+  gunType: {fileID: 7932503146257379641, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}

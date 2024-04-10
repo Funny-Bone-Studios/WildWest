@@ -10,4 +10,5 @@ public class UIChoicePanel : MonoBehaviour
     public TextMeshProUGUI description;
     public RawImage icon;
     public Button selectButton;
+    public Outline outline;
 }

@@ -9,18 +9,16 @@ using UnityEngine.XR.Interaction.Toolkit;
 using Random = UnityEngine.Random;
 public class ModifierSelectionScreen : MonoBehaviour
 {
-    [SerializeField] private ModifierList currentGunModifiers;
+    [SerializeField]private ModifierList[] gunModifiers;
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
-    [SerializeField] private float yOffset;
-    [SerializeField] private float zOffset;
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
-    private WeaponModifierScriptableObject[] randomModifiers;
+    private ModifierList currentGunModifiers;
+    private BaseModifierSO[] randomModifiers;
     private float initialMoveSpeed;
     private float initialTurnSpeed;
     private Vector3 initialPlayerPosition;
-    private Quaternion initialPlayerRotation;
     
 
     private void Awake()
@@ -35,6 +33,7 @@ public class ModifierSelectionScreen : MonoBehaviour
         }
         
         GameEvents.OnNextWave?.AddListener(OnNextWave);
+        GameEvents.OnGameStart?.AddListener((_) => SelectList());
     }
 
     private void OnDestroy()
@@ -48,7 +47,22 @@ public class ModifierSelectionScreen : MonoBehaviour
         initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
         initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
         initialPlayerPosition = Player.Instance.transform.position;
-        initialPlayerRotation = Player.Instance.transform.rotation;
+    }
+
+    private void SelectList()
+    {
+        foreach (var gunModifier in gunModifiers)
+        {
+            if (gunModifier.gunType.GetType() == Player.Instance.CurrentGun.GetType())
+            {
+                currentGunModifiers = gunModifier;
+            }
+        }
+
+        if (currentGunModifiers == null)
+        {
+            Debug.LogError("No modifiers found for the current gun", this);
+        }
     }
     
     private Vector3 initialChoicesContainerPosition;
@@ -70,11 +84,14 @@ public class ModifierSelectionScreen : MonoBehaviour
         for (var i = 0; i < UIPanels.Length; i++)
         {
             var panel = UIPanels[i].GetComponent<UIChoicePanel>();
+            var tempI = i;
+            randomModifiers[i].OnDisplay();
+            
             
             panel.title.text = randomModifiers[i].ModifierName;
-            panel.description.text = randomModifiers[i].ModifierDescription;
+            panel.description.text= randomModifiers[i].ModifierDescription.Replace("<value>", randomModifiers[i].modifierValueString);
             panel.icon.texture = randomModifiers[i].ModifierIcon;
-            var tempI = i;
+            panel.outline.effectColor = randomModifiers[i].isRare ? Color.yellow : Color.white;
             panel.selectButton.onClick.AddListener(() => SelectModifier(tempI));
         }
         
@@ -83,7 +100,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void SelectModifier(int index)
     {
         var gunManager = Player.Instance.CurrentGun;
-        gunManager.AddModifier(randomModifiers[index].Modifier);
+        gunManager.AddModifier(randomModifiers[index]);
         
         Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = initialMoveSpeed;
         Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
@@ -101,7 +118,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     private void GenerateModifierOptions()
     {
         // Create a HashSet to store unique modifiers
-        var uniqueModifiers = new HashSet<WeaponModifierScriptableObject>();
+        var uniqueModifiers = new HashSet<BaseModifierSO>();
 
         const int requiredNumberOfModifiers = 3;
         while (uniqueModifiers.Count < requiredNumberOfModifiers)
@@ -110,14 +127,14 @@ public class ModifierSelectionScreen : MonoBehaviour
             var spawnChance = 1 - randModifier.spawnChance;
 
             // Check if the modifier is unique and meets the spawn chance condition
-            if (Random.value <= spawnChance)
+            if (Random.value > spawnChance)
             {
                 uniqueModifiers.Add(randModifier);
             }
         }
 
         // Convert the HashSet to an array
-        randomModifiers = new WeaponModifierScriptableObject[uniqueModifiers.Count];
+        randomModifiers = new BaseModifierSO[uniqueModifiers.Count];
         uniqueModifiers.CopyTo(randomModifiers);
     }
     

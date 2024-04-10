@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6437be78b75ff34f91a5af3c283bacc, type: 3}
+  m_Name: HuntingRifleModifiers
+  m_EditorClassIdentifier: 
+  modifiers:
+  - {fileID: 11400000, guid: 5fa3a2355b51c054fbf8fccb6d1b3e41, type: 2}
+  - {fileID: 11400000, guid: c3a55a451425d5941a3f2e438ababe51, type: 2}
+  - {fileID: 11400000, guid: 68bd09f54e695224fa04028461abdac9, type: 2}
+  - {fileID: 11400000, guid: d422a22eade440e4f8548978522c4834, type: 2}
+  gunType: {fileID: 109659026218984066, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
