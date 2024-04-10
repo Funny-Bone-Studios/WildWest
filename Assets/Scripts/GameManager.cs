@@ -88,7 +88,6 @@ public class GameManager : MonoBehaviour
                 if (Player.Instance.CurrentGun != null)
                 {
                     handContactCount++;
-                    Debug.Log(handContactCount);
                     podiumAnimator.SetBool(HasGun, true);
                 }
 

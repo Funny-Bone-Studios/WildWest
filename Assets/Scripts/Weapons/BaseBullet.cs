@@ -54,7 +54,7 @@ public abstract class BaseBullet : MonoBehaviour
     private void HandleBulletCollision(Collider collision)
     {
 
-        var damageable = collision.gameObject.GetComponent<IDamageable>();
+        var damageable = collision.gameObject.transform.root.GetComponent<IDamageable>();
         var modifierData = new ModifierData
         {
             Damageable = damageable,
@@ -70,7 +70,7 @@ public abstract class BaseBullet : MonoBehaviour
         
         damageable?.ReceiveDamage(GunManager.Damage, collision, gameObject);
         
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
     
 }

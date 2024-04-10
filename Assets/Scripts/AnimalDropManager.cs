@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class AnimalDropManager : MonoBehaviour
 {
@@ -11,15 +10,12 @@ public class AnimalDropManager : MonoBehaviour
     
     [SerializeField] private GameObject[] animalDrops;
     [SerializeField] private GameObject[] items;
-    [SerializeField] private float spawnRadius;
-    [SerializeField] private float maxNavMeshDistance;
-    [SerializeField] private float minTimeInterval;
-    [SerializeField] private float maxTimeInterval;
+    [SerializeField] private int spawnAmount;
+    [SerializeField] private List<GameObject> spawnLocations = new();
     
+    private readonly List<GameObject> availableSpawnLocations = new();
     private readonly List<GameObject> instantiatedAnimalDrops = new();
     private readonly List<GameObject> instantiatedItems = new();
-    
-    private float spawnTimer;
 
     private void Awake()
     {
@@ -36,62 +32,39 @@ public class AnimalDropManager : MonoBehaviour
         GameEvents.OnNextWave?.AddListener(ClearItems);
     }
 
-    private void Update()
+    public void SpawnAnimal()
     {
-        if (SpawnManager.Instance.RemainingEnemies <= 0 || SpawnManager.Instance.stopSpawning || !SpawnManager.Instance.gameStarted) return;
         
-        spawnTimer += Time.deltaTime;
-        
-        var randomTimeInterval = Random.Range(minTimeInterval, maxTimeInterval);
-            
-        if (!(spawnTimer >= randomTimeInterval)) return;
-            
-        var randomPoint = GenerateRandomPoint();
-            
-        if (TryGetNavMeshPosition(randomPoint, out var navMeshPosition))
+        if (availableSpawnLocations.Count == 0)
         {
-            SpawnAnimal(navMeshPosition);
+            availableSpawnLocations.AddRange(spawnLocations);
         }
 
-        spawnTimer = 0f;
-    }
-
-    private Vector3 GenerateRandomPoint()
-    {
-        return transform.position + Random.insideUnitSphere * spawnRadius;
-    }
-
-    private bool TryGetNavMeshPosition(Vector3 randomPoint, out Vector3 navMeshPosition)
-    {
-        var foundPosition = NavMesh.SamplePosition(randomPoint, out var hit, maxNavMeshDistance, NavMesh.AllAreas);
-        navMeshPosition = foundPosition ? hit.position : Vector3.zero;
-        return foundPosition;
-    }
-
-    private void SpawnAnimal(Vector3 position)
-    {
-
-        const float yOffset = 10f;
-        var spawnPosition = new Vector3(position.x, position.y + yOffset, position.z);
-        
-        float[] rotations = {-90f, 0f, 90f, 180f};
-        var randomRotation = rotations[Random.Range(0, rotations.Length)];
-        
-        var spawnRotation = Quaternion.Euler(0, randomRotation, 0);
-        var selectedAnimal = Instantiate(GetRandomAnimal(), spawnPosition, spawnRotation);
-        var animalItem = GetAnimalItemContainer(selectedAnimal);
-
-        instantiatedAnimalDrops.Add(selectedAnimal);
-        
-        if (animalItem != null)
+        for (var i = 0; i < spawnAmount; i++)
         {
-            InstantiateItem(animalItem);
-        }
-    }
+            const float yOffset = 10f;
+            
+            var randIndex = Random.Range(0, availableSpawnLocations.Count);
+            var randSpawnPoint = availableSpawnLocations[randIndex];
+            availableSpawnLocations.RemoveAt(randIndex);
+            
+            var position = randSpawnPoint.transform.position;
+            var spawnPosition = new Vector3(position.x, position.y + yOffset, position.z);
 
-    private GameObject GetRandomAnimal()
-    {
-        return animalDrops[Random.Range(0, animalDrops.Length)];
+            float[] rotations = { -90f, 0f, 90f, 180f };
+            var randomRotation = rotations[Random.Range(0, rotations.Length)];
+            var spawnRotation = Quaternion.Euler(0, randomRotation, 0);
+
+            var selectedAnimal = Instantiate(animalDrops[Random.Range(0, animalDrops.Length)], spawnPosition, spawnRotation);
+            var animalItem = GetAnimalItemContainer(selectedAnimal);
+
+            instantiatedAnimalDrops.Add(selectedAnimal);
+
+            if (animalItem != null)
+            {
+                InstantiateItem(animalItem);
+            }
+        }
     }
 
     private static GameObject GetAnimalItemContainer(GameObject animal)
@@ -109,17 +82,12 @@ public class AnimalDropManager : MonoBehaviour
 
     private void InstantiateItem(GameObject animalItemContainer)
     {
-        var selectedItem = Instantiate(GetRandomItem(), animalItemContainer.transform.position, animalItemContainer.transform.rotation);
+        var selectedItem = Instantiate(items[Random.Range(0, items.Length)], animalItemContainer.transform.position, animalItemContainer.transform.rotation);
         
         selectedItem.GetComponent<Rigidbody>().isKinematic = true;
         selectedItem.transform.SetParent(animalItemContainer.transform);
         
         instantiatedItems.Add(selectedItem);
-    }
-
-    private GameObject GetRandomItem()
-    {
-        return items[Random.Range(0, items.Length)];
     }
     
     private void ClearAnimalDrops()

@@ -81,6 +81,7 @@ public class SpawnManager : MonoBehaviour
     private void StartGame()
     {
         StartCoroutine(SpawnWave());
+        AnimalDropManager.Instance.SpawnAnimal();
         gameStarted = true;
     }
 
@@ -91,6 +92,7 @@ public class SpawnManager : MonoBehaviour
         if (canAdvanceWave)
         {
             NextWave();
+            AnimalDropManager.Instance.SpawnAnimal();
         }
         
         if (!stopSpawning && ModifierSelectionScreen.Instance.ModifierSelected)
