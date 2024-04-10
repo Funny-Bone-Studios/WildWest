@@ -8,6 +8,8 @@ public abstract class BaseBullet : MonoBehaviour
 
     public BaseGunManager GunManager;
     public List<BaseModifierSO> weaponModifiers {  get; set; } = new List<BaseModifierSO>();
+    private List<Collider> collidedObjects = new List<Collider>();
+    private bool clearCollisionListInProgress;
     
     private void Update()
     {
@@ -42,12 +44,14 @@ public abstract class BaseBullet : MonoBehaviour
     
     protected virtual void OnTriggerEnter(Collider collision)
     {
+        UpdateCollidedObjects(collision);
         HandleBulletCollision(collision);
     }
     
 
     protected virtual void OnCollisionEnter(Collision collision)
     {
+        UpdateCollidedObjects(collision.collider);
         HandleBulletCollision(collision.collider);
     }
     
@@ -71,6 +75,22 @@ public abstract class BaseBullet : MonoBehaviour
         damageable?.ReceiveDamage(GunManager.Damage, collision, gameObject);
         
         //Destroy(gameObject);
+    }
+    
+    private void UpdateCollidedObjects(Collider collision)
+    {
+        collidedObjects.Add(collision);
+        StartCoroutine(ClearCollidedObjects());
+    }
+    
+    IEnumerator ClearCollidedObjects()
+    {
+        if (clearCollisionListInProgress) yield break;
+        
+        clearCollisionListInProgress = true;
+        yield return new WaitForSeconds(0.1f);
+        clearCollisionListInProgress = false;
+        collidedObjects.Clear();
     }
     
 }
