@@ -45,9 +45,9 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private int waveNumber;
     [SerializeField] private bool debugMode;
     
-    private bool stopSpawning;
+    public bool stopSpawning;
     public bool canAdvanceWave;
-    private bool gameStarted;
+    public bool gameStarted;
     private List<Transform> availableSpawnLocations = new List<Transform>();
    
 
@@ -81,6 +81,7 @@ public class SpawnManager : MonoBehaviour
     private void StartGame()
     {
         StartCoroutine(SpawnWave());
+        AnimalDropManager.Instance.SpawnAnimal();
         gameStarted = true;
     }
 
@@ -91,6 +92,7 @@ public class SpawnManager : MonoBehaviour
         if (canAdvanceWave)
         {
             NextWave();
+            AnimalDropManager.Instance.SpawnAnimal();
         }
         
         if (!stopSpawning && ModifierSelectionScreen.Instance.ModifierSelected)

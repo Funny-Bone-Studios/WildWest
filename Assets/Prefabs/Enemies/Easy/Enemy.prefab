@@ -379,6 +379,37 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!1 &5653431271386187825
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 202603764068415179}
+  m_Layer: 7
+  m_Name: BulletShootPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &202603764068415179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5653431271386187825}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -9.8, z: 229.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7088140570337234902}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7639819195190737609
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +649,50 @@ PrefabInstance:
       propertyPath: m_RetainTransformParent
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Deactivated.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3555027313942976941}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Deactivated.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Deactivated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1033943005298008099}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Shoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Deactivated.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: EnemyRayGun, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526320508144434327, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5052485399136420589, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       propertyPath: m_Name
       value: Blue_Robot_1
@@ -629,6 +704,14 @@ PrefabInstance:
     - target: {fileID: 5438887204255769279, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       propertyPath: m_TagString
       value: Weapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_TagString
+      value: CritPoint
       objectReference: {fileID: 0}
     - target: {fileID: 6213226778421301217, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       propertyPath: m_Layer
@@ -681,7 +764,10 @@ PrefabInstance:
     - {fileID: 1021262504923724003, guid: e3910869363befc42bb6b05b913c6893, type: 3}
     - {fileID: 6430276291191681126, guid: e3910869363befc42bb6b05b913c6893, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3830155155342698580, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 202603764068415179}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4908120633111738935, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
@@ -689,12 +775,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4908120633111738935, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 713292425336145884}
+    - targetCorrespondingSourceObject: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4614394617202302757}
+    - targetCorrespondingSourceObject: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9197157948151190182}
     - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2053448321495615526}
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4384955595037524873}
+    - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3555027313942976941}
     - targetCorrespondingSourceObject: {fileID: 4023600263331513340, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3980569642441441325}
@@ -702,6 +797,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6610080304271696595}
   m_SourcePrefab: {fileID: 100100000, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+--- !u!54 &954735944003880098 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 6505085521735148320, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+  m_PrefabInstance: {fileID: 6303161071421712258}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1033943005298008099 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
@@ -726,6 +826,39 @@ MonoBehaviour:
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
   intensity: 0.183
   duration: 0.5
+--- !u!114 &3555027313942976941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033943005298008099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82099713f1a91e4aa27ce55a2c6b176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 1190613028808608853, guid: 476cbb221f617e94abeb261688dd7114, type: 3}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  <Damage>k__BackingField: 3
+  <MaxAmmo>k__BackingField: 20
+  <CurrentAmmo>k__BackingField: 0
+  <BulletSpeed>k__BackingField: 50
+  <FireRate>k__BackingField: 0.3
+  <BulletDestroyTime>k__BackingField: 0.6
+  <BulletShootPos>k__BackingField:
+  - {fileID: 1033943005298008099}
+  isPlayerGun: 0
+  reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
+  gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
+  gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
+  scaleCollider: 0
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
+  prefab: {fileID: 1033943005298008099}
+  bc: {fileID: 0}
+  boxColliderSize: {x: 0, y: 0, z: 0}
+  rb: {fileID: 954735944003880098}
 --- !u!1 &1397371730561506741 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4908120633111738935, guid: e3910869363befc42bb6b05b913c6893, type: 3}
@@ -840,6 +973,59 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &2062612544587113759 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+  m_PrefabInstance: {fileID: 6303161071421712258}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4614394617202302757
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2062612544587113759}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 139.32677, y: 88.217316, z: 68.70066}
+  m_Center: {x: -2.3064463, y: -6.471008, z: 7.7838483}
+--- !u!54 &9197157948151190182
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2062612544587113759}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &2158901038666005177 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5371851624002215227, guid: e3910869363befc42bb6b05b913c6893, type: 3}
@@ -926,6 +1112,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 54.351807, y: 145.35641, z: 54.351562}
   m_Center: {x: -0.0000076293945, y: -44.103928, z: 0}
+--- !u!4 &7088140570337234902 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3830155155342698580, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+  m_PrefabInstance: {fileID: 6303161071421712258}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &9013555271624915533 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3057881864869256655, guid: e3910869363befc42bb6b05b913c6893, type: 3}

@@ -5,6 +5,11 @@ using UnityEngine;
 public class RocketLauncher : BaseGunManager
 {
     
+    public void Dropped()
+    {
+        rb.isKinematic = false;
+    }
+    
     public override void Shoot()
     {
         if (!CanShoot || Reloading) return;
@@ -16,11 +21,7 @@ public class RocketLauncher : BaseGunManager
             return;
         }
         
-        if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
-        {
-            CurrentAmmo--;
-        }
-        
+        CurrentAmmo--;
         FireBullets();
             
         StartCoroutine(ControlFireRate());

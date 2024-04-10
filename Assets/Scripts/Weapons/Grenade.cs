@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,76 +6,73 @@ using UnityEngine.Serialization;
 
 public class Grenade : MonoBehaviour
 {
-    public Animator LHandAnimator;
-    public Animator RHandAnimator; 
-    public GameObject Explosion; 
-    public bool IsTicked; 
-    public GameObject Pin;
+    [SerializeField] private GameObject explosion;
+    [SerializeField] private Material originalMaterial;
+    [SerializeField] private Material redMaterial;
+    [SerializeField] private MeshRenderer meshRenderer;
+    [SerializeField] private float tickTime;
 
-    private HandManager handManager;
-    private MeshRenderer meshRend;
-    private SphereCollider sphereCol;
-    private SphereCollider pinSphereCol;
-    private HingeJoint pinHinge;
-
-
+    private float timer;
+    private bool startTimer;
+    private Rigidbody rb;
+    
     private void Start()
     {
-        handManager = Player.Instance.GetComponent<HandManager>();
-        meshRend = GetComponent<MeshRenderer>();
-        sphereCol = GetComponent<SphereCollider>();
-        pinSphereCol = Pin.GetComponent<SphereCollider>();
-        pinHinge = Pin.GetComponent<HingeJoint>();
+        rb = GetComponent<Rigidbody>();
     }
 
-    private void ControlHands()
+    private void Update()
     {
-        foreach (Transform child in transform)
-        {
-            switch (child.name)
-            {
-                case "[Right Controller] Dynamic Attach":
-                    handManager.CloseRight();
-                    break;
-                case "[Left Controller] Dynamic Attach":
-                    handManager.CloseLeft();
-                    break;
-            }
-        }
-    }
+        if (!startTimer) return;
 
-    public void Grabbed()
-    {
-        ControlHands();
-        pinSphereCol.enabled = true;
-        sphereCol.enabled = false;
+        timer += Time.deltaTime;
+        UpdateMaterialColor();
+        CheckExplosionCondition();
     }
 
     public void Dropped()
     {
-        ControlHands();
-        pinSphereCol.enabled = false;
-        sphereCol.enabled = true;
+        rb.isKinematic = false;
     }
 
     public void Tick()
     {
-        ControlHands();
-        Destroy(pinHinge);
-        IsTicked = true;
-        StartCoroutine(BlowUp());
+        startTimer = true;
     }
 
-    private IEnumerator BlowUp()
+    private void UpdateMaterialColor()
     {
-        yield return new WaitForSeconds(3f);
-        var grenadeTransform = transform;
-        Instantiate(Explosion, grenadeTransform.position, grenadeTransform.rotation);
-        meshRend.enabled = false;
-        sphereCol.enabled = false;
-        yield return new WaitForSeconds(3f);
-        var grenade = gameObject;
-        Pin.transform.parent = grenade.transform;
-        Destroy(grenade);
+        var maxDuration = 0.7f;
+        var minDuration = 0.1f;
+
+        var remainingTime = tickTime - timer;
+        var duration = Mathf.Lerp(minDuration, maxDuration, remainingTime / tickTime);
+        var lerpTime = timer % duration;
+
+        if (lerpTime < duration / 2)
+        {
+            meshRenderer.material.Lerp(originalMaterial, redMaterial, lerpTime / (duration / 2));
+        }
+        else
+        {
+            meshRenderer.material.Lerp(redMaterial, originalMaterial, (lerpTime - duration / 2) / (duration / 2));
+        }
     }
+
+    private void CheckExplosionCondition()
+    {
+        if (timer >= tickTime)
+        {
+            startTimer = false;
+            timer = 0f;
+            Explode();
+        }
+    }
+
+    private void Explode()
+    {
+        Instantiate(explosion, transform.position, transform.rotation);
+        Destroy(gameObject);
+    }
+    
 }
