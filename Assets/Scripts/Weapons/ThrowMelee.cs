@@ -84,7 +84,6 @@ public class ThrowMelee : MonoBehaviour
         void Kill()
         {
             ControlHaptics();
-            Debug.Log(rb.velocity.magnitude);
             var enemyScript = collision.gameObject.GetComponent<Enemy>();
             if (enemyScript == null) return;
             

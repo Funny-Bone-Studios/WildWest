@@ -195,6 +195,7 @@ MonoBehaviour:
   riggedRobot: {fileID: 1397371730561506741}
   parentedRobot: {fileID: 9013555271624915533}
   critLight: {fileID: 2158901038666005177}
+  critRadius: 0.26
   sparks: {fileID: 9136776920218763177}
   wanderRadius: 2
   wanderWaitTime: 5
@@ -211,8 +212,9 @@ MonoBehaviour:
   drawEdgeThreshold: 0
   drawWanderRadius: 0
   drawChaseRange: 0
-  drawChaseStopDistance: 1
-  drawAttackDistance: 1
+  drawChaseStopDistance: 0
+  drawAttackDistance: 0
+  drawCritRadius: 1
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -775,12 +777,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4908120633111738935, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 713292425336145884}
-    - targetCorrespondingSourceObject: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4614394617202302757}
-    - targetCorrespondingSourceObject: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 9197157948151190182}
     - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2053448321495615526}
@@ -973,59 +969,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1 &2062612544587113759 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5469213515317789341, guid: e3910869363befc42bb6b05b913c6893, type: 3}
-  m_PrefabInstance: {fileID: 6303161071421712258}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &4614394617202302757
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2062612544587113759}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 139.32677, y: 88.217316, z: 68.70066}
-  m_Center: {x: -2.3064463, y: -6.471008, z: 7.7838483}
---- !u!54 &9197157948151190182
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2062612544587113759}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &2158901038666005177 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5371851624002215227, guid: e3910869363befc42bb6b05b913c6893, type: 3}

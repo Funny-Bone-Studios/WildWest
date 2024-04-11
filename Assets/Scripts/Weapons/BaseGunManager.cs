@@ -56,6 +56,8 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 boxColliderSize;
 
     public Rigidbody rb;
+    
+    private bool firstGrab = true;
 
     private void Start()
     {
@@ -180,7 +182,13 @@ public abstract class BaseGunManager : MonoBehaviour
         }
 
         SetWeaponStats();
-        CurrentAmmo = MaxAmmo;
+
+        if (firstGrab)
+        {
+            CurrentAmmo = MaxAmmo;
+            firstGrab = false;
+        }
+        
 
         _lastGunType = Player.Instance.CurrentGun.GetType();
     }
