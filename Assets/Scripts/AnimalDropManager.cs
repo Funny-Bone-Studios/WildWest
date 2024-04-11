@@ -10,6 +10,7 @@ public class AnimalDropManager : MonoBehaviour
     
     [SerializeField] private GameObject[] animalDrops;
     [SerializeField] private GameObject[] items;
+    [SerializeField] private Material[] parachuteMaterials;
     [SerializeField] private int spawnAmount;
     [SerializeField] private List<GameObject> spawnLocations = new();
     
@@ -28,7 +29,6 @@ public class AnimalDropManager : MonoBehaviour
             Instance = this;
         }
         
-        GameEvents.OnNextWave?.AddListener(ClearAnimalDrops);
         GameEvents.OnNextWave?.AddListener(ClearItems);
     }
 
@@ -42,7 +42,7 @@ public class AnimalDropManager : MonoBehaviour
 
         for (var i = 0; i < spawnAmount; i++)
         {
-            const float yOffset = 10f;
+            const float yOffset = 50f;
             
             var randIndex = Random.Range(0, availableSpawnLocations.Count);
             var randSpawnPoint = availableSpawnLocations[randIndex];
@@ -54,30 +54,21 @@ public class AnimalDropManager : MonoBehaviour
             float[] rotations = { -90f, 0f, 90f, 180f };
             var randomRotation = rotations[Random.Range(0, rotations.Length)];
             var spawnRotation = Quaternion.Euler(0, randomRotation, 0);
-
+            
             var selectedAnimal = Instantiate(animalDrops[Random.Range(0, animalDrops.Length)], spawnPosition, spawnRotation);
-            var animalItem = GetAnimalItemContainer(selectedAnimal);
+
+            var parachuteScript = selectedAnimal.GetComponent<ParachuteGlide>();
+            parachuteScript.canopy.GetComponent<MeshRenderer>().material = parachuteMaterials[Random.Range(0, parachuteMaterials.Length)];
+            
+            var animalItemContainer = parachuteScript.itemContainer;
 
             instantiatedAnimalDrops.Add(selectedAnimal);
 
-            if (animalItem != null)
+            if (animalItemContainer != null)
             {
-                InstantiateItem(animalItem);
+                InstantiateItem(animalItemContainer);
             }
         }
-    }
-
-    private static GameObject GetAnimalItemContainer(GameObject animal)
-    {
-        for (var i = 0; i < animal.transform.childCount; i++)
-        {
-            var child = animal.transform.GetChild(i).gameObject;
-            if (child.name == "Item")
-            {
-                return child;
-            }
-        }
-        return null;
     }
 
     private void InstantiateItem(GameObject animalItemContainer)
@@ -88,16 +79,6 @@ public class AnimalDropManager : MonoBehaviour
         selectedItem.transform.SetParent(animalItemContainer.transform);
         
         instantiatedItems.Add(selectedItem);
-    }
-    
-    private void ClearAnimalDrops()
-    {
-        foreach (var animalDrop in instantiatedAnimalDrops)
-        {
-            Destroy(animalDrop);
-        }
-        
-        instantiatedAnimalDrops.Clear();
     }
     
     private void ClearItems()

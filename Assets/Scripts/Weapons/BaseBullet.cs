@@ -70,7 +70,7 @@ public abstract class BaseBullet : MonoBehaviour
         
         damageable?.ReceiveDamage(GunManager.Damage, collision, gameObject);
         
-        //Destroy(gameObject);
+        Destroy(gameObject);
     }
     
 }

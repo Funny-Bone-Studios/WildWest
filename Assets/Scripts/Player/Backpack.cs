@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -54,6 +55,8 @@ public class Backpack : MonoBehaviour
             var weaponInstance = Instantiate(weapon, boxCollider.bounds.center, transform.rotation);
             weaponInstance.transform.parent = transform;
             weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
+            Player.Instance.CurrentGun = weaponInstance.GetComponent<BaseGunManager>();
+            Player.Instance.CurrentGun.CurrentAmmo = BaseGunManager._cumulativeWeaponEffects.MaxAmmo;
             canGrab = false;
             
             weaponInstance.transform.position += new Vector3(0, 0.1f, 0); // Change 0.1f to the desired amount
@@ -62,20 +65,6 @@ public class Backpack : MonoBehaviour
             {
                 StartCoroutine(ScaleCollider(weaponInstance));
             }
-
-            /*List<IXRInteractor> interactors = new List<IXRInteractor>();
-            interactionManager.GetRegisteredInteractors(interactors);
-            foreach (var interactor in interactors)
-            {
-                interactor.transform.GetComponent<XRRayInteractor>().selectActionTrigger = XRBaseControllerInteractor.InputTriggerType.Toggle;
-            }
-            
-            
-            interactionManager.TryGetInteractableForCollider(collision, out var interactable);
-            
-            Debug.Log(interactable.transform.name);*/
-
-            //interactionManager.SelectEnter(collision.GetComponentInChildren<IXRSelectInteractor>(), weaponInstance.GetComponent<IXRSelectInteractable>());
 
         }
     }

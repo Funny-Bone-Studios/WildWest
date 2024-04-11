@@ -6,8 +6,12 @@ using UnityEngine;
 
 public class ParachuteGlide : MonoBehaviour
 {
+    public GameObject canopy;
+    public GameObject itemContainer;
+    
+    [SerializeField] private GameObject parachute;
+    [SerializeField] private GameObject jetpack;
     [SerializeField] private float fallSpeed;
-    [SerializeField] private GameObject itemHolder;
     
     private bool isFalling = true;
     private bool isFlyingAway;
@@ -16,6 +20,11 @@ public class ParachuteGlide : MonoBehaviour
     private static bool HasNoChildren(GameObject gameObject)
     {
         return gameObject.transform.childCount == 0;
+    }
+    
+    private void Awake()
+    {
+        GameEvents.OnNextWave?.AddListener(FlyAway);
     }
 
     private void Update()
@@ -30,12 +39,11 @@ public class ParachuteGlide : MonoBehaviour
         }
 
         
-        if (itemHolder == null) return;
-        if (!HasNoChildren(itemHolder) || itemGrabbed) return;
+        if (itemContainer == null) return;
+        if (!HasNoChildren(itemContainer) || itemGrabbed) return;
 
-        Destroy(itemHolder);
+        Destroy(itemContainer);
         itemGrabbed = true;
-        StartCoroutine(FlyAway());
     }
 
     void OnTriggerEnter(Collider other)
@@ -43,15 +51,21 @@ public class ParachuteGlide : MonoBehaviour
         if (other.gameObject.CompareTag("Ground"))
         {
             isFalling = false;
+            Destroy(parachute);
         }
     }
 
-    private IEnumerator FlyAway()
+    private void FlyAway()
     {
-        yield return new WaitForSeconds(2f);
         fallSpeed = 7f;
         isFlyingAway = true;
-        yield return new WaitForSeconds(5f);
+        jetpack.SetActive(true);
+        StartCoroutine(CleanUp());
+    }
+
+    private IEnumerator CleanUp()
+    {
+        yield return new WaitForSeconds(10f);
         Destroy(gameObject);
     }
 }

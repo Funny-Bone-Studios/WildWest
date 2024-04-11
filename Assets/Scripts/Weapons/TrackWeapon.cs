@@ -51,7 +51,12 @@ protected override void Awake()
         if (gunManager == null) return;
         
         gunManager.ChangeWeapon();
-        Backpack.Instance.ChangeWeapon(gunManager.prefab);
+
+        if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+        {
+            Backpack.Instance.ChangeWeapon(gunManager.prefab);
+        }
+        
         GameEvents.OnPickupWeapon?.Invoke();
     }
 

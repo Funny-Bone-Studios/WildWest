@@ -105,13 +105,13 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             health -= critDamage;
             Debug.Log("Crit Hit!");
-            Destroy(weaponRef);
+            //Destroy(weaponRef);
         }
         
         if (col.gameObject.CompareTag("Body") && !isDead)
         {
             health -= normalDamage;
-            Destroy(weaponRef);
+            //Destroy(weaponRef);
         }
         
         

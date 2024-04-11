@@ -26,7 +26,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     [field: SerializeField] public int Damage { get; set; }
     [field: SerializeField] public int MaxAmmo { get; set; }
-    [field: SerializeField] public int CurrentAmmo { get; protected set; }
+    [field: SerializeField] public int CurrentAmmo { get; set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
 
@@ -37,7 +37,7 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
 
-    private static CumulativeWeaponEffects _cumulativeWeaponEffects;
+    public static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
     protected List<BaseModifierSO> WeaponModifiers = new List<BaseModifierSO>();
 
@@ -170,7 +170,10 @@ public abstract class BaseGunManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
 
-        Player.Instance.CurrentGun = this;
+        if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+        {
+            Player.Instance.CurrentGun = this;
+        }
 
         if (_lastGunType != Player.Instance.CurrentGun.GetType())
         {
@@ -180,7 +183,6 @@ public abstract class BaseGunManager : MonoBehaviour
         }
 
         SetWeaponStats();
-        CurrentAmmo = MaxAmmo;
 
         _lastGunType = Player.Instance.CurrentGun.GetType();
     }
