@@ -195,7 +195,6 @@ MonoBehaviour:
   riggedRobot: {fileID: 1397371730561506741}
   parentedRobot: {fileID: 9013555271624915533}
   critLight: {fileID: 2158901038666005177}
-  critRadius: 0.26
   sparks: {fileID: 9136776920218763177}
   wanderRadius: 2
   wanderWaitTime: 5
@@ -214,7 +213,6 @@ MonoBehaviour:
   drawChaseRange: 0
   drawChaseStopDistance: 0
   drawAttackDistance: 0
-  drawCritRadius: 1
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0

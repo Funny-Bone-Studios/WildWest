@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public struct CumulativeWeaponEffects
@@ -150,20 +151,38 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
 
-    public void CallDeferred(IEnumerator caller)
-    {
-        StartCoroutine(caller);
-    }
+    
 
-    public void CallDeferred(Action caller)
+    public void AddModifier(BaseModifierSO newModifier)
     {
-        caller.Invoke();
-    }
+        if (newModifier.isAbility)
+        {
+            // Check if a modifier of the same type already exists
+            var existingModifier = WeaponModifiers.FirstOrDefault(m => m.GetType() == newModifier.GetType());
 
-    public void AddModifier(BaseModifierSO modifier)
-    {
-        modifier.OnSelect(this);
-        WeaponModifiers.Add(modifier);
+            if (existingModifier != null)
+            {
+                // Compare the values and only replace the existing modifier if the new one has a higher value
+                float existingValue = Convert.ToSingle(existingModifier.CurrentValue);
+                float newValue = Convert.ToSingle(newModifier.CurrentValue);
+
+                if (newValue > existingValue)
+                {
+                    // Remove the existing modifier
+                    WeaponModifiers.Remove(existingModifier);
+                }
+                else
+                {
+                    // If the new modifier is not greater, return without adding it
+                    return;
+                }
+            }
+        }
+
+        // If the modifier does not exist or is not an ability, add it
+        newModifier.OnSelect(this);
+        WeaponModifiers.Add(newModifier);
+
         UpdateWeaponEffects();
         SetWeaponStats();
     }

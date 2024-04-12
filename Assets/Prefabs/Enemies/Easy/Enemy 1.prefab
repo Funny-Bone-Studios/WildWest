@@ -211,8 +211,8 @@ MonoBehaviour:
   drawEdgeThreshold: 0
   drawWanderRadius: 0
   drawChaseRange: 0
-  drawChaseStopDistance: 1
-  drawAttackDistance: 1
+  drawChaseStopDistance: 0
+  drawAttackDistance: 0
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0

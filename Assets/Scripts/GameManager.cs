@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -183,6 +184,17 @@ public class GameManager : MonoBehaviour
             parent = backpackTransform
         };
         SetPosition(positionData);
+    }
+    
+    
+    public void CallDeferred(IEnumerator caller)
+    {
+        StartCoroutine(caller);
+    }
+
+    public void CallDeferred(Action caller)
+    {
+        caller.Invoke();
     }
     
     private void OnDestroy()
