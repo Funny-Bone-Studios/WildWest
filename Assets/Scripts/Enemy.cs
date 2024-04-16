@@ -135,6 +135,17 @@ public class Enemy : MonoBehaviour, IDamageable
         SpawnManager.Instance.RemainingEnemies--;
     }
     
+    
+    public void CallDeferred(IEnumerator caller)
+    {
+        StartCoroutine(caller);
+    }
+
+    public void CallDeferred(Action caller)
+    {
+        caller.Invoke();
+    }
+    
     #region AI
 
     private void UpdateState()

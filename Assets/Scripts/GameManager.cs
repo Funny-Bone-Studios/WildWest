@@ -186,17 +186,6 @@ public class GameManager : MonoBehaviour
         SetPosition(positionData);
     }
     
-    
-    public void CallDeferred(IEnumerator caller)
-    {
-        StartCoroutine(caller);
-    }
-
-    public void CallDeferred(Action caller)
-    {
-        caller.Invoke();
-    }
-    
     private void OnDestroy()
     {
         GameEvents.OnDroppedWeapon?.RemoveListener(OnWeaponDropped);

@@ -18,7 +18,11 @@ public class ChillingBulletModifier : BaseModifierSO
     private Animator enemyAnimator;
     private static readonly int WalkSpeed = Animator.StringToHash("WalkSpeed");
     private static readonly int AttackSpeed = Animator.StringToHash("AttackSpeed");
-    public override object CurrentValue => chillTime;
+    private Coroutine resetSpeedCoroutine;
+    public override object CurrentValue
+    {
+        get => chillTime;
+    }
 
     public override void OnDisplay()
     {
@@ -28,22 +32,23 @@ public class ChillingBulletModifier : BaseModifierSO
 
     public override void OnImpact(ModifierData data)
     {
-        if (data.Col.TryGetComponent(typeof(Enemy), out var enemy))
-        {
-            enemyNavMeshAgent = enemy.GetComponent<NavMeshAgent>();
-            enemyAnimator = enemy.GetComponentInChildren<Animator>();
-            initialSpeed = enemyNavMeshAgent.speed;
-            
-            
-            enemyNavMeshAgent.speed = chillSpeed;
-            var walkMultiplier = initialWalkAnimationSpeed * (chillAnimationSpeed / initialWalkAnimationSpeed);
-            var attackMultiplier = initialAttackAnimationSpeed * (chillAnimationSpeed / initialAttackAnimationSpeed);
-            enemyAnimator.SetFloat(WalkSpeed, walkMultiplier);
-            enemyAnimator.SetFloat(AttackSpeed, attackMultiplier);
+        if (!data.Col.TryGetComponent(typeof(Enemy), out var enemy)) return;
 
-            GameManager.Instance.CallDeferred(ResetSpeed());
+        var enemyRef = (Enemy) enemy;
+        enemyNavMeshAgent = enemy.GetComponent<NavMeshAgent>();
+        enemyAnimator = enemy.GetComponentInChildren<Animator>();
+        // Only set initialSpeed if it hasn't been set before
+        if (Math.Abs(initialSpeed) < 0.01f)
+        {
+            initialSpeed = enemyNavMeshAgent.speed;
         }
-        
+        enemyNavMeshAgent.speed = chillSpeed;
+        var walkMultiplier = chillAnimationSpeed / initialWalkAnimationSpeed;
+        var attackMultiplier = chillAnimationSpeed / initialAttackAnimationSpeed;
+        enemyAnimator.SetFloat(WalkSpeed, walkMultiplier);
+        enemyAnimator.SetFloat(AttackSpeed, attackMultiplier);
+
+        resetSpeedCoroutine = enemyRef.StartCoroutine(ResetSpeed());
     }
 
     
