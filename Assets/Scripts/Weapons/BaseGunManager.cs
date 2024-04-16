@@ -116,7 +116,7 @@ public abstract class BaseGunManager : MonoBehaviour
         }
     }
 
-    protected void StartReloading()
+    private void StartReloading()
     {
         Reloading = true;
         PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
@@ -124,7 +124,7 @@ public abstract class BaseGunManager : MonoBehaviour
         StartCoroutine(DestroyGun());
     }
 
-    private void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
+    protected void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
     {
         AudioManager.Instance.PlaySFX(sound, transform);
         var materialArray = new Material[MeshRenderer.materials.Length];
@@ -135,7 +135,7 @@ public abstract class BaseGunManager : MonoBehaviour
         MeshRenderer.materials = materialArray;
     }
 
-    private IEnumerator DestroyGun()
+    protected IEnumerator DestroyGun()
     {
         yield return new WaitForSeconds(2);
         Destroy(gameObject);

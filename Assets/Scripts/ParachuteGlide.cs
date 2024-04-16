@@ -73,9 +73,9 @@ public class ParachuteGlide : MonoBehaviour
         itemGrabbed = true;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision col)
     {
-        if (!other.gameObject.CompareTag("Ground")) return;
+        if (!col.gameObject.CompareTag("Ground")) return;
         animalAnim.SetBool( isFallingAnim, false);
         isFalling = false;
         navAgent.enabled = true;

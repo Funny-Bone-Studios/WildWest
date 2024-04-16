@@ -9,7 +9,6 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class Backpack : MonoBehaviour
 {
     public GameObject weapon;
-    public bool canGrab;
     public BoxCollider boxCollider;
     [SerializeField] private XRInteractionManager interactionManager;
     public static Backpack Instance { get; private set; }
@@ -43,29 +42,17 @@ public class Backpack : MonoBehaviour
     
     private void Reload()
     {
-        canGrab = true;
-    }
-    
-    private void OnTriggerStay(Collider collision)
-    {
-       
-
-        if (collision.gameObject.CompareTag("Hand") && canGrab)
-        {
-            var weaponInstance = Instantiate(weapon, boxCollider.bounds.center, transform.rotation);
-            weaponInstance.transform.parent = transform;
-            weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
-            Player.Instance.CurrentGun = weaponInstance.GetComponent<BaseGunManager>();
-            Player.Instance.CurrentGun.CurrentAmmo = BaseGunManager._cumulativeWeaponEffects.MaxAmmo;
-            canGrab = false;
+        var weaponInstance = Instantiate(weapon, boxCollider.bounds.center, transform.rotation);
+        weaponInstance.transform.parent = transform;
+        weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
+        Player.Instance.CurrentGun = weaponInstance.GetComponent<BaseGunManager>();
+        Player.Instance.CurrentGun.CurrentAmmo = BaseGunManager._cumulativeWeaponEffects.MaxAmmo;
             
-            weaponInstance.transform.position += new Vector3(0, 0.1f, 0); // Change 0.1f to the desired amount
+        weaponInstance.transform.position += new Vector3(0, 0.1f, 0); // Change 0.1f to the desired amount
 
-            if (weaponInstance.GetComponent<BaseGunManager>().scaleCollider)
-            {
-                StartCoroutine(ScaleCollider(weaponInstance));
-            }
-
+        if (weaponInstance.GetComponent<BaseGunManager>().scaleCollider)
+        {
+            StartCoroutine(ScaleCollider(weaponInstance));
         }
     }
 

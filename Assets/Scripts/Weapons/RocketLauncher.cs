@@ -17,7 +17,7 @@ public class RocketLauncher : BaseGunManager
         if (CurrentAmmo <= 1)
         {
             FireBullets();
-            StartReloading();
+            Reload();
             return;
         }
         
@@ -26,4 +26,12 @@ public class RocketLauncher : BaseGunManager
             
         StartCoroutine(ControlFireRate());
     }
+    
+    private void Reload()
+    {
+        Reloading = true;
+        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
+        StartCoroutine(DestroyGun());
+    }
+    
 }
