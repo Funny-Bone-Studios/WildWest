@@ -249,8 +249,7 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7262976231186160891, guid: 31b060324e255f24baf45d05fb263fa0, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1284606831818285913, guid: 31b060324e255f24baf45d05fb263fa0, type: 3}
@@ -260,9 +259,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2516207289618508168, guid: 31b060324e255f24baf45d05fb263fa0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1672520464}
-    - targetCorrespondingSourceObject: {fileID: 2516207289618508168, guid: 31b060324e255f24baf45d05fb263fa0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1672520465}
   m_SourcePrefab: {fileID: 100100000, guid: 31b060324e255f24baf45d05fb263fa0, type: 3}
 --- !u!1 &295419772 stripped
 GameObject:
@@ -1100,7 +1096,7 @@ PrefabInstance:
       objectReference: {fileID: 1267969127}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: waves.Array.data[0].enemiesToSpawn
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4181282160453477071, guid: 3a4d36d9071226c41b142d543a82c685, type: 3}
       propertyPath: waves.Array.data[0].enemyTypes.Array.data[0].prefab
@@ -1229,27 +1225,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.000009, y: 1.0454987, z: 10.000009}
   m_Center: {x: 0, y: -0.52274936, z: 0}
---- !u!65 &1672520465
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1672520459}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 2.220446e-16, z: 10}
-  m_Center: {x: -0.0000000013969839, y: -0.000000004947651, z: -0.000000014901161}
 --- !u!1 &1672570091
 GameObject:
   m_ObjectHideFlags: 0
