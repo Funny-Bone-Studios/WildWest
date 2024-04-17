@@ -143,6 +143,20 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void Death()
     {
+        
+        foreach (Transform child in riggedRobot.transform)
+        {
+            Collider collider = child.GetComponent<Collider>();
+            if (collider != null)
+            {
+                PhysicMaterial material = collider.material;
+                if (material != null)
+                {
+                    material.bounciness = 0;
+                }
+            }
+        }
+        
         AudioManager.Instance.PlaySFX(enemyExplodeSound, 1f, transform, 1f, 5f);
         AudioManager.Instance.PlaySFX(enemyFallApartSound, 1f, transform, 1f, 1f);
         rb.isKinematic = true;

@@ -1,7 +1,17 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
+
+[Serializable]
+public class AnimalDrops
+{
+    public GameObject itemPrefab;
+    [Range(0f, 1f)] public float spawnChance;
+}
+
 
 public class AnimalDropManager : MonoBehaviour
 {
@@ -9,12 +19,13 @@ public class AnimalDropManager : MonoBehaviour
     public static AnimalDropManager Instance { get; private set; }
     
     [SerializeField] private GameObject[] animalDrops;
-    [SerializeField] private GameObject[] items;
+    [SerializeField] private AnimalDrops[] items;
     [SerializeField] private Material[] parachuteMaterials;
     [SerializeField] private int spawnAmount;
     [SerializeField] private List<GameObject> spawnLocations = new();
     
-    private readonly List<GameObject> availableSpawnLocations = new();
+    [SerializeField] private List<GameObject> availableSpawnLocations = new();
+    
     private readonly List<GameObject> instantiatedAnimalDrops = new();
     private readonly List<GameObject> instantiatedItems = new();
 
@@ -38,6 +49,7 @@ public class AnimalDropManager : MonoBehaviour
         if (availableSpawnLocations.Count == 0)
         {
             availableSpawnLocations.AddRange(spawnLocations);
+            Debug.Log("Test");
         }
 
         for (var i = 0; i < spawnAmount; i++)
@@ -46,7 +58,6 @@ public class AnimalDropManager : MonoBehaviour
             
             var randIndex = Random.Range(0, availableSpawnLocations.Count);
             var randSpawnPoint = availableSpawnLocations[randIndex];
-            availableSpawnLocations.RemoveAt(randIndex);
             
             var position = randSpawnPoint.transform.position;
             var spawnPosition = new Vector3(position.x, position.y + yOffset, position.z);
@@ -68,12 +79,36 @@ public class AnimalDropManager : MonoBehaviour
             {
                 InstantiateItem(animalItemContainer);
             }
+            
+            availableSpawnLocations.RemoveAt(randIndex);
         }
     }
 
     private void InstantiateItem(GameObject animalItemContainer)
     {
-        var selectedItem = Instantiate(items[Random.Range(0, items.Length)], animalItemContainer.transform.position, animalItemContainer.transform.rotation);
+        
+        AnimalDrops[] itemsCopy = items;
+
+        // Fisher-Yates shuffle algorithm
+        for (var i = itemsCopy.Length - 1; i > 0; i--)
+        {
+            var j = Random.Range(0, i + 1);
+            (itemsCopy[i], itemsCopy[j]) = (itemsCopy[j], itemsCopy[i]);
+        }
+
+        GameObject selectedItem = null;
+
+        while (selectedItem is null)
+        {
+            foreach (var item in itemsCopy)
+            {
+                var spawnChance = 1 - item.spawnChance;
+                if (Random.value > spawnChance)
+                {
+                    selectedItem = Instantiate(item.itemPrefab, animalItemContainer.transform.position, animalItemContainer.transform.rotation);
+                }
+            }
+        }
         
         selectedItem.GetComponent<Rigidbody>().isKinematic = true;
         selectedItem.transform.SetParent(animalItemContainer.transform);
@@ -89,5 +124,6 @@ public class AnimalDropManager : MonoBehaviour
         }
         
         instantiatedItems.Clear();
+        availableSpawnLocations.Clear();
     }
 }

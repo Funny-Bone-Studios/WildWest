@@ -541,6 +541,62 @@ PrefabInstance:
       propertyPath: m_RetainTransformParent
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6535827253338481724}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Tick
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6535827253338481724}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Tick
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Grenade, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Grenade, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302399843603076282, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2074509313361185797, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -741,6 +797,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Weapon
       objectReference: {fileID: 0}
+    - target: {fileID: 7829134242504830435, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 9195912977948099791, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -783,7 +843,7 @@ PrefabInstance:
       addedObject: {fileID: 9197157948151190182}
     - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2053448321495615526}
+      addedObject: {fileID: 6535827253338481724}
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4384955595037524873}
@@ -853,6 +913,7 @@ MonoBehaviour:
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
   scaleCollider: 0
+  colliderScaleFactor: 0
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 1033943005298008099}
@@ -1031,12 +1092,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5371851624002215227, guid: e3910869363befc42bb6b05b913c6893, type: 3}
   m_PrefabInstance: {fileID: 6303161071421712258}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &3350710505463647487 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8789142919005989757, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+  m_PrefabInstance: {fileID: 6303161071421712258}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4769233296903422256 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
   m_PrefabInstance: {fileID: 6303161071421712258}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2053448321495615526
+--- !u!114 &6535827253338481724
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1045,16 +1111,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 4769233296903422256}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3686f858ca06ec746972b4b2e28d9796, type: 3}
+  m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canThrow: 1
-  canMelee: 0
-  velocityThrowCap: 3
-  velocityMeleeCap: 0
-  swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.183
-  duration: 0.5
+  explosion: {fileID: 4838124735725964152, guid: b2389abde4124084080a4a0ff0e176d4, type: 3}
+  originalMaterial: {fileID: 2100000, guid: 3b85db802fa6c2443bb627283a9bb29b, type: 2}
+  redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
+  meshRenderer: {fileID: 3350710505463647487}
+  tickTime: 3
 --- !u!4 &5360753919415388760 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2097668971642809818, guid: e3910869363befc42bb6b05b913c6893, type: 3}

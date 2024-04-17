@@ -25,11 +25,11 @@ Transform:
   m_GameObject: {fileID: 276466803916703076}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -7.1709747, y: 17.925293, z: 1.7691102}
-  m_LocalScale: {x: 136.08588, y: 136.08589, z: 136.0859}
+  m_LocalPosition: {x: 40.99, y: -11.7, z: 1.8}
+  m_LocalScale: {x: 136.08586, y: 136.08589, z: 136.0859}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 137902419784846101}
+  m_Father: {fileID: 6007200253149022248}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!1 &1791893261512950028
 GameObject:
@@ -242,7 +242,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 400677335153410966, guid: ce7cd49f6b75ed246b4bdf2bc2abdaf9, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 6285701961450406059, guid: ce7cd49f6b75ed246b4bdf2bc2abdaf9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8127372329081409953}
     m_AddedComponents:
@@ -253,11 +253,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3062155110097849961}
   m_SourcePrefab: {fileID: 100100000, guid: ce7cd49f6b75ed246b4bdf2bc2abdaf9, type: 3}
---- !u!4 &137902419784846101 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400677335153410966, guid: ce7cd49f6b75ed246b4bdf2bc2abdaf9, type: 3}
-  m_PrefabInstance: {fileID: 317099621596776579}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &282646031774166888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ce7cd49f6b75ed246b4bdf2bc2abdaf9, type: 3}
@@ -310,6 +305,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!4 &6007200253149022248 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6285701961450406059, guid: ce7cd49f6b75ed246b4bdf2bc2abdaf9, type: 3}
+  m_PrefabInstance: {fileID: 317099621596776579}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1680485009833536079
 PrefabInstance:
   m_ObjectHideFlags: 0

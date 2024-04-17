@@ -103,7 +103,7 @@ public class ParachuteGlide : MonoBehaviour
 
     private void Wander()
     {
-        if (isWandering) return;
+        if (isWandering || !navAgent.enabled) return;
         
         Vector3 destinationPoint;
         
