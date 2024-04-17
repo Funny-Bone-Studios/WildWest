@@ -59,6 +59,10 @@ public class Backpack : MonoBehaviour
     private IEnumerator ScaleCollider(GameObject weaponInstance)
     {
         yield return new WaitForSeconds(0.1f);
-        weaponInstance.GetComponent<BoxCollider>().size *= 3;
+        
+        var gunBoxCollider = weaponInstance.GetComponent<BoxCollider>();
+        var gunManager = weaponInstance.GetComponent<BaseGunManager>();
+        
+        gunBoxCollider.size *= gunManager.colliderScaleFactor;
     }
 }

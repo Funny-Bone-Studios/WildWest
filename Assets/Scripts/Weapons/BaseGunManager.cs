@@ -44,6 +44,7 @@ public abstract class BaseGunManager : MonoBehaviour
     protected bool Reloading;
     protected bool CanShoot;
     public bool scaleCollider;
+    public float colliderScaleFactor;
 
 
     protected MeshRenderer MeshRenderer;
@@ -119,8 +120,8 @@ public abstract class BaseGunManager : MonoBehaviour
     private void StartReloading()
     {
         Reloading = true;
-        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
         GameEvents.OnReload?.Invoke();
+        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
         StartCoroutine(DestroyGun());
     }
 

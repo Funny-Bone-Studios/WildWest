@@ -1,8 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Animations;
-using UnityEditor.ShaderGraph.Serialization;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -80,7 +78,7 @@ public class ParachuteGlide : MonoBehaviour
         isFalling = false;
         navAgent.enabled = true;
         spawnPoint = transform.position;
-        Wander();
+        StartCoroutine(IdleAfterLanding());
         Destroy(parachute);
     }
 
@@ -131,9 +129,15 @@ public class ParachuteGlide : MonoBehaviour
         StartCoroutine(WanderDelay());
     }
     
+    private IEnumerator IdleAfterLanding()
+    {
+        yield return new WaitForSeconds(2f);
+        Wander();
+    }
+    
     private IEnumerator WanderDelay()
     {
-        const double distanceThreshold = 0.5;
+        const double distanceThreshold = 0.1;
 
         while (Vector3.Distance(transform.position, navAgent.destination) >= distanceThreshold)
         {
