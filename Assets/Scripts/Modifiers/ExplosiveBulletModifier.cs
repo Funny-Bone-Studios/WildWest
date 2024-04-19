@@ -1,4 +1,4 @@
-using System.Collections;
+ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -28,7 +28,7 @@ public class ExplosiveBulletModifier : BaseModifierSO
         var enemyNavMeshAgent = enemyComponent.GetComponent<NavMeshAgent>();
         enemyNavMeshAgent.enabled = false;
         enemyRb.isKinematic = false;
-        enemyRb.AddExplosionForce(explosionForce, data.Col.transform.position, 5f, 0.3f, ForceMode.Impulse);
+        enemyRb.AddExplosionForce(explosionForce, data.Col.transform.position, 0.5f, 0.5f, ForceMode.Impulse);
 
         // Check if the enemy is already in the dictionaries
         if (initialPositions.ContainsKey(enemyComponent) || initialRotations.ContainsKey(enemyComponent)) return;
@@ -42,7 +42,7 @@ public class ExplosiveBulletModifier : BaseModifierSO
 
     IEnumerator ResetEnemy(Enemy enemy)
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(5f);
         
         if (!initialPositions.ContainsKey(enemy) || !initialRotations.ContainsKey(enemy)) yield break;
 
