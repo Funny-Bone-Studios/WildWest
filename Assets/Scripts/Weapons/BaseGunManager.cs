@@ -44,7 +44,7 @@ public abstract class BaseGunManager : MonoBehaviour
     protected bool Reloading;
     protected bool CanShoot;
     public bool scaleCollider;
-    public float colliderScaleFactor;
+    public Vector3 colliderScaleFactor;
 
 
     protected MeshRenderer MeshRenderer;
