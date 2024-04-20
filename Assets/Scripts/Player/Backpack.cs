@@ -10,22 +10,24 @@ public class Backpack : MonoBehaviour
 {
     public GameObject weapon;
     public BoxCollider boxCollider;
-    [SerializeField] private XRInteractionManager interactionManager;
     public static Backpack Instance { get; private set; }
+    
+    [SerializeField] private XRInteractionManager interactionManager;
+    [SerializeField] private Vector3 weaponColliderScaleFactor;
 
     private void Awake()
     {
         boxCollider = GetComponent<BoxCollider>();
-        
-        if (Instance != null && Instance != this) 
-        { 
-            Destroy(this); 
-        } 
-        else 
-        { 
-            Instance = this; 
-        } 
-        
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            Instance = this;
+        }
+
         GameEvents.OnReload?.AddListener(Reload);
     }
 
@@ -39,7 +41,7 @@ public class Backpack : MonoBehaviour
         prefab.name = prefab.name.Replace("(Clone)", "");
         weapon = Resources.Load<GameObject>(prefab.name);
     }
-    
+
     private void Reload()
     {
         var weaponInstance = Instantiate(weapon, boxCollider.bounds.center, transform.rotation);
@@ -47,30 +49,35 @@ public class Backpack : MonoBehaviour
         weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
         Player.Instance.CurrentGun = weaponInstance.GetComponent<BaseGunManager>();
         Player.Instance.CurrentGun.CurrentAmmo = BaseGunManager._cumulativeWeaponEffects.MaxAmmo;
-            
+
         weaponInstance.transform.position += new Vector3(0, 0.1f, 0); // Change 0.1f to the desired amount
-
-        if (weaponInstance.GetComponent<BaseGunManager>().scaleCollider)
-        {
-            StartCoroutine(ScaleColliderCoroutine(Player.Instance.CurrentGun.gameObject));
-        }
+        
+        ScaleColliderForBackpack();
     }
 
-    private void ScaleCollider()
+    public void ScaleColliderForBackpack()
     {
-        ScaleColliderCoroutine(Player.Instance.CurrentGun.gameObject);
+        StartCoroutine(ScaleColliderCoroutine());
     }
 
-    private IEnumerator ScaleColliderCoroutine(GameObject weaponInstance)
+    private IEnumerator ScaleColliderCoroutine()
     {
         yield return new WaitForSeconds(0.1f);
         
-        var gunBoxCollider = weaponInstance.GetComponent<BoxCollider>();
-        var gunManager = weaponInstance.GetComponent<BaseGunManager>();
-        var backpackGunSize = gunBoxCollider.size;
+        var gunBoxCollider = Player.Instance.CurrentGun.GetComponent<BoxCollider>();
+        var size = gunBoxCollider.size;
+        var center = gunBoxCollider.center;
         
-        backpackGunSize.x *= gunManager.colliderScaleFactor.x;
-        backpackGunSize.y = gunManager.colliderScaleFactor.y;
+        size.x = weaponColliderScaleFactor.x;
+        size.y = weaponColliderScaleFactor.y;
+        size.z = weaponColliderScaleFactor.z;
+
+        center.z = -0.15f;
+        
+        gunBoxCollider.size = size;
+        gunBoxCollider.center = center;
+
+        Debug.Log("Success!");
         
     }
 }

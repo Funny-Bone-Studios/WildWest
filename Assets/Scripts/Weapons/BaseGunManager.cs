@@ -43,34 +43,33 @@ public abstract class BaseGunManager : MonoBehaviour
 
     protected bool Reloading;
     protected bool CanShoot;
-    public bool scaleCollider;
-    public Vector3 colliderScaleFactor;
-
-
-    protected MeshRenderer MeshRenderer;
-
+    
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
 
     public BoxCollider bc;
     public Vector3 boxColliderSize;
+    public Vector3 boxColliderCenter;
 
     public Rigidbody rb;
-
+    
+    private MeshRenderer meshRenderer;
+    
     private void Start()
     {
         bc = GetComponent<BoxCollider>();
         boxColliderSize = bc.size;
+        boxColliderCenter = bc.center;
         Player.Instance.GetComponent<HandManager>();
 
         if (gameObject.GetComponent<MeshRenderer>())
         {
-            MeshRenderer = gameObject.GetComponent<MeshRenderer>();
+            meshRenderer = gameObject.GetComponent<MeshRenderer>();
         }
         else
         {
-            MeshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
+            meshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
         }
 
         initialPosition = transform.position;
@@ -128,16 +127,19 @@ public abstract class BaseGunManager : MonoBehaviour
     protected void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
     {
         AudioManager.Instance.PlaySFX(sound, transform);
-        var materialArray = new Material[MeshRenderer.materials.Length];
-        for (var i = 0; i < MeshRenderer.materials.Length; i++)
+        var materialArray = new Material[meshRenderer.materials.Length];
+        for (var i = 0; i < meshRenderer.materials.Length; i++)
         {
             materialArray[i] = material;
         }
-        MeshRenderer.materials = materialArray;
+        meshRenderer.materials = materialArray;
     }
 
     protected IEnumerator DestroyGun()
     {
+        rb.isKinematic = false;
+        rb.constraints = RigidbodyConstraints.None;
+        
         yield return new WaitForSeconds(2);
         Destroy(gameObject);
     }

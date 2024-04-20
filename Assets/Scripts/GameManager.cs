@@ -94,6 +94,7 @@ public class GameManager : MonoBehaviour
                 break;
             }
             case BoxState.OutOfBox:
+                SetScale();
                 StopAllCoroutines();
                 break;
         }
@@ -109,7 +110,7 @@ public class GameManager : MonoBehaviour
             {
                 handContactCount--;
                 gunList.Remove(Player.Instance.CurrentGun.prefab);
-                Debug.Log(handContactCount);
+                //Debug.Log(handContactCount);
                 if (!gunList.Contains(Player.Instance.CurrentGun.prefab) && !buttonPressed)
                 {
                     if (handContactCount == 0)
@@ -147,7 +148,6 @@ public class GameManager : MonoBehaviour
                 Player.Instance.CurrentGun.rb.isKinematic = false;
                 
                     StartCoroutine(WaitSetPosition());
-                    SetScale();
 
                 break;
             }
@@ -162,13 +162,14 @@ public class GameManager : MonoBehaviour
     
     private static void SetScale()
     {
-        if (Player.Instance.CurrentGun.scaleCollider && Player.Instance.CurrentGun.transform.parent == Backpack.Instance.transform)
+        if (Player.Instance.CurrentGun.transform.parent == Backpack.Instance.transform)
         {
-            Player.Instance.CurrentGun.bc.size *= 3;
+            Backpack.Instance.ScaleColliderForBackpack();
         }
         else
         {
             Player.Instance.CurrentGun.bc.size = Player.Instance.CurrentGun.boxColliderSize;
+            Player.Instance.CurrentGun.bc.center = Player.Instance.CurrentGun.boxColliderCenter;
         }
     }
     
