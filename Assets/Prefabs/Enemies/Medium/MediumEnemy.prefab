@@ -577,6 +577,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3749961426296799522, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6074153442708227153}
+    - targetCorrespondingSourceObject: {fileID: 3749961426296799522, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 645464003925650267}
     - targetCorrespondingSourceObject: {fileID: 286352221741013202, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3207587176321565854}
@@ -616,6 +619,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8681954685679820849, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5833771658182720896}
+    - targetCorrespondingSourceObject: {fileID: 8681954685679820849, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6645627915049582035}
     - targetCorrespondingSourceObject: {fileID: 4437807897454914453, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3542393068756606707}
@@ -1286,6 +1292,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 121.29535, y: 169.04858, z: 118.51337}
   m_Center: {x: 0.049041748, y: 84.52429, z: 0.3162539}
+--- !u!114 &645464003925650267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4460609914172019281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &5102788935315853878 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5709843708586885445, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
@@ -1705,6 +1729,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 83.6156, y: 104.22098, z: 379.43683}
   m_Center: {x: 0, y: -14.658035, z: 30.82528}
+--- !u!114 &6645627915049582035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8183516406581719874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!4 &9018168676121315080 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8415881594650072187, guid: 2528b89ceba717640a2782da17f10c58, type: 3}

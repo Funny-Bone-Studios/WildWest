@@ -553,6 +553,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 559760647893940801, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2162588820991047928}
+    - targetCorrespondingSourceObject: {fileID: 559760647893940801, guid: 639adb86afb373c43b817b3018086101, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1795502601577275476}
     - targetCorrespondingSourceObject: {fileID: 3474371597767746481, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8554142415156243857}
@@ -571,6 +574,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5454526083562511186, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4123369699843363408}
+    - targetCorrespondingSourceObject: {fileID: 5454526083562511186, guid: 639adb86afb373c43b817b3018086101, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5013401780196327976}
     - targetCorrespondingSourceObject: {fileID: 1033685646114967798, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5589622891201175848}
@@ -860,6 +866,24 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &1795502601577275476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497821383824825548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &1113608606388287099 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1033685646114967798, guid: 639adb86afb373c43b817b3018086101, type: 3}
@@ -1322,6 +1346,24 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &5013401780196327976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5376849543655964127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &6297833618411742926 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6217871228191686723, guid: 639adb86afb373c43b817b3018086101, type: 3}

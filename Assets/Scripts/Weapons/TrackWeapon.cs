@@ -6,17 +6,18 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class XRGrabVelocityTracked : XRGrabInteractable
 {
     private Vector3 originalScale;
+    private Outline outlineVisual;
+    public bool EnableOutlineOnDrop { private get; set; } = true;
 
     private void CheckForDynamicAttachment()
     {
         foreach (Transform child in transform)
         {
-            if (child.name is "[Right Controller] Dynamic Attach" or "[Left Controller] Dynamic Attach")
+            if (child.name is not ("[Right Controller] Dynamic Attach" or "[Left Controller] Dynamic Attach")) continue;
+            
+            foreach (var selector in interactorsSelecting)
             {
-                foreach (var selector in interactorsSelecting)
-                {
-                    transform.SetParent(selector.transform); 
-                }
+                transform.SetParent(selector.transform); 
             }
         }
     }
@@ -29,6 +30,13 @@ protected override void Awake()
 
     protected override void OnSelectEntered(SelectEnterEventArgs interactor)
     {
+
+        if (TryGetComponent(out Outline outline))
+        {
+            outlineVisual = outline;
+        }
+        ToggleOutline(false);
+        
         SetParentToXRRig();
         base.OnSelectEntered(interactor);
     }
@@ -37,6 +45,10 @@ protected override void Awake()
     {
         SetParentToWorld();
         base.OnSelectExited(interactor);
+        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop) // Check if no other hand is holding the object
+        {
+            ToggleOutline(true);
+        }
         CheckForDynamicAttachment();
     }
 
@@ -59,7 +71,12 @@ protected override void Awake()
     {
         transform.SetParent(null);
         GameEvents.OnDroppedWeapon?.Invoke();
-        //Player.Instance.CurrentGun = null;
+    }
+    
+    private void ToggleOutline(bool state)
+    {
+        if (outlineVisual == null) return;
+        outlineVisual.enabled = state;
     }
 
     public override void ProcessInteractable(XRInteractionUpdateOrder.UpdatePhase updatePhase)

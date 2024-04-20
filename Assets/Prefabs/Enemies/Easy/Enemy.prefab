@@ -741,6 +741,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Weapon
       objectReference: {fileID: 0}
+    - target: {fileID: 8659941116015824743, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      propertyPath: outlineWidth
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 9195912977948099791, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -778,11 +782,14 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2053448321495615526}
-    - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 2274280378637659847}
+    - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: 7
       addedObject: {fileID: 4384955595037524873}
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
-      insertIndex: -1
+      insertIndex: 8
       addedObject: {fileID: 3555027313942976941}
     - targetCorrespondingSourceObject: {fileID: 4023600263331513340, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
@@ -996,6 +1003,24 @@ MonoBehaviour:
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
   intensity: 0.183
   duration: 0.5
+--- !u!114 &2274280378637659847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4769233296903422256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!4 &5360753919415388760 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2097668971642809818, guid: e3910869363befc42bb6b05b913c6893, type: 3}
