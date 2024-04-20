@@ -161,6 +161,7 @@ GameObject:
   - component: {fileID: 6695779680779260335}
   - component: {fileID: 736618518734121653}
   - component: {fileID: 3654769579602517430}
+  - component: {fileID: 2996223087073387970}
   m_Layer: 7
   m_Name: AK-47
   m_TagString: Weapon
@@ -529,6 +530,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8902312, y: 0.28119665, z: 0.07402752}
   m_Center: {x: -0.014554411, y: 0.05970496, z: 0.0047832653}
+--- !u!114 &2996223087073387970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550105833420904608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &7763138331527890063
 PrefabInstance:
   m_ObjectHideFlags: 0
