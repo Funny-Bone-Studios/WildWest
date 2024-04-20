@@ -55,7 +55,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public Rigidbody rb;
     
     private MeshRenderer meshRenderer;
-    
+
     private void Start()
     {
         bc = GetComponent<BoxCollider>();
@@ -77,7 +77,6 @@ public abstract class BaseGunManager : MonoBehaviour
         CurrentAmmo = MaxAmmo;
         CanShoot = true;
     }
-
     
     public virtual void Shoot()
     {
@@ -118,6 +117,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     private void StartReloading()
     {
+        rb.constraints = RigidbodyConstraints.None;
         Reloading = true;
         GameEvents.OnReload?.Invoke();
         PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
@@ -137,9 +137,6 @@ public abstract class BaseGunManager : MonoBehaviour
 
     protected IEnumerator DestroyGun()
     {
-        rb.isKinematic = false;
-        rb.constraints = RigidbodyConstraints.None;
-        
         yield return new WaitForSeconds(2);
         Destroy(gameObject);
     }
@@ -194,7 +191,6 @@ public abstract class BaseGunManager : MonoBehaviour
     {
         transform.SetParent(data.parent);
         transform.SetPositionAndRotation(data.position, data.rotation);
-        rb.constraints = RigidbodyConstraints.FreezeAll;
     }
 
 private void SetWeaponStats()

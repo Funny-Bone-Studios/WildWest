@@ -45,8 +45,11 @@ public class Backpack : MonoBehaviour
     private void Reload()
     {
         var weaponInstance = Instantiate(weapon, boxCollider.bounds.center, transform.rotation);
+        var weaponInstanceRb = weaponInstance.GetComponent<Rigidbody>();
+
         weaponInstance.transform.parent = transform;
-        weaponInstance.GetComponent<BaseGunManager>().rb.isKinematic = true;
+        weaponInstanceRb.constraints = RigidbodyConstraints.FreezeAll;
+        
         Player.Instance.CurrentGun = weaponInstance.GetComponent<BaseGunManager>();
         Player.Instance.CurrentGun.CurrentAmmo = BaseGunManager._cumulativeWeaponEffects.MaxAmmo;
 
@@ -76,8 +79,5 @@ public class Backpack : MonoBehaviour
         
         gunBoxCollider.size = size;
         gunBoxCollider.center = center;
-
-        Debug.Log("Success!");
-        
     }
 }

@@ -83,8 +83,6 @@ public class GameManager : MonoBehaviour
                     grabInteractable.enabled = false;
                 }
         
-                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
-        
                 if (Player.Instance.CurrentGun != null)
                 {
                     handContactCount++;
@@ -94,9 +92,11 @@ public class GameManager : MonoBehaviour
                 break;
             }
             case BoxState.OutOfBox:
+            {
                 SetScale();
                 StopAllCoroutines();
                 break;
+            }
         }
     }
 
@@ -138,17 +138,19 @@ public class GameManager : MonoBehaviour
                     };
                 }
             
+                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.FreezeAll;
                 SetPosition(positionData);
                 break;
             }
             case BoxState.OutOfBox:
             {
-               
-                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
-                Player.Instance.CurrentGun.rb.isKinematic = false;
                 
-                    StartCoroutine(WaitSetPosition());
-
+                if (Player.Instance.CurrentGun.transform.parent != Backpack.Instance.transform)
+                {
+                    Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
+                }
+                
+                StartCoroutine(WaitSetPosition());
                 break;
             }
         }
@@ -156,6 +158,7 @@ public class GameManager : MonoBehaviour
 
     private static void SetPosition(GunPositionData positionData)
     {
+        Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.FreezeAll;
         Player.Instance.CurrentGun.SetGunPosition(positionData);
         SetScale();
     }
