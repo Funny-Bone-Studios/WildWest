@@ -185,7 +185,7 @@ public abstract class BaseGunManager : MonoBehaviour
         SetWeaponStats();
     }
 
-    public void ChangeWeapon()
+    public virtual void ChangeWeapon()
     {
         AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
 

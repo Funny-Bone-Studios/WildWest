@@ -49,7 +49,6 @@ public class AnimalDropManager : MonoBehaviour
         if (availableSpawnLocations.Count == 0)
         {
             availableSpawnLocations.AddRange(spawnLocations);
-            Debug.Log("Test");
         }
 
         for (var i = 0; i < spawnAmount; i++)
