@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Search;
 using UnityEngine;
 
 public class EnemyRayGun : BaseGunManager
@@ -12,7 +11,7 @@ public class EnemyRayGun : BaseGunManager
         if (CurrentAmmo <= 1)
         {
             FireBullets();
-            StartReloading();
+            Reload();
             return;
         }
         
@@ -24,5 +23,12 @@ public class EnemyRayGun : BaseGunManager
         FireBullets();
             
         StartCoroutine(ControlFireRate());
+    }
+
+    private void Reload()
+    {
+        Reloading = true;
+        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
+        StartCoroutine(DestroyGun());
     }
 }

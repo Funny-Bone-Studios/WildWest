@@ -168,7 +168,6 @@ GameObject:
   - component: {fileID: 5649907476786338115}
   - component: {fileID: 3955491711672858712}
   - component: {fileID: 3184017667091479916}
-  - component: {fileID: 3222182493833188458}
   m_Layer: 6
   m_Name: HardEnemy 2
   m_TagString: Body
@@ -401,24 +400,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &3222182493833188458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4310900110639163171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 1, g: 0, b: 0, a: 1}
-  outlineWidth: 2
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!1 &7639819195190737609
 GameObject:
   m_ObjectHideFlags: 0
@@ -576,6 +557,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8483566612850000468}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5751140918302930466, guid: 8cd70369d99fc434d9788eeb5348430d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8269869029333708894}
     - targetCorrespondingSourceObject: {fileID: 6282662315904676068, guid: 8cd70369d99fc434d9788eeb5348430d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8674691115129027925}
@@ -876,6 +860,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 1
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!1 &2257216531607049309 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5751140918302930466, guid: 8cd70369d99fc434d9788eeb5348430d, type: 3}
+  m_PrefabInstance: {fileID: 5801505244202082943}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8269869029333708894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2257216531607049309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 0, b: 0, a: 1}
   outlineWidth: 2
   precomputeOutline: 0
   bakeKeys: []

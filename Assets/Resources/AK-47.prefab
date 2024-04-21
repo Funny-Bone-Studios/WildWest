@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 3317932754391793492}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.207, y: 0.098, z: 0.00361}
+  m_LocalPosition: {x: 0.16049999, y: 0.017, z: 0.004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 4123583543131750596}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.094, y: 0.105, z: 0.0051}
+  m_LocalPosition: {x: -0.16000003, y: 0.023999998, z: 0.0054900004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -89,7 +89,7 @@ Transform:
   m_GameObject: {fileID: 5651773975486609083}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -0.47, y: 0.1446, z: 0.0004}
+  m_LocalPosition: {x: -0.45100003, y: 0.059200004, z: -0.0011}
   m_LocalScale: {x: 0.0021550069, y: 0.0077025266, z: 0.0018974401}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 6695779680779260335}
   - component: {fileID: 736618518734121653}
   - component: {fileID: 3654769579602517430}
-  - component: {fileID: 2996223087073387970}
+  - component: {fileID: 6593326340367681561}
   m_Layer: 7
   m_Name: AK-47
   m_TagString: Weapon
@@ -272,12 +272,12 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
-  scaleCollider: 0
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 6550105833420904608}
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
+  boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 2463740246560349903}
 --- !u!114 &6695779680779260335
 MonoBehaviour:
@@ -528,9 +528,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8902312, y: 0.28119665, z: 0.07402752}
-  m_Center: {x: -0.014554411, y: 0.05970496, z: 0.0047832653}
---- !u!114 &2996223087073387970
+  m_Size: {x: 0.88154346, y: 0.2795115, z: 0.07402752}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6593326340367681561
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -570,15 +570,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef01fc2c1bb99f748ac9216aa619ad75, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.366
+      value: 0.376
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef01fc2c1bb99f748ac9216aa619ad75, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.09567804
+      value: 0.014
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef01fc2c1bb99f748ac9216aa619ad75, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.00000001285519
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef01fc2c1bb99f748ac9216aa619ad75, type: 3}
       propertyPath: m_LocalRotation.w

@@ -92,12 +92,12 @@ public class SpawnManager : MonoBehaviour
         if (canAdvanceWave)
         {
             NextWave();
-            AnimalDropManager.Instance.SpawnAnimal();
         }
         
         if (!stopSpawning && ModifierSelectionScreen.Instance.ModifierSelected)
         {
             StartCoroutine(SpawnWave());
+            AnimalDropManager.Instance.SpawnAnimal();
         }
     }
 

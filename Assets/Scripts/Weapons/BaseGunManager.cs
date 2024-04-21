@@ -27,7 +27,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     [field: SerializeField] public int Damage { get; set; }
     [field: SerializeField] public int MaxAmmo { get; set; }
-    [field: SerializeField] public int CurrentAmmo { get; protected set; }
+    [field: SerializeField] public int CurrentAmmo { get; set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
 
@@ -38,41 +38,39 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
 
-    private static CumulativeWeaponEffects _cumulativeWeaponEffects;
+    public static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
     protected List<BaseModifierSO> WeaponModifiers = new List<BaseModifierSO>();
 
     protected bool Reloading;
     protected bool CanShoot;
-    public bool scaleCollider;
-
-
-    protected MeshRenderer MeshRenderer;
-
+    
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
 
     public BoxCollider bc;
     public Vector3 boxColliderSize;
+    public Vector3 boxColliderCenter;
 
     public Rigidbody rb;
-    
+    private MeshRenderer meshRenderer;
     private bool firstGrab = true;
 
     private void Start()
     {
         bc = GetComponent<BoxCollider>();
         boxColliderSize = bc.size;
+        boxColliderCenter = bc.center;
         Player.Instance.GetComponent<HandManager>();
 
         if (gameObject.GetComponent<MeshRenderer>())
         {
-            MeshRenderer = gameObject.GetComponent<MeshRenderer>();
+            meshRenderer = gameObject.GetComponent<MeshRenderer>();
         }
         else
         {
-            MeshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
+            meshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
         }
 
         initialPosition = transform.position;
@@ -80,7 +78,6 @@ public abstract class BaseGunManager : MonoBehaviour
         CurrentAmmo = MaxAmmo;
         CanShoot = true;
     }
-
     
     public virtual void Shoot()
     {
@@ -119,26 +116,27 @@ public abstract class BaseGunManager : MonoBehaviour
         }
     }
 
-    protected void StartReloading()
+    private void StartReloading()
     {
+        rb.constraints = RigidbodyConstraints.None;
         Reloading = true;
-        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
         GameEvents.OnReload?.Invoke();
+        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
         StartCoroutine(DestroyGun());
     }
 
-    private void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
+    protected void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
     {
         AudioManager.Instance.PlaySFX(sound, transform);
-        var materialArray = new Material[MeshRenderer.materials.Length];
-        for (var i = 0; i < MeshRenderer.materials.Length; i++)
+        var materialArray = new Material[meshRenderer.materials.Length];
+        for (var i = 0; i < meshRenderer.materials.Length; i++)
         {
             materialArray[i] = material;
         }
-        MeshRenderer.materials = materialArray;
+        meshRenderer.materials = materialArray;
     }
 
-    private IEnumerator DestroyGun()
+    protected IEnumerator DestroyGun()
     {
         yield return new WaitForSeconds(2);
         Destroy(gameObject);
@@ -187,11 +185,14 @@ public abstract class BaseGunManager : MonoBehaviour
         SetWeaponStats();
     }
 
-    public void ChangeWeapon()
+    public virtual void ChangeWeapon()
     {
         AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
 
-        Player.Instance.CurrentGun = this;
+        if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+        {
+            Player.Instance.CurrentGun = this;
+        }
 
         if (_lastGunType != Player.Instance.CurrentGun.GetType())
         {
@@ -216,7 +217,6 @@ public abstract class BaseGunManager : MonoBehaviour
     {
         transform.SetParent(data.parent);
         transform.SetPositionAndRotation(data.position, data.rotation);
-        rb.constraints = RigidbodyConstraints.FreezeAll;
     }
 
 private void SetWeaponStats()
