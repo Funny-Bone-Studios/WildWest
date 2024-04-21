@@ -146,7 +146,6 @@ GameObject:
   - component: {fileID: 5649907476786338115}
   - component: {fileID: 3955491711672858712}
   - component: {fileID: 3184017667091479916}
-  - component: {fileID: 4693168799275950464}
   m_Layer: 6
   m_Name: MediumEnemy
   m_TagString: Body
@@ -379,24 +378,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &4693168799275950464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4310900110639163171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 1
-  outlineColor: {r: 1, g: 0, b: 0, a: 1}
-  outlineWidth: 2
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!1 &7639819195190737609
 GameObject:
   m_ObjectHideFlags: 0
@@ -578,6 +559,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2854712268711185446}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 589195808927912531, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1065265176793230284}
     - targetCorrespondingSourceObject: {fileID: 6563918911969029790, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4344292047716368438}
@@ -727,6 +711,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 72.46875, y: 322.4906, z: 72.46875}
   m_Center: {x: 0, y: -123.14618, z: 0}
+--- !u!1 &126366246568821024 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 589195808927912531, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+  m_PrefabInstance: {fileID: 715455625996899187}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1065265176793230284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 126366246568821024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 0, b: 0, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &206718891893106988 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 807171987167197791, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
