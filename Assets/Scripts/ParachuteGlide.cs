@@ -1,21 +1,55 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.ShaderGraph.Serialization;
 using UnityEngine;
+using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class ParachuteGlide : MonoBehaviour
 {
+    public GameObject canopy;
+    public GameObject itemContainer;
+
+    [SerializeField] private GameObject animalRig;
+    [SerializeField] private GameObject parachute;
+    [SerializeField] private GameObject jetpack;
     [SerializeField] private float fallSpeed;
-    [SerializeField] private GameObject itemHolder;
     
+    [Header("AI Settings")]
+    [SerializeField] private int wanderRadius;
+    [SerializeField] private int wanderWaitTime;
+    [SerializeField] private float edgeThreshold;
+    [SerializeField] private float navMeshRadius;
+    [SerializeField] private bool drawNavMeshRadius;
+    [SerializeField] private bool drawEdgeThreshold;
+    [SerializeField] private bool drawWanderRadius;
+
+    private Vector3 spawnPoint;
+    private NavMeshAgent navAgent;
+    private Animator animalAnim;
+    private bool isWandering;
     private bool isFalling = true;
     private bool isFlyingAway;
     private bool itemGrabbed;
-    
+    private static readonly int isFallingAnim = Animator.StringToHash("isFalling");
+    private static readonly int isWalking = Animator.StringToHash("isWalking");
+
     private static bool HasNoChildren(GameObject gameObject)
     {
         return gameObject.transform.childCount == 0;
+    }
+
+    private void Start()
+    {
+        navAgent = GetComponent<NavMeshAgent>();
+        
+        if (animalRig == null) return;
+        animalAnim = animalRig.GetComponent<Animator>();
+    }
+
+    private void Awake()
+    {
+        GameEvents.OnNextWave?.AddListener(FlyAway);
     }
 
     private void Update()
@@ -30,28 +64,116 @@ public class ParachuteGlide : MonoBehaviour
         }
 
         
-        if (itemHolder == null) return;
-        if (!HasNoChildren(itemHolder) || itemGrabbed) return;
+        if (itemContainer == null) return;
+        if (!HasNoChildren(itemContainer) || itemGrabbed) return;
 
-        Destroy(itemHolder);
+        Destroy(itemContainer);
         itemGrabbed = true;
-        StartCoroutine(FlyAway());
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision col)
     {
-        if (other.gameObject.CompareTag("Ground"))
+        if (!col.gameObject.CompareTag("Ground")) return;
+        animalAnim.SetBool( isFallingAnim, false);
+        isFalling = false;
+        navAgent.enabled = true;
+        spawnPoint = transform.position;
+        StartCoroutine(IdleAfterLanding());
+        Destroy(parachute);
+    }
+
+    private void FlyAway()
+    {
+        navAgent.enabled = false;
+        fallSpeed = 7f;
+        isFlyingAway = true;
+        jetpack.SetActive(true);
+        animalAnim.SetBool( isFallingAnim, true);
+        animalAnim.SetBool( isWalking, false);
+        StartCoroutine(CleanUp());
+    }
+
+    private IEnumerator CleanUp()
+    {
+        yield return new WaitForSeconds(10f);
+        Destroy(gameObject);
+    }
+
+    #region AI
+
+    private void Wander()
+    {
+        if (isWandering || !navAgent.enabled) return;
+        
+        Vector3 destinationPoint;
+        
+        if (Vector3.Distance(transform.position, spawnPoint) < navMeshRadius - edgeThreshold)
         {
-            isFalling = false;
+            var randX = Random.Range(-wanderRadius, wanderRadius);
+            var randZ = Random.Range(-wanderRadius, wanderRadius);
+            var position = transform.position;
+            destinationPoint = new Vector3(position.x + randX, 0, position.z + randZ);
+        }
+        else
+        {
+            // If the enemy is near the edge of the navMesh, move towards the center
+            Vector3 toCenter = spawnPoint - transform.position;
+            toCenter = toCenter.normalized * wanderRadius;
+            destinationPoint = transform.position + toCenter;
+        }
+        
+        navAgent.SetDestination(destinationPoint);
+        isWandering = true;
+        animalAnim.SetBool(isWalking, true);
+        
+        StartCoroutine(WanderDelay());
+    }
+    
+    private IEnumerator IdleAfterLanding()
+    {
+        yield return new WaitForSeconds(2f);
+        Wander();
+    }
+    
+    private IEnumerator WanderDelay()
+    {
+        const double distanceThreshold = 0.1;
+
+        while (Vector3.Distance(transform.position, navAgent.destination) >= distanceThreshold)
+        {
+            yield return null;
+        }
+        
+        animalAnim.SetBool(isWalking, false);
+        
+        yield return new WaitForSeconds(wanderWaitTime);
+        isWandering = false;
+        Wander();
+    }
+
+    private void OnDrawGizmos()
+    {
+        // Draw the navMeshRadius
+        if (drawNavMeshRadius)
+        {
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(spawnPoint, navMeshRadius);
+        }
+        
+        // Draw the edgeThreshold
+        if (drawEdgeThreshold)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(spawnPoint, navMeshRadius - edgeThreshold);
+        }
+        
+        // Draw the wanderRadius
+        if (drawWanderRadius)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(transform.position, wanderRadius);
         }
     }
 
-    private IEnumerator FlyAway()
-    {
-        yield return new WaitForSeconds(2f);
-        fallSpeed = 7f;
-        isFlyingAway = true;
-        yield return new WaitForSeconds(5f);
-        Destroy(gameObject);
-    }
+    #endregion
 }

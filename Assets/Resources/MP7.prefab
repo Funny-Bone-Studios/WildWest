@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 2541513816926216486}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.0412, y: -0, z: -0.056}
+  m_LocalPosition: {x: 0.072, y: 0, z: 0.038}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -119,7 +119,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.6641687, y: 0.057648014, z: 0.28927955}
-  m_Center: {x: -0.11497828, y: 0.00008040853, z: -0.09806444}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8508396275063103761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,12 +146,12 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
-  scaleCollider: 0
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 4772438311916356066}
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
+  boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 1011471531128664851}
 --- !u!114 &1915367619737733289
 MonoBehaviour:
@@ -435,7 +435,7 @@ Transform:
   m_GameObject: {fileID: 7154940433124322602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.2224, y: 0.0001, z: -0.0163}
+  m_LocalPosition: {x: 0.335, y: 0, z: 0.078}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -463,7 +463,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c431053f192cd1d4baa159e61abbd7b1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.113
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c431053f192cd1d4baa159e61abbd7b1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -471,7 +471,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c431053f192cd1d4baa159e61abbd7b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.094
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c431053f192cd1d4baa159e61abbd7b1, type: 3}
       propertyPath: m_LocalRotation.w

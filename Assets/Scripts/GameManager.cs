@@ -84,8 +84,6 @@ public class GameManager : MonoBehaviour
                     grabInteractable.enabled = false;
                 }
         
-                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
-        
                 if (Player.Instance.CurrentGun != null)
                 {
                     handContactCount++;
@@ -95,8 +93,11 @@ public class GameManager : MonoBehaviour
                 break;
             }
             case BoxState.OutOfBox:
+            {
+                SetScale();
                 StopAllCoroutines();
                 break;
+            }
         }
     }
 
@@ -137,18 +138,19 @@ public class GameManager : MonoBehaviour
                     };
                 }
             
+                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.FreezeAll;
                 SetPosition(positionData);
                 break;
             }
             case BoxState.OutOfBox:
             {
-               
-                Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
-                Player.Instance.CurrentGun.rb.isKinematic = false;
                 
-                    StartCoroutine(WaitSetPosition());
-                    SetScale();
-
+                if (Player.Instance.CurrentGun.transform.parent != Backpack.Instance.transform)
+                {
+                    Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.None;
+                }
+                
+                StartCoroutine(WaitSetPosition());
                 break;
             }
         }
@@ -156,19 +158,21 @@ public class GameManager : MonoBehaviour
 
     private static void SetPosition(GunPositionData positionData)
     {
+        Player.Instance.CurrentGun.rb.constraints = RigidbodyConstraints.FreezeAll;
         Player.Instance.CurrentGun.SetGunPosition(positionData);
         SetScale();
     }
     
     private static void SetScale()
     {
-        if (Player.Instance.CurrentGun.scaleCollider && Player.Instance.CurrentGun.transform.parent == Backpack.Instance.transform)
+        if (Player.Instance.CurrentGun.transform.parent == Backpack.Instance.transform)
         {
-            Player.Instance.CurrentGun.bc.size *= 3;
+            Backpack.Instance.ScaleColliderForBackpack();
         }
         else
         {
             Player.Instance.CurrentGun.bc.size = Player.Instance.CurrentGun.boxColliderSize;
+            Player.Instance.CurrentGun.bc.center = Player.Instance.CurrentGun.boxColliderCenter;
         }
     }
     
