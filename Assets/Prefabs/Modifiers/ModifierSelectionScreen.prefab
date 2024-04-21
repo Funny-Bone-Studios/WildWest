@@ -220,7 +220,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &8232065366916089872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280,6 +280,7 @@ MonoBehaviour:
   - {fileID: 3379290747548803543}
   - {fileID: 8193834366231386197}
   choicesContainer: {fileID: 771628748712364798}
+  reducedAbilitySpawnChance: 0.1
 --- !u!1 &1051081611432484532
 GameObject:
   m_ObjectHideFlags: 0

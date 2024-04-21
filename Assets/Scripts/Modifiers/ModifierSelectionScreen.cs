@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
@@ -12,6 +13,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     [SerializeField]private ModifierList[] gunModifiers;
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
+    [SerializeField, Range(0.0f, 1.0f)] private float reducedAbilitySpawnChance;
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
     private ModifierList currentGunModifiers;
@@ -19,6 +21,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     private float initialMoveSpeed;
     private float initialTurnSpeed;
     private Vector3 initialPlayerPosition;
+    private List<BaseModifierSO> selectedAbilityModifiers = new List<BaseModifierSO>();
     
 
     private void Awake()
@@ -125,11 +128,35 @@ public class ModifierSelectionScreen : MonoBehaviour
         {
             var randModifier = currentGunModifiers.GetRandomModifier();
             var spawnChance = 1 - randModifier.spawnChance;
+            
+            // Reduces the spawn chance of the ability if it has already been selected
+            if (selectedAbilityModifiers.Contains(randModifier))
+            {
+                spawnChance = 1 - reducedAbilitySpawnChance;
+                
+                // Select each value from the modifierValuesCopy array along with its index
+                int maxIndex = randModifier.modifierValuesCopy
+                    // Create a new sequence of anonymous types that each contain a value from the array and its index
+                    .Select((value, index) => new {Value = value.value, Index = index})
+                    // Reduce this sequence to a single item, the one with the maximum value.
+                    //The lambda function (a, b) => (a.Value > b.Value) ? a : b is a comparison function.
+                    //It compares the Value property of a and b. If a.Value is greater than b.Value, it returns a; otherwise, it returns b.
+                    .Aggregate((a, b) => (a.Value > b.Value) ? a : b) 
+                    .Index; // Retrieve the index of this item
+
+                randModifier.modifierValuesCopy.RemoveAt(maxIndex);
+            }
 
             // Check if the modifier is unique and meets the spawn chance condition
             if (Random.value > spawnChance)
             {
                 uniqueModifiers.Add(randModifier);
+                
+                if (randModifier.isAbility)
+                {
+                    selectedAbilityModifiers.Add(randModifier);
+                }
+                
             }
         }
 

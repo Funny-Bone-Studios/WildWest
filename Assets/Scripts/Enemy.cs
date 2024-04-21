@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
@@ -95,24 +96,8 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
         }
-        
-        var normalDamage = amount;
-        var critDamage = MaxHealth;
-        
-        Debug.Log(col.name);
-        
-        if (col.gameObject.CompareTag("CritPoint") && !isDead)
-        {
-            health -= critDamage;
-            Debug.Log("Crit Hit!");
-            //Destroy(weaponRef);
-        }
-        
-        if (col.gameObject.CompareTag("Body") && !isDead)
-        {
-            health -= normalDamage;
-            //Destroy(weaponRef);
-        }
+
+        Health -= amount;
         
         
         if (health <= MaxHealth / 2 && health > 3)
@@ -125,8 +110,6 @@ public class Enemy : MonoBehaviour, IDamageable
             critLight.GetComponent<Light>().color = Color.red;
             sparks.SetActive(true);
         }
-        
-        //Destroy(weaponRef);
         
         if (health > 0) return;
         
@@ -164,6 +147,17 @@ public class Enemy : MonoBehaviour, IDamageable
         riggedRobot.SetActive(false);
         parentedRobot.SetActive(true);
         SpawnManager.Instance.RemainingEnemies--;
+    }
+    
+    
+    public void CallDeferred(IEnumerator caller)
+    {
+        StartCoroutine(caller);
+    }
+
+    public void CallDeferred(Action caller)
+    {
+        caller.Invoke();
     }
     
     #region AI

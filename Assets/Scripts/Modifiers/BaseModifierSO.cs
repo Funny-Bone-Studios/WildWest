@@ -29,10 +29,13 @@ public abstract class BaseModifierSO : ScriptableObject
     public string ModifierDescription;
     public Texture2D ModifierIcon;
     public ModifierValue[] modifierValues;
+    public List<ModifierValue> modifierValuesCopy => modifierValues.ToList();
+    public virtual object CurrentValue { get; set; }
     [HideInInspector] public String modifierValueString;
     [HideInInspector] public bool isRare;
     [Range(0, 1)]
     public float spawnChance;
+    public bool isAbility;
     
     
     public virtual void OnImpact(ModifierData data)
@@ -62,7 +65,7 @@ public abstract class BaseModifierSO : ScriptableObject
         while (valueToReturn == 0)
         {
             // Create a copy of the modifierValues array
-            ModifierValue[] shuffledModifierValues = (ModifierValue[])modifierValues.Clone();
+            ModifierValue[] shuffledModifierValues = modifierValuesCopy.ToArray();
 
             // Shuffle the copied array
             var randomGenerator = new System.Random();

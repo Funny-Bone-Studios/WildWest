@@ -540,6 +540,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7438924433077252639}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7243087062721431063, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8682025709747019381}
     - targetCorrespondingSourceObject: {fileID: 5974184778766605722, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3582525767243808089}
@@ -549,6 +552,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8672492521887807611, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 201484869592438345}
+    - targetCorrespondingSourceObject: {fileID: 8672492521887807611, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7293435871979213884}
     - targetCorrespondingSourceObject: {fileID: 5740180941860004235, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 539391737406977826}
@@ -567,6 +573,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3759402031919913320, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1494531934018456562}
+    - targetCorrespondingSourceObject: {fileID: 3759402031919913320, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5325874903367258211}
     - targetCorrespondingSourceObject: {fileID: 8198285485034246860, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5383294528028001231}
@@ -980,6 +989,29 @@ CapsuleCollider:
   m_Height: 94.703125
   m_Direction: 1
   m_Center: {x: 0.000030517578, y: 3.5529175, z: 55.612823}
+--- !u!1 &2676177390272114244 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7243087062721431063, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
+  m_PrefabInstance: {fileID: 4730798752684894291}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8682025709747019381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2676177390272114244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 0, b: 0, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &3135216451925591627 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7648707176048406040, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
@@ -1189,6 +1221,24 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &7293435871979213884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4178722087927435304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!4 &5315799069335373470 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 604238196879044301, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}
@@ -1390,6 +1440,24 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &5325874903367258211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8469925493294182715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &8832393121800976763 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4266556847951450408, guid: 8c253f678983d4747babdbc95fb1bfaf, type: 3}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c3e00aacfbc7bd4796558dffc10541b, type: 3}
+  m_Name: ChillingBulletModifier
+  m_EditorClassIdentifier: 
+  ModifierName: Chill Bullets
+  ModifierDescription: Slows enemies down when shot for <value> seconds. Does not
+    stack
+  ModifierIcon: {fileID: 2800000, guid: 823c5f3730d770143b28f31215064b77, type: 3}
+  modifierValues:
+  - value: 2
+    spawnChance: 0.8
+  - value: 3
+    spawnChance: 0.2
+  modifierValueString: 2
+  isRare: 0
+  spawnChance: 0.3
+  isAbility: 1
+  initialWalkAnimationSpeed: 1.5
+  initialAttackAnimationSpeed: 2
+  chillSpeed: 0.3
+  chillAnimationSpeed: 0.3

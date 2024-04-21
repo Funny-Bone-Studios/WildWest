@@ -859,7 +859,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5226923383398643739, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: <MaxHealth>k__BackingField
-      value: 10
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5410589368187107225, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_SortAtRoot
@@ -1195,10 +1195,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
-    - target: {fileID: 3410727059934090200, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
-      propertyPath: gameMusic
-      value: 
-      objectReference: {fileID: 8300000, guid: ec856322e260406489f5aa360da4ee8f, type: 3}
     - target: {fileID: 5478681215503717357, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1691,6 +1687,14 @@ PrefabInstance:
     - target: {fileID: 2989358278006177801, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
       propertyPath: m_Name
       value: Box
+      objectReference: {fileID: 0}
+    - target: {fileID: 3538409456596514306, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
+      propertyPath: bakeKeys.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3538409456596514306, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
+      propertyPath: bakeValues.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6392831713456510197, guid: d784e01a4e76a55459c10e6432e895b6, type: 3}
       propertyPath: m_AnchorMax.y

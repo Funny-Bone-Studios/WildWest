@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -110,7 +111,6 @@ public class GameManager : MonoBehaviour
             {
                 handContactCount--;
                 gunList.Remove(Player.Instance.CurrentGun.prefab);
-                //Debug.Log(handContactCount);
                 if (!gunList.Contains(Player.Instance.CurrentGun.prefab) && !buttonPressed)
                 {
                     if (handContactCount == 0)

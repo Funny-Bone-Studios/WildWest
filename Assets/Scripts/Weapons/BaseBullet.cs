@@ -43,12 +43,13 @@ public abstract class BaseBullet : MonoBehaviour
     protected virtual void OnTriggerEnter(Collider collision)
     {
         HandleBulletCollision(collision);
+        Destroy(gameObject);
     }
     
 
     protected virtual void OnCollisionEnter(Collision collision)
     {
-        HandleBulletCollision(collision.collider);
+        Destroy(gameObject);
     }
     
     private void HandleBulletCollision(Collider collision)
