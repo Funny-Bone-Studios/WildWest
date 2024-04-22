@@ -477,7 +477,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &553030837
 Transform:
   m_ObjectHideFlags: 0
@@ -1325,34 +1325,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 75056897636526460, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_NavMeshData
-      value: 
-      objectReference: {fileID: 23800000, guid: bb35847b70daea34fb8c721a5e52a528, type: 2}
-    - target: {fileID: 1952351606585458660, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 3101933622970018640, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3370021614669879664, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5165166565031966689, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5263142385019293865, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5263142385019293865, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_TagString
-      value: Ground
-      objectReference: {fileID: 0}
     - target: {fileID: 5406439598741713065, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1397,18 +1369,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: WW_Level_FIX
       objectReference: {fileID: 0}
-    - target: {fileID: 6897911160600576204, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6998474232535482994, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8361316676183301215, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-    - {fileID: 9044887088349118778, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
