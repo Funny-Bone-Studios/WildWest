@@ -82,7 +82,11 @@ protected override void Awake()
 
     private void SetParentToWorld()
     {
-        StartCoroutine(SetParentToWorldCoroutine());
+        if (gameObject.activeSelf)
+        {
+            StartCoroutine(SetParentToWorldCoroutine());
+        }
+        
     }
     
     private void ToggleOutline(bool state)
