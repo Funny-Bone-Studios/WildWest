@@ -92,4 +92,10 @@ public class ThrowMelee : MonoBehaviour
             enemyInstance.ReceiveDamage(4, collision.collider, gameObject);
         }
     }
+    
+    public void Dropped()
+    {
+        if (!rb.isKinematic) return;
+        rb.isKinematic = false;
+    }
 }

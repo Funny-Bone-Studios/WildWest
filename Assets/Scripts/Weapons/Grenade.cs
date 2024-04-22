@@ -32,11 +32,13 @@ public class Grenade : MonoBehaviour
 
     public void Dropped()
     {
-        rb.isKinematic = false;
         if (startTimer)
         {
             GetComponent<XRGrabVelocityTracked>().EnableOutlineOnDrop = false;
         }
+        
+        if (!rb.isKinematic) return;
+        rb.isKinematic = false;
     }
 
     public void Tick()
