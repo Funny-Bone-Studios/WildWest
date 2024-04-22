@@ -27,75 +27,69 @@ public class HandManager : MonoBehaviour
 
     private void Awake()
     {
-        LSideTrigger.action.performed += OnButtonPressLeft;
-        RSideTrigger.action.performed += OnButtonPressRight;
+        LSideTrigger.action.performed += context => OnButtonPress(context, true);
+        RSideTrigger.action.performed += context => OnButtonPress(context, false);
+
+        LSideTrigger.action.canceled += context => OnButtonRelease(context, true);
+        RSideTrigger.action.canceled += context => OnButtonRelease(context, false);
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            Instance = this;
+        }
         
-        LSideTrigger.action.canceled += OnButtonReleaseLeft;
-        RSideTrigger.action.canceled += OnButtonReleaseRight;
-        
-        if (Instance != null && Instance != this) 
-        { 
-            Destroy(this); 
-        } 
-        else 
-        { 
-            Instance = this; 
-        } 
-        
-    }
-
-    private void OnButtonPressLeft(InputAction.CallbackContext context)
-    {
-        handClosedLeft = true;
-        canPunchLHand = true;
-        LHandAnimator.SetBool(IsGrabbed, true);
-    }
-
-    private void OnButtonReleaseLeft(InputAction.CallbackContext context)
-    {
-        handClosedLeft = false;
-        canPunchLHand = false;
-        LHandAnimator.SetBool(IsGrabbed, false);
-    }
-
-    private void OnButtonPressRight(InputAction.CallbackContext context)
-    {
-        handClosedRight = true;
-        canPunchRHand = true;
-        RHandAnimator.SetBool(IsGrabbed, true);
-    }
-
-    private void OnButtonReleaseRight(InputAction.CallbackContext context)
-    {
-        handClosedRight = false;
-        canPunchRHand = false;
-        RHandAnimator.SetBool(IsGrabbed, false);
-    }
-
-    public void CloseRight()
-    {
-        handClosedRight = true;
-        canPunchRHand = false;
-        RHandAnimator.SetBool(IsGrabbed, true);
-    }
-
-    public void CloseLeft()
-    {
-        handClosedLeft = true;
-        canPunchLHand = false;
-        LHandAnimator.SetBool(IsGrabbed, true);
     }
     
-    public void OpenRight()
+    private void OnButtonPress(InputAction.CallbackContext context, bool isLeft)
     {
-        handClosedRight = false;
-        RHandAnimator.SetBool(IsGrabbed, false);
+        if (isLeft)
+        {
+            handClosedLeft = true;
+            canPunchLHand = true;
+            LHandAnimator.SetBool(IsGrabbed, true);
+        }
+        else
+        {
+            handClosedRight = true;
+            canPunchRHand = true;
+            RHandAnimator.SetBool(IsGrabbed, true);
+        }
     }
 
-    public void OpenLeft()
+    private void OnButtonRelease(InputAction.CallbackContext context, bool isLeft)
     {
-        handClosedLeft = false;
-        LHandAnimator.SetBool(IsGrabbed, false);
+        if (isLeft)
+        {
+            handClosedLeft = false;
+            canPunchLHand = false;
+            LHandAnimator.SetBool(IsGrabbed, false);
+        }
+        else
+        {
+            handClosedRight = false;
+            canPunchRHand = false;
+            RHandAnimator.SetBool(IsGrabbed, false);
+        }
+    }
+    
+    public void SetHandState(bool isOpen, bool isLeft)
+    {
+        if (isLeft)
+        {
+            handClosedLeft = !isOpen;
+            canPunchLHand = !isOpen;
+            LHandAnimator.SetBool(IsGrabbed, !isOpen);
+        }
+        else
+        {
+            handClosedRight = !isOpen;
+            canPunchRHand = !isOpen;
+            RHandAnimator.SetBool(IsGrabbed, !isOpen);
+        }
     }
 
     private void OnEnable()

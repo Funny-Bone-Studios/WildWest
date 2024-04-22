@@ -9,7 +9,7 @@ public class HandController : MonoBehaviour
     private Vector3 handRotOpen;
     private string handType = "";
 
-    public void ControlHands()
+    public void ControlHands(bool closeHands)
     {
         foreach (Transform child in transform)
         {
@@ -19,37 +19,18 @@ public class HandController : MonoBehaviour
                 "[Left Controller] Dynamic Attach" => "left",
                 _ => handType
             };
-        }
 
-        CloseHands();
-    }
-    
-    
-    public void OpenHands()
-    {
-        switch (handType)
-        {
-            case "left":
-                HandManager.Instance.OpenLeft();
-                handType = "";
-                break;
-            case "right":
-                HandManager.Instance.OpenRight();
-                handType = "";
-                break;
-        }
-    }
+            switch (handType)
+            {
+                case "left":
+                    HandManager.Instance.SetHandState(!closeHands, true);
+                    break;
+                case "right":
+                    HandManager.Instance.SetHandState(!closeHands, false);
+                    break;
+            }
 
-    private void CloseHands()
-    {
-        switch (handType)
-        {
-            case "left":
-                HandManager.Instance.CloseLeft();
-                break;
-            case "right":
-                HandManager.Instance.CloseRight();
-                break;
+            handType = ""; // Reset handType for the next iteration
         }
     }
 }
