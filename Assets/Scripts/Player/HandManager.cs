@@ -46,6 +46,8 @@ public class HandManager : MonoBehaviour
     
     private void OnButtonPress(InputAction.CallbackContext context, bool isLeft)
     {
+        if (LHandAnimator == null || RHandAnimator == null) return;
+        
         if (isLeft)
         {
             handClosedLeft = true;
@@ -62,6 +64,8 @@ public class HandManager : MonoBehaviour
 
     private void OnButtonRelease(InputAction.CallbackContext context, bool isLeft)
     {
+        if (LHandAnimator == null || RHandAnimator == null) return;
+        
         if (isLeft)
         {
             handClosedLeft = false;
@@ -78,6 +82,8 @@ public class HandManager : MonoBehaviour
     
     public void SetHandState(bool isOpen, bool isLeft)
     {
+        if (LHandAnimator == null || RHandAnimator == null) return;
+        
         if (isLeft)
         {
             handClosedLeft = !isOpen;
