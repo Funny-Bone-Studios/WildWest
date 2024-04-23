@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour, IDamageable
@@ -24,6 +26,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private Animator anim;
     private BoxCollider rootRobotCollider;
     private Animator critLightAnim;
+    private Outline enemyOutline;
     
     [SerializeField] private int deathDelay;
     [SerializeField] private AudioClip enemyExplodeSound;
@@ -75,19 +78,33 @@ public class Enemy : MonoBehaviour, IDamageable
     private static readonly int PrimeAttack = Animator.StringToHash("PrimeAttack");
     private static readonly int Fire = Animator.StringToHash("Fire");
 
+
+    private void Awake()
+    {
+        GameEvents.OnEnemyOutlinesChanged?.AddListener(ToggleOutlines());
+    }
+
     private void Start()
     {
         navAgent = GetComponent<NavMeshAgent>();
+        enemyOutline = riggedRobot.transform.parent.GetComponent<Outline>();
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
         critLightAnim = critLight.GetComponent<Animator>();
         rootRobotCollider = GetComponent<BoxCollider>();
         Health = MaxHealth;
+
+        enemyOutline.enabled = Settings.Instance.enemyOutlines;
     }
 
     private void FixedUpdate()
     {
         UpdateState();
+    }
+    
+    private UnityAction<bool> ToggleOutlines()
+    {
+        return (outlineToggle) => enemyOutline.enabled = outlineToggle;
     }
     
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)

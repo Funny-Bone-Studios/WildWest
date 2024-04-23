@@ -41,7 +41,6 @@ public class HandManager : MonoBehaviour
         { 
             Instance = this; 
         } 
-        
     }
 
     private void OnButtonPressLeft(InputAction.CallbackContext context)
