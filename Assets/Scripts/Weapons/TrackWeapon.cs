@@ -71,11 +71,22 @@ protected override void Awake()
         
         GameEvents.OnPickupWeapon?.Invoke();
     }
+    
+    private IEnumerator SetParentToWorldCoroutine()
+    {
+        yield return null; // Wait for the next frame
+
+        transform.SetParent(null);
+        GameEvents.OnDroppedWeapon?.Invoke();
+    }
 
     private void SetParentToWorld()
     {
-        transform.SetParent(null);
-        GameEvents.OnDroppedWeapon?.Invoke();
+        if (gameObject.activeSelf)
+        {
+            StartCoroutine(SetParentToWorldCoroutine());
+        }
+        
     }
     
     private void ToggleOutline(bool state)

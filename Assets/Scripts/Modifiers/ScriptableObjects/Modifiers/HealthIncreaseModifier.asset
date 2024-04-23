@@ -15,7 +15,7 @@ MonoBehaviour:
   ModifierName: Health Increase
   ModifierDescription: Increases your max health by <value> and heals you to full
     health.
-  ModifierIcon: {fileID: 2800000, guid: 823c5f3730d770143b28f31215064b77, type: 3}
+  ModifierIcon: {fileID: 2800000, guid: 11a5fc40e058f2546a6b9d3c760eca4b, type: 3}
   modifierValues:
   - value: 2
     spawnChance: 0.8
@@ -24,3 +24,4 @@ MonoBehaviour:
   modifierValueString: 4
   isRare: 1
   spawnChance: 1
+  isAbility: 0
