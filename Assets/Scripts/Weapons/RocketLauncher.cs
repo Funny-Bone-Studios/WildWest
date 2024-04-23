@@ -13,8 +13,7 @@ public class RocketLauncher : BaseGunManager
     public override void Shoot()
     {
         if (!CanShoot || Reloading) return;
-
-        Debug.Log(CurrentAmmo);
+        
         if (CurrentAmmo <= 1)
         {
             FireBullets();
