@@ -1091,6 +1091,14 @@ PrefabInstance:
       propertyPath: MenuButton
       value: 
       objectReference: {fileID: 1892109486152902961, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+    - target: {fileID: 8415346154417987957, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: LeftControllerGameObject
+      value: 
+      objectReference: {fileID: 1026280792}
+    - target: {fileID: 8415346154417987957, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: RightControllerGameObject
+      value: 
+      objectReference: {fileID: 1026280793}
     - target: {fileID: 8441733277327374453, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1572,6 +1580,10 @@ PrefabInstance:
     - target: {fileID: 6369892170809567846, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_Name
       value: WW_Level_FIX
+      objectReference: {fileID: 0}
+    - target: {fileID: 6369892170809567846, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6897911160600576204, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_IsActive

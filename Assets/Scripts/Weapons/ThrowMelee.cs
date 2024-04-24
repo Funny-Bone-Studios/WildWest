@@ -11,79 +11,95 @@ public class ThrowMelee : MonoBehaviour
     [SerializeField] private float velocityThrowCap;
     [SerializeField] private float velocityMeleeCap;
     [SerializeField] private AudioClip swingSound;
+    
     private Rigidbody rb;
-    private Vector3 velocityThrowCapVector;
-    private Vector3 velocityMeleeCapVector;
-    private GameObject[] hands;
-    private GameObject lHand;
-    private GameObject rHand;
-    private XRBaseController xrbcL;
-    private XRBaseController xrbcR;
-
+    private XRBaseInteractor currentInteractor;
+    private XRGrabInteractable grabInteractable;
+    private bool isThrown = false;
+    
     // VR Controller Haptics
+    [Header("Haptics Settings")]
     [Range(0, 1)]
     public float intensity;
     public float duration;
 
+    
+    
     private void Start()
     {
-        velocityThrowCapVector = new Vector3(velocityThrowCap, velocityThrowCap, velocityThrowCap);
-        velocityMeleeCapVector = new Vector3(velocityMeleeCap, velocityMeleeCap, velocityMeleeCap);
+
         rb = GetComponent<Rigidbody>();
-        hands = Player.Instance.GetHands();
-        lHand = hands[0];
-        rHand = hands[1];
-        xrbcL = lHand.GetComponent<XRBaseController>();
-        xrbcR = rHand.GetComponent<XRBaseController>();
+
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable.selectEntered.AddListener(OnSelectEntered);
+        grabInteractable.selectExited.AddListener(OnSelectExited);
+    }
+
+    private void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        isThrown = false;
+        currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
+    }
+    
+    private void OnSelectExited(SelectExitEventArgs args)
+    {
+        isThrown = true;
+        StartCoroutine(ResetIsThrown());
+        StartCoroutine(ResetCurrentInteractor());
+    }
+
+    private IEnumerator ResetIsThrown()
+    {
+        yield return new WaitForSeconds(3f);
+        isThrown = false;
     }
 
     private void FixedUpdate()
     {
+        if (!isThrown) return;
+
         if (rb.angularVelocity.magnitude >= velocityMeleeCap)
         {
             AudioManager.Instance.PlaySFX(swingSound, transform, 0.5f);
         }
     }
 
-    private void ControlHaptics()
+    private void TriggerHaptic()
     {
-        foreach (Transform child in transform)
+        if (currentInteractor != null)
         {
-            switch (child.name)
+            var controller = currentInteractor.GetComponent<XRBaseController>();
+            if (controller != null)
             {
-                case "[Right Controller] Dynamic Attach":
-                    TriggerHaptic(xrbcR);
-                    break;
-                case "[Left Controller] Dynamic Attach":
-                    TriggerHaptic(xrbcL);
-                    break;
+                controller.SendHapticImpulse(intensity, duration);
             }
         }
     }
 
-    private void TriggerHaptic(XRBaseController controller)
-    {
-        controller.SendHapticImpulse(intensity, duration);
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
+        if (!isThrown) return;
         if (!collision.gameObject.CompareTag("Body")) return;
-
-        if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
+        
+        if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
         {
-            Kill();
+            TriggerHaptic();
+            Damage();
         }
-        else if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
+        else if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
         {
-            Kill();
+            TriggerHaptic();
+            Damage();
+        }
+        else
+        {
+            isThrown = false;
         }
 
         return;
 
-        void Kill()
+        void Damage()
         {
-            ControlHaptics();
             var enemyScript = collision.gameObject.GetComponent<Enemy>();
             if (enemyScript == null) return;
             
@@ -97,5 +113,11 @@ public class ThrowMelee : MonoBehaviour
     {
         if (!rb.isKinematic) return;
         rb.isKinematic = false;
+    }
+
+    private IEnumerator ResetCurrentInteractor()
+    {
+        yield return new WaitForSeconds(2f);
+        //currentInteractor = null;
     }
 }

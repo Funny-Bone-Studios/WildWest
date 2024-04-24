@@ -28,7 +28,6 @@ public class Enemy : MonoBehaviour, IDamageable
     private Animator critLightAnim;
     private Outline enemyOutline;
     
-    [SerializeField] private int deathDelay;
     [SerializeField] private AudioClip enemyExplodeSound;
     [SerializeField] private AudioClip enemyFallApartSound;
     [SerializeField] private EnemyGun gun;
@@ -37,6 +36,13 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private GameObject parentedRobot;
     [SerializeField] private GameObject critLight;
     [SerializeField] private GameObject sparks;
+
+    [SerializeField] private GameObject enemyGun;
+    [Range(0f, 1f)] public float enemyGunSpawnChance;
+    
+    [SerializeField] private GameObject enemyHead;
+    [Range(0f, 1f)] public float enemyHeadSpawnChance;
+    
     
     //AI Vars
     [Header("AI Settings")]
@@ -143,6 +149,19 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void Death()
     {
+        
+        var gunSpawnChance = 1 - enemyGunSpawnChance;
+        var headSpawnChance = 1 - enemyHeadSpawnChance;
+        
+        if (Random.value > gunSpawnChance)
+        {
+            enemyGun.GetComponent<EnemyRayGun>().enabled = true;
+        }
+        
+        if (Random.value > headSpawnChance)
+        {
+            enemyHead.GetComponent<Grenade>().enabled = true;
+        }
         
         foreach (Transform child in riggedRobot.transform)
         {

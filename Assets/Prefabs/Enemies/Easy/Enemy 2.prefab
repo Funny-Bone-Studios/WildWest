@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &829062323817246742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3751054437577336292}
+  m_Layer: 7
+  m_Name: BulletShootPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3751054437577336292
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829062323817246742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -9.8, z: 229.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 138717166737484559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1409517691186186590
 GameObject:
   m_ObjectHideFlags: 0
@@ -501,6 +532,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3019493018960034590}
     m_Modifications:
+    - target: {fileID: 638245684041741020, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 665030435488251109, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1462551950865522482, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -541,9 +580,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2048510569526472157, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 2473161135670772602, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_Name
       value: Blue_Robot_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920998579161484205, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876024186748888819, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 4238918135855623859, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_Layer
@@ -552,6 +603,14 @@ PrefabInstance:
     - target: {fileID: 4238918135855623859, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_TagString
       value: Weapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 4708097280930813520, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5142684188562107102, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5145694637622845286, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_IsActive
@@ -561,6 +620,38 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5455136336689826325, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5745826634560120418, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6063257682402962158, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6254568115425147745, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7267146279435491779, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7766231416455465107, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7815004417797671221, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7969026244367256875, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 8549340969983528864, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -568,6 +659,10 @@ PrefabInstance:
     - target: {fileID: 8549340969983528864, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       propertyPath: m_TagString
       value: Weapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 9167521903376622871, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 885499594328794139, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
@@ -579,6 +674,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 476557886225897750, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7667200516853538554}
+    - targetCorrespondingSourceObject: {fileID: 6256843974575079750, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3751054437577336292}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2473161135670772602, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       insertIndex: -1
@@ -616,6 +714,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4238918135855623859, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1880013332343372594}
+    - targetCorrespondingSourceObject: {fileID: 4238918135855623859, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1848969120585115286}
+    - targetCorrespondingSourceObject: {fileID: 4238918135855623859, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1725347232807734743}
     - targetCorrespondingSourceObject: {fileID: 9167521903376622871, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8385115517652540838}
@@ -644,6 +748,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 621712678446796128}
   m_SourcePrefab: {fileID: 100100000, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+--- !u!4 &138717166737484559 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6256843974575079750, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+  m_PrefabInstance: {fileID: 6284796330551650889}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &224353467349385383 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6063257682402962158, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
@@ -1276,6 +1385,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 665030435488251109, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
   m_PrefabInstance: {fileID: 6284796330551650889}
   m_PrefabAsset: {fileID: 0}
+--- !u!54 &7050667835844227630 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 3954466122181498983, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
+  m_PrefabInstance: {fileID: 6284796330551650889}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7129888157294185658 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3876024186748888819, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}
@@ -1377,7 +1491,19 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1725347232807734743}
+        m_TargetAssemblyTypeName: EnemyRayGun, Assembly-CSharp
+        m_MethodName: Shoot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
       m_Calls: []
@@ -1475,6 +1601,62 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!136 &1848969120585115286
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7920632602956334330}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 49.19
+  m_Height: 452.4
+  m_Direction: 2
+  m_Center: {x: 0, y: -23.8, z: 28.5}
+--- !u!114 &1725347232807734743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7920632602956334330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82099713f1a91e4aa27ce55a2c6b176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 1190613028808608853, guid: 476cbb221f617e94abeb261688dd7114, type: 3}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  <Damage>k__BackingField: 3
+  <MaxAmmo>k__BackingField: 20
+  <CurrentAmmo>k__BackingField: 0
+  <BulletSpeed>k__BackingField: 50
+  <FireRate>k__BackingField: 0.3
+  <BulletDestroyTime>k__BackingField: 0.6
+  <BulletShootPos>k__BackingField:
+  - {fileID: 829062323817246742}
+  isPlayerGun: 0
+  reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
+  gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
+  gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
+  prefab: {fileID: 7920632602956334330}
+  bc: {fileID: 0}
+  boxColliderSize: {x: 0, y: 0, z: 0}
+  boxColliderCenter: {x: 0, y: 0, z: 0}
+  rb: {fileID: 7050667835844227630}
 --- !u!1 &8460709015951829299 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2473161135670772602, guid: 54d022a3ece2b37458d118dbc07712ee, type: 3}

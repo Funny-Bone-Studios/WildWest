@@ -187,7 +187,6 @@ MonoBehaviour:
   isDead: 0
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
-  deathDelay: 4
   enemyExplodeSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
   enemyFallApartSound: {fileID: 8300000, guid: 8ca0a96870385814ea782d6368e00277, type: 3}
   gun: {fileID: 8061659058194598298}
@@ -196,6 +195,10 @@ MonoBehaviour:
   parentedRobot: {fileID: 9013555271624915533}
   critLight: {fileID: 2158901038666005177}
   sparks: {fileID: 9136776920218763177}
+  enemyGun: {fileID: 1033943005298008099}
+  enemyGunSpawnChance: 0.5
+  enemyHead: {fileID: 4769233296903422256}
+  enemyHeadSpawnChance: 0.3
   wanderRadius: 2
   wanderWaitTime: 5
   chaseRange: 79
@@ -892,6 +895,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6535827253338481724}
+    - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4861121880143458044}
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: 7
       addedObject: {fileID: 4384955595037524873}
@@ -928,8 +934,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canThrow: 1
-  canMelee: 1
-  velocityThrowCap: 15
+  canMelee: 0
+  velocityThrowCap: 1
   velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
   intensity: 0.784
@@ -941,7 +947,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1033943005298008099}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d82099713f1a91e4aa27ce55a2c6b176, type: 3}
   m_Name: 
@@ -955,11 +961,12 @@ MonoBehaviour:
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
   <BulletShootPos>k__BackingField:
-  - {fileID: 1033943005298008099}
+  - {fileID: 5653431271386187825}
   isPlayerGun: 0
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
+  recoilForce: 1
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 1033943005298008099}
@@ -967,6 +974,8 @@ MonoBehaviour:
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 954735944003880098}
+  intensity: 0
+  duration: 0
 --- !u!1 &1254071260824380783 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5052485399136420589, guid: e3910869363befc42bb6b05b913c6893, type: 3}
@@ -1144,7 +1153,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4769233296903422256}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 
@@ -1154,6 +1163,25 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 3350710505463647487}
   tickTime: 3
+--- !u!114 &4861121880143458044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4769233296903422256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3686f858ca06ec746972b4b2e28d9796, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canThrow: 1
+  canMelee: 0
+  velocityThrowCap: 1
+  velocityMeleeCap: 3
+  swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
+  intensity: 0.784
+  duration: 0.3
 --- !u!4 &5360753919415388760 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2097668971642809818, guid: e3910869363befc42bb6b05b913c6893, type: 3}
