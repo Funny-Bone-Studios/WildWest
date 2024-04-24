@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public struct CumulativeWeaponEffects
 {
@@ -10,6 +11,7 @@ public struct CumulativeWeaponEffects
     public int MaxAmmo;
     public float BulletSpeed;
     public float FireRate;
+    public float Range;
     public List<BaseModifierSO> WeaponModifiers;
 }
 
@@ -32,11 +34,15 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public float FireRate { get; set; }
 
     [field: SerializeField] public float BulletDestroyTime { get; set; }
+    
+    [field: SerializeField] public float Range { get; set; }
+    
     [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
     [SerializeField] private bool isPlayerGun;
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
+    [SerializeField] protected float recoilForce = 1f;
 
     public static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
@@ -48,6 +54,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
+    public bool isOnBackpack;
 
     public BoxCollider bc;
     public Vector3 boxColliderSize;
@@ -56,9 +63,24 @@ public abstract class BaseGunManager : MonoBehaviour
     public Rigidbody rb;
     private MeshRenderer meshRenderer;
     private bool firstGrab = true;
+    private Quaternion originalRotation;
+    private XRBaseInteractor currentInteractor;
+    private XRGrabInteractable grabInteractable;
+    private Coroutine hapticCoroutine;
+    
+    // VR Controller Haptics
+    [Header("Haptics Settings")]
+    [Range(0, 1)]
+    public float intensity;
+    public float duration;
 
     private void Start()
     {
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable.selectEntered.AddListener(OnSelectEntered);
+        grabInteractable.hoverEntered.AddListener(OnHoverEnter);
+        grabInteractable.hoverExited.AddListener(OnHoverExit);
+        
         bc = GetComponent<BoxCollider>();
         boxColliderSize = bc.size;
         boxColliderCenter = bc.center;
@@ -79,6 +101,16 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
     
+    private void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
+        
+        if (isOnBackpack)
+        {
+            isOnBackpack = false;
+        }
+    }
+    
     public virtual void Shoot()
     {
         if (!CanShoot || Reloading) return;
@@ -95,6 +127,8 @@ public abstract class BaseGunManager : MonoBehaviour
             CurrentAmmo--;
         }
         
+        TriggerHaptic();
+        ApplyRecoil();
         FireBullets();
             
         StartCoroutine(ControlFireRate());
@@ -115,6 +149,34 @@ public abstract class BaseGunManager : MonoBehaviour
             bulletRef.weaponModifiers = WeaponModifiers;
         }
     }
+    
+    private void ApplyRecoil()
+    {
+        var gunModel = transform.GetChild(0);
+        
+        originalRotation = gunModel.localRotation;
+        
+        gunModel.Rotate(0, -recoilForce, 0);
+        
+        StartCoroutine(ResetRecoil(gunModel));
+    }
+
+    private IEnumerator ResetRecoil(Transform gunModel)
+    {
+        float timeElapsed = 0;
+        float duration = 0.5f;
+
+        while (timeElapsed < duration)
+        {
+            gunModel.localRotation = Quaternion.Lerp(gunModel.localRotation, originalRotation, timeElapsed / duration);
+
+            timeElapsed += Time.deltaTime;
+
+            yield return null;
+        }
+        
+        gunModel.localRotation = originalRotation;
+    }
 
     private void StartReloading()
     {
@@ -134,6 +196,42 @@ public abstract class BaseGunManager : MonoBehaviour
             materialArray[i] = material;
         }
         meshRenderer.materials = materialArray;
+    }
+    
+    private void TriggerHaptic()
+    {
+        if (currentInteractor == null) return;
+        var controller = currentInteractor.GetComponent<XRBaseController>();
+        if (controller != null)
+        {
+            controller.SendHapticImpulse(intensity, duration);
+        }
+    }
+    
+    private void OnHoverEnter(HoverEnterEventArgs args)
+    {
+        if (!isOnBackpack) return;
+        currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
+        hapticCoroutine = StartCoroutine(HapticLoop(args));
+    }
+    
+    private void OnHoverExit(HoverExitEventArgs args)
+    {
+        currentInteractor = null;
+        if (hapticCoroutine == null) return;
+        StopCoroutine(hapticCoroutine);
+        hapticCoroutine = null;
+    }
+    
+    private IEnumerator HapticLoop(HoverEnterEventArgs args)
+    {
+        while (true)
+        {
+            currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
+            var controller = currentInteractor.GetComponent<XRBaseController>();
+            controller.SendHapticImpulse(0.6f, 0.4f);
+            yield return new WaitForSeconds(0.7f);
+        }
     }
 
     protected IEnumerator DestroyGun()
@@ -226,6 +324,7 @@ private void SetWeaponStats()
         MaxAmmo = _cumulativeWeaponEffects.MaxAmmo;
         BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
         FireRate = _cumulativeWeaponEffects.FireRate;
+        Range = _cumulativeWeaponEffects.Range;
         WeaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
     }
 
@@ -235,6 +334,7 @@ private void SetWeaponStats()
         _cumulativeWeaponEffects.MaxAmmo = MaxAmmo;
         _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
         _cumulativeWeaponEffects.FireRate = FireRate;
+        _cumulativeWeaponEffects.Range = Range;
         _cumulativeWeaponEffects.WeaponModifiers = WeaponModifiers;
     }
     

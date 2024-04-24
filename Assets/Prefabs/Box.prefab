@@ -18083,6 +18083,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GrabModeButton
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a370cfa50c9fb3a4d82584fce9452868, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2091456319672160606, guid: a370cfa50c9fb3a4d82584fce9452868, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -18226,6 +18230,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8091602515263709809}
     m_Modifications:
+    - target: {fileID: 3673815082804293450, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
+      propertyPath: isOnBackpack
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6550105833420904608, guid: 6de943770f7f108478d91a9761f8ece0, type: 3}
       propertyPath: m_Name
       value: AK-47
@@ -18331,6 +18339,10 @@ PrefabInstance:
     - target: {fileID: 7477329025961150575, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
       propertyPath: m_Name
       value: Pistol
+      objectReference: {fileID: 0}
+    - target: {fileID: 7932503146257379641, guid: 605033c30f38bcd4a9dd373832465ec9, type: 3}
+      propertyPath: isOnBackpack
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18597,6 +18609,10 @@ PrefabInstance:
     - target: {fileID: 4772438311916356066, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
       propertyPath: m_Name
       value: MP7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8508396275063103761, guid: c475dddcff4b8ad4783594788a97343c, type: 3}
+      propertyPath: isOnBackpack
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19326,6 +19342,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shotgun
       objectReference: {fileID: 0}
+    - target: {fileID: 6696175712849670685, guid: a778e4092bfce6f48abb3bcaa20249ea, type: 3}
+      propertyPath: isOnBackpack
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19680,6 +19700,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8091602515263709809}
     m_Modifications:
+    - target: {fileID: 109659026218984066, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
+      propertyPath: isOnBackpack
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 296440767004159540, guid: dc2bcc847a80df14bb0f8db515b04a14, type: 3}
       propertyPath: m_Name
       value: Hunting Rifle

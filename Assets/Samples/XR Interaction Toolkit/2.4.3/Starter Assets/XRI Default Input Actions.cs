@@ -680,6 +680,15 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""initialStateCheck"": true
                 },
                 {
+                    ""name"": ""Menu"",
+                    ""type"": ""Button"",
+                    ""id"": ""c2885914-f64d-47e5-bc8d-fd7704e88817"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""UI Press"",
                     ""type"": ""Button"",
                     ""id"": ""7e1eced7-c774-4fe5-be8f-d8711f646d9e"",
@@ -866,6 +875,17 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": ""Generic XR Controller"",
                     ""action"": ""UI Scroll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""485d6240-c0a4-43a9-8fae-80567bc47baa"",
+                    ""path"": ""<XRController>{LeftHand}/primaryButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Generic XR Controller"",
+                    ""action"": ""Menu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -2345,6 +2365,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRILeftHandInteraction_SelectValue = m_XRILeftHandInteraction.FindAction("Select Value", throwIfNotFound: true);
         m_XRILeftHandInteraction_Activate = m_XRILeftHandInteraction.FindAction("Activate", throwIfNotFound: true);
         m_XRILeftHandInteraction_ActivateValue = m_XRILeftHandInteraction.FindAction("Activate Value", throwIfNotFound: true);
+        m_XRILeftHandInteraction_Menu = m_XRILeftHandInteraction.FindAction("Menu", throwIfNotFound: true);
         m_XRILeftHandInteraction_UIPress = m_XRILeftHandInteraction.FindAction("UI Press", throwIfNotFound: true);
         m_XRILeftHandInteraction_UIPressValue = m_XRILeftHandInteraction.FindAction("UI Press Value", throwIfNotFound: true);
         m_XRILeftHandInteraction_UIScroll = m_XRILeftHandInteraction.FindAction("UI Scroll", throwIfNotFound: true);
@@ -2702,6 +2723,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_XRILeftHandInteraction_SelectValue;
     private readonly InputAction m_XRILeftHandInteraction_Activate;
     private readonly InputAction m_XRILeftHandInteraction_ActivateValue;
+    private readonly InputAction m_XRILeftHandInteraction_Menu;
     private readonly InputAction m_XRILeftHandInteraction_UIPress;
     private readonly InputAction m_XRILeftHandInteraction_UIPressValue;
     private readonly InputAction m_XRILeftHandInteraction_UIScroll;
@@ -2715,6 +2737,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         public InputAction @SelectValue => m_Wrapper.m_XRILeftHandInteraction_SelectValue;
         public InputAction @Activate => m_Wrapper.m_XRILeftHandInteraction_Activate;
         public InputAction @ActivateValue => m_Wrapper.m_XRILeftHandInteraction_ActivateValue;
+        public InputAction @Menu => m_Wrapper.m_XRILeftHandInteraction_Menu;
         public InputAction @UIPress => m_Wrapper.m_XRILeftHandInteraction_UIPress;
         public InputAction @UIPressValue => m_Wrapper.m_XRILeftHandInteraction_UIPressValue;
         public InputAction @UIScroll => m_Wrapper.m_XRILeftHandInteraction_UIScroll;
@@ -2741,6 +2764,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @ActivateValue.started += instance.OnActivateValue;
             @ActivateValue.performed += instance.OnActivateValue;
             @ActivateValue.canceled += instance.OnActivateValue;
+            @Menu.started += instance.OnMenu;
+            @Menu.performed += instance.OnMenu;
+            @Menu.canceled += instance.OnMenu;
             @UIPress.started += instance.OnUIPress;
             @UIPress.performed += instance.OnUIPress;
             @UIPress.canceled += instance.OnUIPress;
@@ -2772,6 +2798,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @ActivateValue.started -= instance.OnActivateValue;
             @ActivateValue.performed -= instance.OnActivateValue;
             @ActivateValue.canceled -= instance.OnActivateValue;
+            @Menu.started -= instance.OnMenu;
+            @Menu.performed -= instance.OnMenu;
+            @Menu.canceled -= instance.OnMenu;
             @UIPress.started -= instance.OnUIPress;
             @UIPress.performed -= instance.OnUIPress;
             @UIPress.canceled -= instance.OnUIPress;
@@ -3488,6 +3517,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         void OnSelectValue(InputAction.CallbackContext context);
         void OnActivate(InputAction.CallbackContext context);
         void OnActivateValue(InputAction.CallbackContext context);
+        void OnMenu(InputAction.CallbackContext context);
         void OnUIPress(InputAction.CallbackContext context);
         void OnUIPressValue(InputAction.CallbackContext context);
         void OnUIScroll(InputAction.CallbackContext context);

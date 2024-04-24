@@ -343,6 +343,7 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 40
   <FireRate>k__BackingField: 0.8
   <BulletDestroyTime>k__BackingField: 0.3
+  <Range>k__BackingField: 8
   <BulletShootPos>k__BackingField:
   - {fileID: 7509991087779944665}
   - {fileID: 4495710418971343083}
@@ -353,13 +354,17 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
+  recoilForce: 1
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 5930732055827096432}
+  isOnBackpack: 1
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 2589443778305557023}
+  intensity: 0
+  duration: 0
   <spreadRate>k__BackingField: 2.3
 --- !u!114 &1450383125007884282
 MonoBehaviour:
