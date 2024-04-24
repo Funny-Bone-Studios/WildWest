@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour, IDamageable
@@ -24,8 +26,8 @@ public class Enemy : MonoBehaviour, IDamageable
     private Animator anim;
     private BoxCollider rootRobotCollider;
     private Animator critLightAnim;
+    private Outline enemyOutline;
     
-    [SerializeField] private int deathDelay;
     [SerializeField] private AudioClip enemyExplodeSound;
     [SerializeField] private AudioClip enemyFallApartSound;
     [SerializeField] private EnemyGun gun;
@@ -34,6 +36,13 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private GameObject parentedRobot;
     [SerializeField] private GameObject critLight;
     [SerializeField] private GameObject sparks;
+
+    [SerializeField] private GameObject enemyGun;
+    [Range(0f, 1f)] public float enemyGunSpawnChance;
+    
+    [SerializeField] private GameObject enemyHead;
+    [Range(0f, 1f)] public float enemyHeadSpawnChance;
+    
     
     //AI Vars
     [Header("AI Settings")]
@@ -75,19 +84,33 @@ public class Enemy : MonoBehaviour, IDamageable
     private static readonly int PrimeAttack = Animator.StringToHash("PrimeAttack");
     private static readonly int Fire = Animator.StringToHash("Fire");
 
+
+    private void Awake()
+    {
+        GameEvents.OnEnemyOutlinesChanged?.AddListener(ToggleOutlines());
+    }
+
     private void Start()
     {
         navAgent = GetComponent<NavMeshAgent>();
+        enemyOutline = riggedRobot.transform.parent.GetComponent<Outline>();
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
         critLightAnim = critLight.GetComponent<Animator>();
         rootRobotCollider = GetComponent<BoxCollider>();
         Health = MaxHealth;
+
+        enemyOutline.enabled = Settings.Instance.enemyOutlines;
     }
 
     private void FixedUpdate()
     {
         UpdateState();
+    }
+    
+    private UnityAction<bool> ToggleOutlines()
+    {
+        return (outlineToggle) => enemyOutline.enabled = outlineToggle;
     }
     
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
@@ -126,6 +149,19 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void Death()
     {
+        
+        var gunSpawnChance = 1 - enemyGunSpawnChance;
+        var headSpawnChance = 1 - enemyHeadSpawnChance;
+        
+        if (Random.value > gunSpawnChance)
+        {
+            enemyGun.GetComponent<EnemyRayGun>().enabled = true;
+        }
+        
+        if (Random.value > headSpawnChance)
+        {
+            enemyHead.GetComponent<Grenade>().enabled = true;
+        }
         
         foreach (Transform child in riggedRobot.transform)
         {

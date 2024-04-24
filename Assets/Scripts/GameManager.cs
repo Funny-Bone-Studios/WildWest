@@ -187,6 +187,7 @@ public class GameManager : MonoBehaviour
             parent = backpackTransform
         };
         SetPosition(positionData);
+        Player.Instance.CurrentGun.isOnBackpack = true;
     }
     
     private void OnDestroy()
