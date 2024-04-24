@@ -26,6 +26,8 @@ public class ExplosionLaunch : MonoBehaviour
             damageable.ReceiveDamage(damageable.MaxHealth, hit.collider);
             
         }
+        
+        if (collision.GetComponent<Rigidbody>() == null) return;
         collision.GetComponent<Rigidbody>().AddExplosionForce(10f, transform.position, 5, 0.3f, ForceMode.Impulse);
     }
 
