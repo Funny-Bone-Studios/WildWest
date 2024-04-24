@@ -317,7 +317,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.6
+      value: 0.2
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -906,6 +906,7 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
+  <Range>k__BackingField: 50
   <BulletShootPos>k__BackingField:
   - {fileID: 1033943005298008099}
   isPlayerGun: 0

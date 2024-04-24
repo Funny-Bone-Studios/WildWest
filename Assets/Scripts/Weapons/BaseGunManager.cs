@@ -10,6 +10,7 @@ public struct CumulativeWeaponEffects
     public int MaxAmmo;
     public float BulletSpeed;
     public float FireRate;
+    public float Range;
     public List<BaseModifierSO> WeaponModifiers;
 }
 
@@ -32,6 +33,9 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public float FireRate { get; set; }
 
     [field: SerializeField] public float BulletDestroyTime { get; set; }
+    
+    [field: SerializeField] public float Range { get; set; }
+    
     [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
     [SerializeField] private bool isPlayerGun;
     [SerializeField] protected AudioClip reloadingSound;
@@ -226,6 +230,7 @@ private void SetWeaponStats()
         MaxAmmo = _cumulativeWeaponEffects.MaxAmmo;
         BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
         FireRate = _cumulativeWeaponEffects.FireRate;
+        Range = _cumulativeWeaponEffects.Range;
         WeaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
     }
 
@@ -235,6 +240,7 @@ private void SetWeaponStats()
         _cumulativeWeaponEffects.MaxAmmo = MaxAmmo;
         _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
         _cumulativeWeaponEffects.FireRate = FireRate;
+        _cumulativeWeaponEffects.Range = Range;
         _cumulativeWeaponEffects.WeaponModifiers = WeaponModifiers;
     }
     
