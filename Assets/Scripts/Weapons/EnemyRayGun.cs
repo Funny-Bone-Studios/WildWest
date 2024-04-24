@@ -10,6 +10,7 @@ public class EnemyRayGun : BaseGunManager
 
         if (CurrentAmmo <= 1)
         {
+            Debug.Log("EnemyRayGun Shoot method called. Range: " + Range);
             FireBullets();
             Reload();
             return;

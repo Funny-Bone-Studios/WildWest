@@ -196,7 +196,7 @@ MonoBehaviour:
   critLight: {fileID: 2158901038666005177}
   sparks: {fileID: 9136776920218763177}
   enemyGun: {fileID: 1033943005298008099}
-  enemyGunSpawnChance: 0.5
+  enemyGunSpawnChance: 1
   enemyHead: {fileID: 4769233296903422256}
   enemyHeadSpawnChance: 0.3
   wanderRadius: 2
@@ -960,7 +960,7 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
-  <Range>k__BackingField: 50
+  <Range>k__BackingField: 250
   <BulletShootPos>k__BackingField:
   - {fileID: 5653431271386187825}
   isPlayerGun: 0
@@ -971,6 +971,7 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 1033943005298008099}
+  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
