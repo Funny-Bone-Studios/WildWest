@@ -38,6 +38,7 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
+    [SerializeField] protected float recoilForce = 1f;
 
     public static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
@@ -96,11 +97,6 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
     
-    private void Update()
-    {
-
-    }
-    
     private void OnSelectEntered(SelectEnterEventArgs args)
     {
         currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
@@ -127,8 +123,8 @@ public abstract class BaseGunManager : MonoBehaviour
             CurrentAmmo--;
         }
         
-        Debug.Log("BaseGunManager FireBullets method called. Range: " + Range);
         TriggerHaptic();
+        ApplyRecoil();
         FireBullets();
             
         StartCoroutine(ControlFireRate());
@@ -148,6 +144,34 @@ public abstract class BaseGunManager : MonoBehaviour
             bulletRef.SetGun(this);
             bulletRef.weaponModifiers = WeaponModifiers;
         }
+    }
+    
+    private void ApplyRecoil()
+    {
+        var gunModel = transform.GetChild(0);
+        
+        originalRotation = gunModel.localRotation;
+        
+        gunModel.Rotate(0, -recoilForce, 0);
+        
+        StartCoroutine(ResetRecoil(gunModel));
+    }
+
+    private IEnumerator ResetRecoil(Transform gunModel)
+    {
+        float timeElapsed = 0;
+        float duration = 0.5f;
+
+        while (timeElapsed < duration)
+        {
+            gunModel.localRotation = Quaternion.Lerp(gunModel.localRotation, originalRotation, timeElapsed / duration);
+
+            timeElapsed += Time.deltaTime;
+
+            yield return null;
+        }
+        
+        gunModel.localRotation = originalRotation;
     }
 
     private void StartReloading()
