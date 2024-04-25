@@ -86,11 +86,8 @@ public class ParachuteGlide : MonoBehaviour
         spawnPoint = transform.position;
         StartCoroutine(IdleAfterLanding());
         Destroy(parachute);
-        
-        if (instantiatedFlare != null)
-        {
-            Destroy(instantiatedFlare);
-        }
+        StartCoroutine(CleanUpFlare());
+
     }
 
     private void FlyAway()
@@ -102,6 +99,15 @@ public class ParachuteGlide : MonoBehaviour
         animalAnim.SetBool( isFallingAnim, true);
         animalAnim.SetBool( isWalking, false);
         StartCoroutine(CleanUp());
+    }
+
+    private IEnumerator CleanUpFlare()
+    {
+        yield return new WaitForSeconds(10f);
+        if (instantiatedFlare != null)
+        {
+            Destroy(instantiatedFlare);
+        }
     }
 
     private IEnumerator CleanUp()
