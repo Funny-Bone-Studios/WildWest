@@ -254,7 +254,7 @@ MonoBehaviour:
   <Damage>k__BackingField: 3
   <MaxAmmo>k__BackingField: 3
   <CurrentAmmo>k__BackingField: 0
-  <BulletSpeed>k__BackingField: 30
+  <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.8
   <BulletDestroyTime>k__BackingField: 5
   <Range>k__BackingField: 40
@@ -267,7 +267,6 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 8832989229724382138}
-  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
