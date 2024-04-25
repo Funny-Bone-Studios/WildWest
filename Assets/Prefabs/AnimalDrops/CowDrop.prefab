@@ -146,6 +146,8 @@ MonoBehaviour:
   parachute: {fileID: 3702676751955925717}
   jetpack: {fileID: 5606646837349776972}
   fallSpeed: 3
+  flarePrefab: {fileID: 6167176249045259428, guid: af0e6e71ad180414b81e1473c0fc0725, type: 3}
+  smokePrefab: {fileID: 6156528959239571732, guid: 7c2f4d6a7f6efb64fb0d7b8ecab510bc, type: 3}
   wanderRadius: 14
   wanderWaitTime: 1
   edgeThreshold: 1.8

@@ -43,8 +43,19 @@ protected override void Awake()
 
     protected override void OnSelectExited(SelectExitEventArgs interactor)
     {
-        SetParentToWorld();
         base.OnSelectExited(interactor);
+        
+        if (interactorsSelecting.Count >= 1)
+        {
+            if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+            {
+                GameEvents.OnDroppedWeapon?.Invoke();
+            }
+            return;
+        }
+        
+        SetParentToWorld();
+        
         if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop) // Check if no other hand is holding the object
         {
             ToggleOutline(true);

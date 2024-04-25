@@ -14,6 +14,8 @@ public class ParachuteGlide : MonoBehaviour
     [SerializeField] private GameObject parachute;
     [SerializeField] private GameObject jetpack;
     [SerializeField] private float fallSpeed;
+    [SerializeField] private GameObject flarePrefab;
+    [SerializeField] private GameObject smokePrefab;
     
     [Header("AI Settings")]
     [SerializeField] private int wanderRadius;
@@ -31,6 +33,7 @@ public class ParachuteGlide : MonoBehaviour
     private bool isFalling = true;
     private bool isFlyingAway;
     private bool itemGrabbed;
+    private GameObject instantiatedFlare;
     private static readonly int isFallingAnim = Animator.StringToHash("isFalling");
     private static readonly int isWalking = Animator.StringToHash("isWalking");
 
@@ -41,6 +44,9 @@ public class ParachuteGlide : MonoBehaviour
 
     private void Start()
     {
+        Vector3 flarePosition = new Vector3(transform.position.x, 0, transform.position.z);
+        instantiatedFlare = Instantiate(flarePrefab, flarePosition, Quaternion.identity);
+        
         navAgent = GetComponent<NavMeshAgent>();
         
         if (animalRig == null) return;
@@ -80,6 +86,11 @@ public class ParachuteGlide : MonoBehaviour
         spawnPoint = transform.position;
         StartCoroutine(IdleAfterLanding());
         Destroy(parachute);
+        
+        if (instantiatedFlare != null)
+        {
+            Destroy(instantiatedFlare);
+        }
     }
 
     private void FlyAway()
@@ -96,6 +107,7 @@ public class ParachuteGlide : MonoBehaviour
     private IEnumerator CleanUp()
     {
         yield return new WaitForSeconds(10f);
+        Instantiate(smokePrefab, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 

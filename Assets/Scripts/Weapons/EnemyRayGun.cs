@@ -10,7 +10,7 @@ public class EnemyRayGun : BaseGunManager
 
         if (CurrentAmmo <= 1)
         {
-            Debug.Log("EnemyRayGun Shoot method called. Range: " + Range);
+            TriggerHaptic();
             FireBullets();
             Reload();
             return;
@@ -21,6 +21,7 @@ public class EnemyRayGun : BaseGunManager
             CurrentAmmo--;
         }
         
+        TriggerHaptic();
         FireBullets();
             
         StartCoroutine(ControlFireRate());
