@@ -85,7 +85,6 @@ public class AnimalDropManager : MonoBehaviour
 
     private void InstantiateItem(GameObject animalItemContainer)
     {
-        
         AnimalDrops[] itemsCopy = items;
 
         // Fisher-Yates shuffle algorithm
@@ -97,7 +96,7 @@ public class AnimalDropManager : MonoBehaviour
 
         GameObject selectedItem = null;
 
-        while (selectedItem is null)
+        while (selectedItem == null)
         {
             foreach (var item in itemsCopy)
             {
@@ -105,14 +104,18 @@ public class AnimalDropManager : MonoBehaviour
                 if (Random.value > spawnChance)
                 {
                     selectedItem = Instantiate(item.itemPrefab, animalItemContainer.transform.position, animalItemContainer.transform.rotation);
+                    break;
                 }
             }
         }
-        
-        selectedItem.GetComponent<Rigidbody>().isKinematic = true;
-        selectedItem.transform.SetParent(animalItemContainer.transform);
-        
-        instantiatedItems.Add(selectedItem);
+
+        if (selectedItem != null)
+        {
+            selectedItem.GetComponent<Rigidbody>().isKinematic = true;
+            selectedItem.transform.SetParent(animalItemContainer.transform);
+
+            instantiatedItems.Add(selectedItem);
+        }
     }
     
     private void ClearItems()

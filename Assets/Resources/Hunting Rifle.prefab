@@ -118,7 +118,6 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
-  recoilForce: 1
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 296440767004159540}
@@ -127,8 +126,8 @@ MonoBehaviour:
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 6138200212403116448}
-  intensity: 0
-  duration: 0
+  intensity: 0.682
+  duration: 0.2
 --- !u!114 &7407634602597419890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327,12 +326,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canThrow: 1
-  canMelee: 1
-  velocityThrowCap: 15
-  velocityMeleeCap: 3
+  canMelee: 0
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!114 &6679672945332728962
 MonoBehaviour:
   m_ObjectHideFlags: 0

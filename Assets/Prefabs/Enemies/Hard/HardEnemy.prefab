@@ -197,7 +197,7 @@ MonoBehaviour:
   enemyGun: {fileID: 5376849543655964127}
   enemyGunSpawnChance: 0.5
   enemyHead: {fileID: 497821383824825548}
-  enemyHeadSpawnChance: 0.3
+  enemyHeadSpawnChance: 0.5
   wanderRadius: 2
   wanderWaitTime: 5
   chaseRange: 79
@@ -1068,7 +1068,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 497821383824825548}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 
@@ -1644,22 +1644,23 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
+  <Range>k__BackingField: 0
   <BulletShootPos>k__BackingField:
   - {fileID: 8532486153508931995}
   isPlayerGun: 0
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
-  recoilForce: 1
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 5376849543655964127}
+  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 1412992039226003983}
-  intensity: 0
-  duration: 0
+  intensity: 0.391
+  duration: 0.2
 --- !u!114 &3151150120711342969
 MonoBehaviour:
   m_ObjectHideFlags: 0
