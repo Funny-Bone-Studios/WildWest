@@ -267,10 +267,13 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 8832989229724382138}
+  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 8870645501852981821}
+  intensity: 1
+  duration: 0.5
 --- !u!114 &7703648013404347158
 MonoBehaviour:
   m_ObjectHideFlags: 0

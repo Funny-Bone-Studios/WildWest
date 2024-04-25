@@ -8,10 +8,11 @@ public class PunchHandler : MonoBehaviour
 {
     public float punchCooldown;
     public int damageAmount;
+    public bool isLeftHand;
 
     private XRBaseController controller;
     private bool canPunch = true;
-    
+
     // VR Controller Haptics
     [Header("Haptics Settings")]
     [Range(0, 1)]
@@ -27,7 +28,8 @@ public class PunchHandler : MonoBehaviour
     {
         var damageable = col.gameObject.GetComponent<IDamageable>();
         if (damageable is not Enemy) return;
-        if (!HandManager.Instance.canPunchLHand || !HandManager.Instance.canPunchRHand) return;
+        if (isLeftHand && !HandManager.Instance.canPunchLHand) return; // Modify this line
+        if (!isLeftHand && !HandManager.Instance.canPunchRHand) return; // Modify this line
         if (!canPunch) return;
 
         damageable.ReceiveDamage(damageAmount, col);
@@ -45,7 +47,7 @@ public class PunchHandler : MonoBehaviour
     }
 
     private void TriggerHaptic()
-    { 
+    {
         controller.SendHapticImpulse(intensity, duration);
     }
 }
