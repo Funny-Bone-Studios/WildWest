@@ -11,6 +11,7 @@ public struct CumulativeWeaponEffects
     public int MaxAmmo;
     public float BulletSpeed;
     public float FireRate;
+    public float Range;
     public List<BaseModifierSO> WeaponModifiers;
 }
 
@@ -33,12 +34,14 @@ public abstract class BaseGunManager : MonoBehaviour
     [field: SerializeField] public float FireRate { get; set; }
 
     [field: SerializeField] public float BulletDestroyTime { get; set; }
+    
+    [field: SerializeField] public float Range { get; set; }
+    
     [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
     [SerializeField] private bool isPlayerGun;
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
-    [SerializeField] protected float recoilForce = 1f;
 
     public static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
@@ -50,7 +53,6 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 initialPosition;
     public Quaternion initialRotation;
     public GameObject prefab;
-    public bool isOnBackpack;
 
     public BoxCollider bc;
     public Vector3 boxColliderSize;
@@ -60,9 +62,9 @@ public abstract class BaseGunManager : MonoBehaviour
     private MeshRenderer meshRenderer;
     private bool firstGrab = true;
     private Quaternion originalRotation;
-    private XRBaseInteractor currentInteractor;
     private XRGrabInteractable grabInteractable;
-    private Coroutine hapticCoroutine;
+    //private Coroutine hapticCoroutine;
+    private Dictionary<XRBaseInteractor, Coroutine> hapticCoroutines = new Dictionary<XRBaseInteractor, Coroutine>();
     
     // VR Controller Haptics
     [Header("Haptics Settings")]
@@ -73,7 +75,6 @@ public abstract class BaseGunManager : MonoBehaviour
     private void Start()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();
-        grabInteractable.selectEntered.AddListener(OnSelectEntered);
         grabInteractable.hoverEntered.AddListener(OnHoverEnter);
         grabInteractable.hoverExited.AddListener(OnHoverExit);
         
@@ -97,14 +98,9 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
     
-    private void OnSelectEntered(SelectEnterEventArgs args)
+    private void Update()
     {
-        currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
-        
-        if (isOnBackpack)
-        {
-            isOnBackpack = false;
-        }
+
     }
     
     public virtual void Shoot()
@@ -113,6 +109,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
         if (CurrentAmmo <= 1)
         {
+            TriggerHaptic();
             FireBullets();
             StartReloading();
             return;
@@ -122,9 +119,8 @@ public abstract class BaseGunManager : MonoBehaviour
         {
             CurrentAmmo--;
         }
-        
+
         TriggerHaptic();
-        ApplyRecoil();
         FireBullets();
             
         StartCoroutine(ControlFireRate());
@@ -144,34 +140,6 @@ public abstract class BaseGunManager : MonoBehaviour
             bulletRef.SetGun(this);
             bulletRef.weaponModifiers = WeaponModifiers;
         }
-    }
-    
-    private void ApplyRecoil()
-    {
-        var gunModel = transform.GetChild(0);
-        
-        originalRotation = gunModel.localRotation;
-        
-        gunModel.Rotate(0, -recoilForce, 0);
-        
-        StartCoroutine(ResetRecoil(gunModel));
-    }
-
-    private IEnumerator ResetRecoil(Transform gunModel)
-    {
-        float timeElapsed = 0;
-        float duration = 0.5f;
-
-        while (timeElapsed < duration)
-        {
-            gunModel.localRotation = Quaternion.Lerp(gunModel.localRotation, originalRotation, timeElapsed / duration);
-
-            timeElapsed += Time.deltaTime;
-
-            yield return null;
-        }
-        
-        gunModel.localRotation = originalRotation;
     }
 
     private void StartReloading()
@@ -193,38 +161,49 @@ public abstract class BaseGunManager : MonoBehaviour
         }
         meshRenderer.materials = materialArray;
     }
-    
-    private void TriggerHaptic()
+
+    protected void TriggerHaptic()
     {
-        if (currentInteractor == null) return;
-        var controller = currentInteractor.GetComponent<XRBaseController>();
-        if (controller != null)
+        var grabInteractable = GetComponent<XRGrabInteractable>();
+        foreach (var interactor in grabInteractable.interactorsSelecting)
         {
-            controller.SendHapticImpulse(intensity, duration);
+            var controller = interactor.transform.GetComponent<XRBaseController>();
+            if (controller != null)
+            {
+                controller.SendHapticImpulse(intensity, duration);
+            }
         }
     }
     
+    
     private void OnHoverEnter(HoverEnterEventArgs args)
     {
-        if (!isOnBackpack) return;
-        currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
-        hapticCoroutine = StartCoroutine(HapticLoop(args));
+        if (transform.parent != Backpack.Instance.transform) return;
+
+        var controller = args.interactorObject.transform.GetComponent<XRBaseController>();
+        if (controller != null)
+        {
+            var coroutine = StartCoroutine(HapticLoop(controller.transform.GetComponent<XRBaseInteractor>()));
+            var interactor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
+            hapticCoroutines[interactor] = coroutine;
+        }
     }
-    
+
     private void OnHoverExit(HoverExitEventArgs args)
     {
-        currentInteractor = null;
-        if (hapticCoroutine == null) return;
-        StopCoroutine(hapticCoroutine);
-        hapticCoroutine = null;
+        var interactor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();;
+        if (hapticCoroutines.TryGetValue(interactor, out var coroutine))
+        {
+            StopCoroutine(coroutine);
+            hapticCoroutines.Remove(interactor);
+        }
     }
-    
-    private IEnumerator HapticLoop(HoverEnterEventArgs args)
+
+    private IEnumerator HapticLoop(XRBaseInteractor interactor)
     {
         while (true)
         {
-            currentInteractor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
-            var controller = currentInteractor.GetComponent<XRBaseController>();
+            var controller = interactor.GetComponent<XRBaseController>();
             controller.SendHapticImpulse(0.6f, 0.4f);
             yield return new WaitForSeconds(0.7f);
         }
@@ -320,6 +299,7 @@ private void SetWeaponStats()
         MaxAmmo = _cumulativeWeaponEffects.MaxAmmo;
         BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
         FireRate = _cumulativeWeaponEffects.FireRate;
+        Range = _cumulativeWeaponEffects.Range;
         WeaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
     }
 
@@ -329,6 +309,7 @@ private void SetWeaponStats()
         _cumulativeWeaponEffects.MaxAmmo = MaxAmmo;
         _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
         _cumulativeWeaponEffects.FireRate = FireRate;
+        _cumulativeWeaponEffects.Range = Range;
         _cumulativeWeaponEffects.WeaponModifiers = WeaponModifiers;
     }
     

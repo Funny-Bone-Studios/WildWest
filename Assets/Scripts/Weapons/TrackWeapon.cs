@@ -43,8 +43,19 @@ protected override void Awake()
 
     protected override void OnSelectExited(SelectExitEventArgs interactor)
     {
-        SetParentToWorld();
         base.OnSelectExited(interactor);
+        
+        if (interactorsSelecting.Count >= 1)
+        {
+            if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+            {
+                GameEvents.OnDroppedWeapon?.Invoke();
+            }
+            return;
+        }
+        
+        SetParentToWorld();
+        
         if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop) // Check if no other hand is holding the object
         {
             ToggleOutline(true);
@@ -71,11 +82,22 @@ protected override void Awake()
         
         GameEvents.OnPickupWeapon?.Invoke();
     }
+    
+    private IEnumerator SetParentToWorldCoroutine()
+    {
+        yield return null; // Wait for the next frame
+
+        transform.SetParent(null);
+        GameEvents.OnDroppedWeapon?.Invoke();
+    }
 
     private void SetParentToWorld()
     {
-        transform.SetParent(null);
-        GameEvents.OnDroppedWeapon?.Invoke();
+        if (gameObject.activeSelf)
+        {
+            StartCoroutine(SetParentToWorldCoroutine());
+        }
+        
     }
     
     private void ToggleOutline(bool state)

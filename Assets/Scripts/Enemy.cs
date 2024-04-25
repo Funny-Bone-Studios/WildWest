@@ -155,12 +155,14 @@ public class Enemy : MonoBehaviour, IDamageable
         
         if (Random.value > gunSpawnChance)
         {
-            enemyGun.GetComponent<EnemyRayGun>().enabled = true;
+            Destroy(enemyGun);
+            //enemyGun.GetComponent<EnemyRayGun>().enabled = true;
         }
         
         if (Random.value > headSpawnChance)
         {
-            enemyHead.GetComponent<Grenade>().enabled = true;
+            Destroy(enemyHead);
+            //enemyHead.GetComponent<Grenade>().enabled = true;
         }
         
         foreach (Transform child in riggedRobot.transform)

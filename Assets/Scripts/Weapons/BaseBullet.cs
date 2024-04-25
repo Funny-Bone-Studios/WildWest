@@ -12,11 +12,12 @@ public abstract class BaseBullet : MonoBehaviour
     private void Update()
     {
         transform.Translate(Vector3.forward * (GunManager.BulletSpeed * Time.deltaTime));
+        CheckIfShouldDestroyBullet();
     }
     
     protected void Start()
     {
-        StartCoroutine(DestroyBullet());
+        //StartCoroutine(DestroyBullet());
         ModifierData data = new ModifierData
         {
             BulletRef = gameObject,
@@ -29,11 +30,19 @@ public abstract class BaseBullet : MonoBehaviour
         }
     }
 
-    private IEnumerator DestroyBullet()
+    private void CheckIfShouldDestroyBullet()
+    {
+        if (Vector3.Distance(transform.position, GunManager.transform.position) >= GunManager.Range)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    /*private IEnumerator DestroyBullet()
     {
         yield return new WaitForSeconds(bulletDestroyTime);
         Destroy(gameObject);
-    }
+    }*/
     
     public void SetGun(BaseGunManager gun)
     {
