@@ -61,7 +61,6 @@ public abstract class BaseModifierSO : ScriptableObject
     protected float GetRandomValue()
     {
         float valueToReturn = 0;
-        float largestSpawnChance = 0;
         while (valueToReturn == 0)
         {
             // Create a copy of the modifierValues array
@@ -101,7 +100,7 @@ public abstract class BaseModifierSO : ScriptableObject
         
         float maxValue = valuesList.Max();
 
-        return value == maxValue;
+        return Mathf.Approximately(value, maxValue);
 
     }
 
