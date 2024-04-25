@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class RocketLauncher : BaseGunManager
 {
-    
     public void Dropped()
     {
         rb.isKinematic = false;
@@ -31,7 +30,7 @@ public class RocketLauncher : BaseGunManager
 
     protected override void FireBullets()
     {
-        AudioManager.Instance.PlaySFX(gunShootSound, 1f, transform, 0f, 0.7f);
+        AudioManager.Instance.PlaySFX(gunShootSound, transform, soundEffectsMixerGroup ,1f, 0f, 0.7f);
 
         foreach (var position in BulletShootPos)
         {

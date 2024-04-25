@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public struct CumulativeWeaponEffects
@@ -42,6 +43,7 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
+    [SerializeField] protected AudioMixerGroup soundEffectsMixerGroup;
 
     public static CumulativeWeaponEffects _cumulativeWeaponEffects;
     public static Type _lastGunType;
@@ -128,7 +130,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     protected virtual void FireBullets()
     {
-        AudioManager.Instance.PlaySFX(gunShootSound, 1f, transform, 0f, 0.7f);
+        AudioManager.Instance.PlaySFX(gunShootSound, transform, soundEffectsMixerGroup, 1f, 0f, 0.7f);
 
         foreach (var position in BulletShootPos)
         {

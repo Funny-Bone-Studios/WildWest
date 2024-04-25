@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio; // Required for AudioMixerGroup
 
 public class AudioManager : MonoBehaviour
 {
@@ -54,8 +55,7 @@ public class AudioManager : MonoBehaviour
         sfxCooldown = cooldown;
     }
     
-    public void PlaySFX(AudioClip clip, float pitch, Transform clipTransform, float cooldown = 0, float volume = 1f)
-    {
+    public void PlaySFX(AudioClip clip, Transform clipTransform, AudioMixerGroup mixerGroup, float cooldown = 0f, float volume = 1f, float pitch = 1f)    {
         if (lastSFXTime.ContainsKey(clip) && Time.time - lastSFXTime[clip] < cooldown)
         {
             return;
@@ -74,6 +74,7 @@ public class AudioManager : MonoBehaviour
         audioSourceInstance.clip = clip;
         audioSourceInstance.pitch = pitch;
         audioSourceInstance.volume = volume;
+        audioSourceInstance.outputAudioMixerGroup = mixerGroup;
         audioSourceInstance.Play();
 
         // Adjust the destruction time based on the pitch.

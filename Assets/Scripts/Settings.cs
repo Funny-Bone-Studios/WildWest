@@ -14,6 +14,11 @@ public class Settings : MonoBehaviour
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private Slider vignetteScaleSlider;
     [SerializeField] private TunnelingVignetteController vignette;
+    [SerializeField] private GameObject vignetteScaleLabel;
+    [SerializeField] private Button nextButton;
+    [SerializeField] private Button previousButton;
+    [SerializeField] private GameObject[] pages;
+    private int pageIndex = 1;
     
     private void Awake()
     {
@@ -61,6 +66,32 @@ public class Settings : MonoBehaviour
         settingsOffsetTransform.rotation = cameraRotation;
     }
     
+    public void NextPage()
+    {
+        pages[pageIndex - 1].SetActive(false);
+
+        pageIndex++;
+        pageIndex = Mathf.Clamp(pageIndex, 1, pages.Length);
+        
+        pages[pageIndex - 1].SetActive(true);
+
+        nextButton.interactable = pageIndex != pages.Length;
+        previousButton.interactable = pageIndex != 1;
+    }
+
+    public void PreviousPage()
+    {
+        pages[pageIndex - 1].SetActive(false);
+
+        pageIndex--;
+        pageIndex = Mathf.Clamp(pageIndex, 1, pages.Length);
+        
+        pages[pageIndex - 1].SetActive(true);
+
+        nextButton.interactable = pageIndex != pages.Length;
+        previousButton.interactable = pageIndex != 1;
+    }
+    
     public void AdjustVignetteAperture()
     {
         vignette.defaultParameters.apertureSize = vignetteScaleSlider.value;
@@ -74,16 +105,43 @@ public class Settings : MonoBehaviour
     public void ToggleMovementVignette()
     {
         vignette.locomotionVignetteProviders[1].enabled = !vignette.locomotionVignetteProviders[1].enabled;
+        
+        if (vignette.locomotionVignetteProviders[1].enabled)
+        {
+            vignetteScaleSlider.gameObject.SetActive(true);
+            vignetteScaleLabel.SetActive(true);
+        }
+        else
+        {
+            vignetteScaleSlider.gameObject.SetActive(false);
+            vignetteScaleLabel.SetActive(false);
+        }
     }
     
     public void ToggleTurningVignette()
     {
         vignette.locomotionVignetteProviders[0].enabled = !vignette.locomotionVignetteProviders[0].enabled;
+        
+        if (vignette.locomotionVignetteProviders[0].enabled)
+        {
+            vignetteScaleSlider.gameObject.SetActive(true);
+            vignetteScaleLabel.SetActive(true);
+        }
+        else
+        {
+            vignetteScaleSlider.gameObject.SetActive(false);
+            vignetteScaleLabel.SetActive(false);
+        }
     }
 
     public void ToggleEnemyOutlines()
     {
         enemyOutlines = !enemyOutlines;
         GameEvents.OnEnemyOutlinesChanged?.Invoke(enemyOutlines);
+    }
+    
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 }
