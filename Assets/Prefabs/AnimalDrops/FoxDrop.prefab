@@ -146,6 +146,8 @@ MonoBehaviour:
   parachute: {fileID: 5920091029055259905}
   jetpack: {fileID: 6517915650509942615}
   fallSpeed: 3
+  flarePrefab: {fileID: 6167176249045259428, guid: af0e6e71ad180414b81e1473c0fc0725, type: 3}
+  smokePrefab: {fileID: 6156528959239571732, guid: 7c2f4d6a7f6efb64fb0d7b8ecab510bc, type: 3}
   wanderRadius: 14
   wanderWaitTime: 1
   edgeThreshold: 1.8
@@ -318,6 +320,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d3f8b51f1add3e34aa09c96fc3cfc626, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7361245274124527002}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d3f8b51f1add3e34aa09c96fc3cfc626, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8883040195577114119}
   m_SourcePrefab: {fileID: 100100000, guid: d3f8b51f1add3e34aa09c96fc3cfc626, type: 3}
 --- !u!4 &6230234797483281163 stripped
 Transform:
@@ -376,6 +381,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8883040195577114119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6718786969154130353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 0.1322856, g: 1, b: 0, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &6428296645785160531
 PrefabInstance:
   m_ObjectHideFlags: 0

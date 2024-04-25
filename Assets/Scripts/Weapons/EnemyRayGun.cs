@@ -10,6 +10,7 @@ public class EnemyRayGun : BaseGunManager
 
         if (CurrentAmmo <= 1)
         {
+            TriggerHaptic();
             FireBullets();
             Reload();
             return;
@@ -20,6 +21,7 @@ public class EnemyRayGun : BaseGunManager
             CurrentAmmo--;
         }
         
+        TriggerHaptic();
         FireBullets();
             
         StartCoroutine(ControlFireRate());
