@@ -198,7 +198,7 @@ MonoBehaviour:
   enemyGun: {fileID: 1033943005298008099}
   enemyGunSpawnChance: 0.5
   enemyHead: {fileID: 4769233296903422256}
-  enemyHeadSpawnChance: 0.3
+  enemyHeadSpawnChance: 0.5
   wanderRadius: 2
   wanderWaitTime: 5
   chaseRange: 79
@@ -213,9 +213,9 @@ MonoBehaviour:
   drawNavMeshRadius: 0
   drawEdgeThreshold: 0
   drawWanderRadius: 0
-  drawChaseRange: 0
-  drawChaseStopDistance: 0
-  drawAttackDistance: 0
+  drawChaseRange: 1
+  drawChaseStopDistance: 1
+  drawAttackDistance: 1
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -235,8 +235,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.093378, y: 2.486315, z: 1.0969532}
-  m_Center: {x: -0.046688914, y: 1.2343739, z: -0.02565074}
+  m_Size: {x: 1.093378, y: 2.4298563, z: 1.0969532}
+  m_Center: {x: -0.046688914, y: 1.2626033, z: -0.02565074}
 --- !u!54 &5649907476786338115
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -320,7 +320,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.6
+      value: 0.2
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -378,8 +378,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
+  m_Height: 2.42
+  m_BaseOffset: -0.05
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!1 &5653431271386187825
@@ -947,7 +947,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1033943005298008099}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d82099713f1a91e4aa27ce55a2c6b176, type: 3}
   m_Name: 
@@ -960,22 +960,23 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
+  <Range>k__BackingField: 250
   <BulletShootPos>k__BackingField:
   - {fileID: 5653431271386187825}
   isPlayerGun: 0
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
-  recoilForce: 1
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 1033943005298008099}
+  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 954735944003880098}
-  intensity: 0
-  duration: 0
+  intensity: 0.481
+  duration: 0.2
 --- !u!1 &1254071260824380783 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5052485399136420589, guid: e3910869363befc42bb6b05b913c6893, type: 3}
@@ -1153,7 +1154,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4769233296903422256}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3658888453464709913}
   - component: {fileID: 6679672945332728962}
   - component: {fileID: 6273266885297096830}
+  - component: {fileID: 5603523892019265857}
   m_Layer: 7
   m_Name: Hunting Rifle
   m_TagString: Weapon
@@ -110,13 +111,13 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 100
   <FireRate>k__BackingField: 1
   <BulletDestroyTime>k__BackingField: 5
+  <Range>k__BackingField: 35
   <BulletShootPos>k__BackingField:
   - {fileID: 8026462121836502435}
   isPlayerGun: 1
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
-  recoilForce: 1
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 296440767004159540}
@@ -125,8 +126,8 @@ MonoBehaviour:
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 6138200212403116448}
-  intensity: 0
-  duration: 0
+  intensity: 0.682
+  duration: 0.2
 --- !u!114 &7407634602597419890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,10 +178,34 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5603523892019265857}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: ControlHands
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5603523892019265857}
+        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
+        m_MethodName: ControlHands
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -301,12 +326,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canThrow: 1
-  canMelee: 1
-  velocityThrowCap: 15
-  velocityMeleeCap: 3
+  canMelee: 0
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!114 &6679672945332728962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,6 +367,18 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &5603523892019265857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296440767004159540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2567940185461533292
 GameObject:
   m_ObjectHideFlags: 0

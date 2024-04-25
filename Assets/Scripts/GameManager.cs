@@ -13,7 +13,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Animator boxAnimator;
     [SerializeField] private Animator podiumAnimator;
     [SerializeField] private AudioClip wallsFallingSound;
-    [SerializeField] private GameObject protectionBox;
     [SerializeField] private GameObject button;
     [SerializeField] private GameObject box;
     
@@ -179,6 +178,12 @@ public class GameManager : MonoBehaviour
     private static IEnumerator WaitSetPosition()
     {
         yield return new WaitForSeconds(3f);
+        
+        if (Player.Instance.CurrentGun.transform.parent != null)
+        {
+            yield break;
+        }
+
         var backpackTransform = Backpack.Instance.transform;
         var positionData = new GunPositionData
         {
@@ -187,7 +192,6 @@ public class GameManager : MonoBehaviour
             parent = backpackTransform
         };
         SetPosition(positionData);
-        Player.Instance.CurrentGun.isOnBackpack = true;
     }
     
     private void OnDestroy()

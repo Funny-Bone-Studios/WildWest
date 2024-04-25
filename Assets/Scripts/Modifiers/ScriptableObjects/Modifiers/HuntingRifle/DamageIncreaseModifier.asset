@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ModifierName: Damage Increase
   ModifierDescription: Increases gun damage by <value>
-  ModifierIcon: {fileID: 2800000, guid: 823c5f3730d770143b28f31215064b77, type: 3}
+  ModifierIcon: {fileID: 2800000, guid: 18a8ae8342f6dc148bf2dd08b5553eb8, type: 3}
   modifierValues:
   - value: 2
     spawnChance: 0.8
@@ -23,3 +23,4 @@ MonoBehaviour:
   modifierValueString: 4
   isRare: 0
   spawnChance: 1
+  isAbility: 0

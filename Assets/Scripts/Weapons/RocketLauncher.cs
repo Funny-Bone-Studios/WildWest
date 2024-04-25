@@ -13,16 +13,17 @@ public class RocketLauncher : BaseGunManager
     public override void Shoot()
     {
         if (!CanShoot || Reloading) return;
-
-        Debug.Log(CurrentAmmo);
+        
         if (CurrentAmmo <= 1)
         {
+            TriggerHaptic();
             FireBullets();
             Reload();
             return;
         }
         
         CurrentAmmo--;
+        TriggerHaptic();
         FireBullets();
             
         StartCoroutine(ControlFireRate());
@@ -50,6 +51,7 @@ public class RocketLauncher : BaseGunManager
 
     private void Reload()
     {
+        rb.constraints = RigidbodyConstraints.None;
         Reloading = true;
         PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
         StartCoroutine(DestroyGun());

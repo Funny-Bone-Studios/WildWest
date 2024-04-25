@@ -21,6 +21,8 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private GameObject[] hands;
     [SerializeField] private AudioClip playerHurtSound;
     [SerializeField] private AudioClip playerFootsteps;
+    [SerializeField] private XRBaseController Lcontroller;
+    [SerializeField] private XRBaseController Rcontroller;
     
     private Rigidbody rb;
     private ContinuousMoveProviderBase continuousMoveProvider;
@@ -59,7 +61,7 @@ public class Player : MonoBehaviour, IDamageable
         Health -= amount;
         GameEvents.OnPlayerHealthChanged?.Invoke(Health);
         AudioManager.Instance.PlaySFX(playerHurtSound, transform, 0.1f);
-        
+        TriggerHaptic();
         
         if (Health <= 0)
         {
@@ -127,6 +129,12 @@ public class Player : MonoBehaviour, IDamageable
         // Sets the velocity to the new velocity
         rb.velocity = clampedVelocity;
         
+    }
+    
+    private void TriggerHaptic()
+    {
+        Lcontroller.SendHapticImpulse(0.6f, 0.3f);
+        Rcontroller.SendHapticImpulse(0.6f, 0.3f);
     }
 
     public GameObject[] GetHands()
