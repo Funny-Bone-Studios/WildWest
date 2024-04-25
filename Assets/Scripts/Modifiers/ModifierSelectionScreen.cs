@@ -14,6 +14,7 @@ public class ModifierSelectionScreen : MonoBehaviour
     [SerializeField] private GameObject[] UIPanels;
     [SerializeField] private GameObject choicesContainer;
     [SerializeField, Range(0.0f, 1.0f)] private float reducedAbilitySpawnChance;
+    [SerializeField] private GameObject smokePrefab;
     public static ModifierSelectionScreen Instance { get; private set; }
     public bool ModifierSelected { get; private set; }
     private ModifierList currentGunModifiers;
@@ -75,6 +76,7 @@ public class ModifierSelectionScreen : MonoBehaviour
         ModifierSelected = false;
         Player.Instance.transform.position = initialPlayerPosition;
         Player.Instance.Recenter();
+        Instantiate(smokePrefab, initialPlayerPosition, Quaternion.identity);
         choicesContainer.SetActive(true);
 
         
