@@ -96,13 +96,16 @@ public class AnimalDropManager : MonoBehaviour
 
         GameObject selectedItem = null;
 
-        foreach (var item in itemsCopy)
+        while (selectedItem == null)
         {
-            var spawnChance = 1 - item.spawnChance;
-            if (Random.value > spawnChance)
+            foreach (var item in itemsCopy)
             {
-                selectedItem = Instantiate(item.itemPrefab, animalItemContainer.transform.position, animalItemContainer.transform.rotation);
-                break; // Exit the loop once an item is instantiated
+                var spawnChance = 1 - item.spawnChance;
+                if (Random.value > spawnChance)
+                {
+                    selectedItem = Instantiate(item.itemPrefab, animalItemContainer.transform.position, animalItemContainer.transform.rotation);
+                    break;
+                }
             }
         }
 

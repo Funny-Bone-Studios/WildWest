@@ -100,12 +100,23 @@ public class ParachuteGlide : MonoBehaviour
         animalAnim.SetBool( isWalking, false);
         StartCoroutine(CleanUp());
     }
+    
+    private void StopAllParticleSystems(GameObject gameObject)
+    {
+        var particleSystems = gameObject.GetComponentsInChildren<ParticleSystem>();
+        foreach (var particleSystem in particleSystems)
+        {
+            particleSystem.Stop();
+        }
+    }
 
     private IEnumerator CleanUpFlare()
     {
         yield return new WaitForSeconds(10f);
         if (instantiatedFlare != null)
         {
+            StopAllParticleSystems(instantiatedFlare);
+            yield return new WaitForSeconds(10f);
             Destroy(instantiatedFlare);
         }
     }

@@ -3,7 +3,27 @@ guid: 4842e2cdfd424f148b418d07974e01e1
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HBody
+    second: {fileID: 2100000, guid: 9bd9e1d389373b9408c358c0c4228be0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HEye
+    second: {fileID: 2100000, guid: a883f3581ca5b5f408303720ab06724a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hoove
+    second: {fileID: 2100000, guid: 98300cad6d7e4d345b88f460bf01e36a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tail
+    second: {fileID: 2100000, guid: 2e66e985f6289e14785d7e9c8ea7a24c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
