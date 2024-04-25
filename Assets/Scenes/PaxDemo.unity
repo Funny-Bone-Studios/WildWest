@@ -1135,10 +1135,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
-    - target: {fileID: 3410727059934090200, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
-      propertyPath: gameMusic
-      value: 
-      objectReference: {fileID: 8300000, guid: 34fa439dbaa39554d90919e5eb9f63b5, type: 3}
     - target: {fileID: 5478681215503717357, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1775,10 +1771,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8611308867659317576, guid: 280902f08bb333940b9be2e42ab0c375, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.281
-      objectReference: {fileID: 0}
     - target: {fileID: 8738263585142809537, guid: 280902f08bb333940b9be2e42ab0c375, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1813,62 +1805,6 @@ PrefabInstance:
       value: AnimalDropManager
       objectReference: {fileID: 0}
     - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: spawnAmount
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[0]
-      value: 
-      objectReference: {fileID: 1209346265748265911, guid: 4accb66cc3b44614cbb134e3d3ad31e7, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[1]
-      value: 
-      objectReference: {fileID: 8832989229724382138, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[2]
-      value: 
-      objectReference: {fileID: 3226785367825041053, guid: 4828ab352dd7b7040be097926def5834, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[3]
-      value: 
-      objectReference: {fileID: 5098628859373119288, guid: a178f881d1ac7164e950442acc2a074b, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[4]
-      value: 
-      objectReference: {fileID: 1209346265748265911, guid: 4accb66cc3b44614cbb134e3d3ad31e7, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[0]
-      value: 
-      objectReference: {fileID: 262749057148071959, guid: b98ef7c3f37e71e4484fe206a34f0ef5, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[1]
-      value: 
-      objectReference: {fileID: 7375984950257402465, guid: 3749776c2bbde634891d7ee06c826f3e, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[2]
-      value: 
-      objectReference: {fileID: 7957856452851737689, guid: 075ad2f95d200ef4a81d3f480124f7f6, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[3]
-      value: 
-      objectReference: {fileID: 262749057148071959, guid: b98ef7c3f37e71e4484fe206a34f0ef5, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[4]
-      value: 
-      objectReference: {fileID: 7723718840671580116, guid: 103bda5faa87cca4c9316cff4a6403e4, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[5]
-      value: 
-      objectReference: {fileID: 7375984950257402465, guid: 3749776c2bbde634891d7ee06c826f3e, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
       propertyPath: spawnLocations.Array.data[0]
       value: 
       objectReference: {fileID: 498195908}
@@ -1884,38 +1820,6 @@ PrefabInstance:
       propertyPath: spawnLocations.Array.data[3]
       value: 
       objectReference: {fileID: 295419772}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[0].itemPrefab
-      value: 
-      objectReference: {fileID: 8832989229724382138, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[1].itemPrefab
-      value: 
-      objectReference: {fileID: 3226785367825041053, guid: 4828ab352dd7b7040be097926def5834, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[2].itemPrefab
-      value: 
-      objectReference: {fileID: 5098628859373119288, guid: a178f881d1ac7164e950442acc2a074b, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[3].itemPrefab
-      value: 
-      objectReference: {fileID: 1209346265748265911, guid: 4accb66cc3b44614cbb134e3d3ad31e7, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[0].spawnChance
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[1].spawnChance
-      value: 0.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[2].spawnChance
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: items.Array.data[3].spawnChance
-      value: 0.15
-      objectReference: {fileID: 0}
     - target: {fileID: 5914610891461061697, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

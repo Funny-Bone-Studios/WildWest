@@ -45,10 +45,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animalDrops:
+  - {fileID: 262749057148071959, guid: b98ef7c3f37e71e4484fe206a34f0ef5, type: 3}
+  - {fileID: 6739554903524878896, guid: 0ab72d82f357c0544a5a5ff4d3364307, type: 3}
   - {fileID: 7957856452851737689, guid: 075ad2f95d200ef4a81d3f480124f7f6, type: 3}
+  - {fileID: 7375984950257402465, guid: 3749776c2bbde634891d7ee06c826f3e, type: 3}
   items:
-  - {fileID: 3226785367825041053, guid: 4828ab352dd7b7040be097926def5834, type: 3}
-  - {fileID: 8832989229724382138, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
+  - itemPrefab: {fileID: 8832989229724382138, guid: eacae953a6943e849859763bf1ae2f76, type: 3}
+    spawnChance: 0.3
+  - itemPrefab: {fileID: 3226785367825041053, guid: 4828ab352dd7b7040be097926def5834, type: 3}
+    spawnChance: 0.4
+  - itemPrefab: {fileID: 5098628859373119288, guid: a178f881d1ac7164e950442acc2a074b, type: 3}
+    spawnChance: 0.2
+  - itemPrefab: {fileID: 1209346265748265911, guid: 4accb66cc3b44614cbb134e3d3ad31e7, type: 3}
+    spawnChance: 0.15
   parachuteMaterials:
   - {fileID: -8942149710923951878, guid: 71b9290ced12a6f49973574480f3c1da, type: 3}
   - {fileID: -8942149710923951878, guid: 83bbaf0401b7fc94a9029bd0642882c1, type: 3}
@@ -63,3 +72,4 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  availableSpawnLocations: []
