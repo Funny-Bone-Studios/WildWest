@@ -1111,26 +1111,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: WW_Level_FIX
       objectReference: {fileID: 0}
-    - target: {fileID: 6475679445033488431, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: waves.Array.data[4].enemyTypes.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6475679445033488431, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: waves.Array.data[4].enemyTypes.Array.data[1].tag
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6475679445033488431, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: waves.Array.data[4].enemyTypes.Array.data[1].prefab
-      value: 
-      objectReference: {fileID: 4310900110639163171, guid: cbf166548995f0b4dba1269506ff790a, type: 3}
-    - target: {fileID: 6475679445033488431, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: waves.Array.data[4].enemyTypes.Array.data[0].spawnChance
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6475679445033488431, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: waves.Array.data[4].enemyTypes.Array.data[1].spawnChance
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 7282911067456558355, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 

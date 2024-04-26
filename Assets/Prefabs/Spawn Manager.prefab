@@ -84,7 +84,10 @@ MonoBehaviour:
     groupSize: 1
   - enemyTypes:
     - prefab: {fileID: 4310900110639163171, guid: d0025b9d8376ddf418f184f60f22af06, type: 3}
-      spawnChance: 1
+      spawnChance: 0.5
+      tag: 1
+    - prefab: {fileID: 4310900110639163171, guid: cbf166548995f0b4dba1269506ff790a, type: 3}
+      spawnChance: 0.5
       tag: 1
     enemiesToSpawn: 30
     groupSize: 1
@@ -97,4 +100,6 @@ MonoBehaviour:
   spawnRate: 3
   waveNumber: 0
   debugMode: 0
+  stopSpawning: 0
   canAdvanceWave: 0
+  gameStarted: 0
