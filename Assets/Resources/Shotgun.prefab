@@ -214,6 +214,7 @@ GameObject:
   - component: {fileID: 1450383125007884282}
   - component: {fileID: 5294150080091932152}
   - component: {fileID: 3438884175210445317}
+  - component: {fileID: 5573832510892946007}
   m_Layer: 7
   m_Name: Shotgun
   m_TagString: Weapon
@@ -350,10 +351,10 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
+  soundEffectsMixerGroup: {fileID: 0}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 5930732055827096432}
-  isOnBackpack: 1
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
@@ -585,6 +586,18 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &5573832510892946007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5930732055827096432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6073493629794170287
 GameObject:
   m_ObjectHideFlags: 0

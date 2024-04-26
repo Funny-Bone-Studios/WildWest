@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 7466365481840230594}
   - component: {fileID: 528435170229618169}
   - component: {fileID: 2998637219348514516}
+  - component: {fileID: 8918488243817279748}
   m_Layer: 7
   m_Name: Axe
   m_TagString: Weapon
@@ -370,11 +371,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 1
-  velocityThrowCap: 15
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!114 &528435170229618169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -405,6 +402,18 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &8918488243817279748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5098628859373119288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2587562672234097686
 PrefabInstance:
   m_ObjectHideFlags: 0

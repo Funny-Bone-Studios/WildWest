@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class XRGrabVelocityTracked : XRGrabInteractable
@@ -25,16 +26,19 @@ public class XRGrabVelocityTracked : XRGrabInteractable
 protected override void Awake()
     {
         base.Awake();
-        originalScale = transform.localScale;
-    }
-
-    protected override void OnSelectEntered(SelectEnterEventArgs interactor)
-    {
-
+        
         if (TryGetComponent(out Outline outline))
         {
             outlineVisual = outline;
         }
+        
+        originalScale = transform.localScale;
+        GameEvents.OnItemOutlinesChanged?.AddListener(ToggleOutline);
+    }
+
+    protected override void OnSelectEntered(SelectEnterEventArgs interactor)
+    {
+        
         ToggleOutline(false);
         
         SetParentToXRRig();
@@ -56,7 +60,8 @@ protected override void Awake()
         
         SetParentToWorld();
         
-        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop) // Check if no other hand is holding the object
+        
+        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop && Settings.Instance.toggleItemOutlines) // Check if no other hand is holding the object
         {
             ToggleOutline(true);
         }

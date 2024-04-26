@@ -8,7 +8,6 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class Settings : MonoBehaviour
 {
     public static Settings Instance { get; private set; }
-    public bool enemyOutlines = true;
 
     [SerializeField] private InputActionReference MenuButton;
     [SerializeField] private Slider volumeSlider;
@@ -18,6 +17,11 @@ public class Settings : MonoBehaviour
     [SerializeField] private Button nextButton;
     [SerializeField] private Button previousButton;
     [SerializeField] private GameObject[] pages;
+
+    public bool toggleItemOutlines { get; private set; } = true;
+    public bool toggleAnimalOutlines { get; private set; } = true;
+    public bool toggleEnemyOutlines { get; private set; } = true;
+    
     private int pageIndex = 1;
     
     private void Awake()
@@ -134,11 +138,26 @@ public class Settings : MonoBehaviour
         }
     }
 
-    public void ToggleEnemyOutlines()
+    public void ToggleEnemyOutlines(Toggle toggle)
     {
-        enemyOutlines = !enemyOutlines;
-        GameEvents.OnEnemyOutlinesChanged?.Invoke(enemyOutlines);
+        toggleEnemyOutlines = toggle.isOn;
+        
     }
+    
+    public void ToggleAnimalOutlines(Toggle toggle)
+    {
+        toggleAnimalOutlines = toggle.isOn;
+        
+    }
+    
+    public void ToggleItemOutlines(Toggle toggle)
+    {
+        toggleItemOutlines = toggle.isOn;
+        Debug.Log(toggleItemOutlines);
+        
+    }
+    
+    
     
     public void ExitGame()
     {

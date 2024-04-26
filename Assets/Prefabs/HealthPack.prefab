@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7430333931715912809}
   - component: {fileID: 7908656191212084596}
   - component: {fileID: 4973730094323453196}
+  - component: {fileID: 4219977840891215078}
   m_Layer: 7
   m_Name: HealthPack
   m_TagString: Weapon
@@ -267,6 +268,18 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &4219977840891215078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209346265748265911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3178720169711780661
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 public class ParachuteGlide : MonoBehaviour
@@ -26,6 +27,7 @@ public class ParachuteGlide : MonoBehaviour
     [SerializeField] private bool drawEdgeThreshold;
     [SerializeField] private bool drawWanderRadius;
 
+    private Outline animalOutline;
     private Vector3 spawnPoint;
     private NavMeshAgent navAgent;
     private Animator animalAnim;
@@ -47,6 +49,8 @@ public class ParachuteGlide : MonoBehaviour
         Vector3 flarePosition = new Vector3(transform.position.x, 0, transform.position.z);
         instantiatedFlare = Instantiate(flarePrefab, flarePosition, Quaternion.identity);
         
+        animalOutline = animalRig.transform.GetComponent<Outline>();
+        
         navAgent = GetComponent<NavMeshAgent>();
         
         if (animalRig == null) return;
@@ -56,6 +60,12 @@ public class ParachuteGlide : MonoBehaviour
     private void Awake()
     {
         GameEvents.OnNextWave?.AddListener(FlyAway);
+        GameEvents.OnAnimalOutlinesChanged?.AddListener(ToggleOutlines());
+    }
+
+    private UnityAction<bool> ToggleOutlines()
+    {
+        return (outlineToggle) => animalOutline.enabled = outlineToggle;
     }
 
     private void Update()

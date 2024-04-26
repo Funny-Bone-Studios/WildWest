@@ -102,7 +102,7 @@ public class Enemy : MonoBehaviour, IDamageable
         rootRobotCollider = GetComponent<BoxCollider>();
         Health = MaxHealth;
 
-        enemyOutline.enabled = Settings.Instance.enemyOutlines;
+        enemyOutline.enabled = Settings.Instance.toggleEnemyOutlines;
     }
 
     private void FixedUpdate()
