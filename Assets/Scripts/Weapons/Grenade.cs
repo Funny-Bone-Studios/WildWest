@@ -21,10 +21,21 @@ public class Grenade : MonoBehaviour
     [Range(0, 1)]
     private float intensity;
     private float duration;
-    
+
+    private void Awake()
+    {
+        GameEvents.OnPickupWeapon.AddListener(ResetScale);
+    }
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        transform.localScale *= 1.2f;
+    }
+
+    private void ResetScale()
+    {
+        transform.localScale /= 1.2f;
     }
 
     private void Update()

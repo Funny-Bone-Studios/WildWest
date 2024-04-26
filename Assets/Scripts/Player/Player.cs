@@ -42,6 +42,7 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private float dashDistance = 5f;
     [SerializeField] private float dashCooldown = 5f;
     [SerializeField] private float lerpSpeed = 0.2f;
+    [SerializeField] private Transform cameraOffset;
     private bool canDash = true;
     private XRIDefaultInputActions inputActions;
 
@@ -155,7 +156,7 @@ public class Player : MonoBehaviour, IDamageable
     {
         if (!canDash) return;
 
-        var targetPosition = transform.position + transform.forward * dashDistance;
+        var targetPosition = transform.position + cameraOffset.forward * dashDistance;
 
         // Check if the path to the target position intersects with any colliders
         if (!Physics.Linecast(transform.position, targetPosition))
