@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <bulletSpeed>k__BackingField: 50
-  <Damage>k__BackingField: 3
+  <Damage>k__BackingField: 2
   bullet: {fileID: 1190613028808608853, guid: 39a140b2eae307e4db055ec6ebb4171f, type: 3}
   bulletShootPos: {fileID: 7639819195190737609}
 --- !u!1 &4310900110639163171
@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389edd6ec7a2c534fb139fb728b5376d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MaxHealth>k__BackingField: 25
+  <MaxHealth>k__BackingField: 15
   isDead: 0
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
@@ -1056,11 +1056,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 0
-  velocityThrowCap: 1
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!114 &2376044931995817556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1654,7 +1650,6 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 5376849543655964127}
-  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
@@ -1675,11 +1670,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 0
-  velocityThrowCap: 1
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!1 &6297833618411742926 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6217871228191686723, guid: 639adb86afb373c43b817b3018086101, type: 3}
