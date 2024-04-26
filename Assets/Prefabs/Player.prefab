@@ -215,6 +215,9 @@ MonoBehaviour:
   head: {fileID: 378792728996991203}
   origin: {fileID: 4197349767915995773}
   target: {fileID: 0}
+  dashDistance: 5
+  dashCooldown: 3
+  lerpSpeed: 0.1
 --- !u!136 &9058373365612599252
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2475,7 +2478,8 @@ PrefabInstance:
       value: -90
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7448611887402078876, guid: 2f2e53ccd57a2dc46b4c6fa85529cbe6, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2339091808839781755, guid: 2f2e53ccd57a2dc46b4c6fa85529cbe6, type: 3}
