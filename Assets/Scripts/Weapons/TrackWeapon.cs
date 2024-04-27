@@ -38,7 +38,16 @@ protected override void Awake()
         
         SetParentToXRRig();
         base.OnSelectEntered(interactor);
+
+        if (TryGetComponent(out Grenade grenade))
+        {
+            Drop();
+            grenade.ResetScale();
+            Grab();
+        }
     }
+    
+    
     
     
 

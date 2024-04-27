@@ -111,7 +111,7 @@ public class AnimalDropManager : MonoBehaviour
 
         if (selectedItem != null)
         {
-            selectedItem.GetComponentInChildren<Rigidbody>().isKinematic = true;
+            selectedItem.GetComponent<Rigidbody>().isKinematic = true;
             selectedItem.transform.SetParent(animalItemContainer.transform);
 
             instantiatedItems.Add(selectedItem);

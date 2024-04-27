@@ -25,26 +25,19 @@ public class Grenade : MonoBehaviour
     
     [Header("Scale Settings")]
     [SerializeField] private float scaleMultiplier = 2;
-    //[SerializeField] private Transform transformParent;
     private Vector3 originalScale;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        //originalScale = transformParent.lossyScale;
-        //transformParent.localScale *= scaleMultiplier;
+        originalScale = transform.lossyScale;
+        transform.localScale *= scaleMultiplier;
     }
 
-    private void Awake()
+    public void ResetScale()
     {
-        GameEvents.OnPickupWeapon.AddListener(ResetScale);
-    }
-
-    private void ResetScale(GameObject weapon)
-    {
-        if (weapon != gameObject) return;
         Debug.Log("Resetting scale");
-        //transformParent.localScale = originalScale;
+        transform.localScale = originalScale;
     }
 
     private void Update()
