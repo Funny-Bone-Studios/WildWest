@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -21,21 +22,29 @@ public class Grenade : MonoBehaviour
     [Range(0, 1)]
     private float intensity;
     private float duration;
+    
+    [Header("Scale Settings")]
+    [SerializeField] private float scaleMultiplier = 2;
+    //[SerializeField] private Transform transformParent;
+    private Vector3 originalScale;
+
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        //originalScale = transformParent.lossyScale;
+        //transformParent.localScale *= scaleMultiplier;
+    }
 
     private void Awake()
     {
         GameEvents.OnPickupWeapon.AddListener(ResetScale);
     }
 
-    private void Start()
+    private void ResetScale(GameObject weapon)
     {
-        rb = GetComponent<Rigidbody>();
-        transform.localScale *= 1.2f;
-    }
-
-    private void ResetScale()
-    {
-        transform.localScale /= 1.2f;
+        if (weapon != gameObject) return;
+        Debug.Log("Resetting scale");
+        //transformParent.localScale = originalScale;
     }
 
     private void Update()
