@@ -142,7 +142,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         
         if (updatePhase == XRInteractionUpdateOrder.UpdatePhase.Fixed && isSelected && movementType == MovementType.VelocityTracking)
         {
-            //transform.localScale = originalScale;
+            transform.localScale = originalScale;
         }
     }
 }
