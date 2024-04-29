@@ -16,4 +16,5 @@ public static class GameEvents
     public static readonly UnityEvent<bool> OnAnimalOutlinesChanged = new UnityEvent<bool>();
     public static readonly UnityEvent<bool> OnItemOutlinesChanged = new UnityEvent<bool>();
     public static readonly UnityEvent<int> OnPlayerHealthChanged = new UnityEvent<int>();
+    public static readonly UnityEvent RobotCleanup = new UnityEvent();
 }
