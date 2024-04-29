@@ -51,7 +51,18 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         
         SetParentToXRRig();
         base.OnSelectEntered(interactor);
+
+        if (TryGetComponent(out Grenade grenade))
+        {
+            Drop();
+            grenade.ResetScale();
+            Grab();
+        }
     }
+    
+    
+    
+    
 
     protected override void OnSelectExited(SelectExitEventArgs interactor)
     {
@@ -83,17 +94,17 @@ public class XRGrabVelocityTracked : XRGrabInteractable
             transform.SetParent(selector.transform); 
         }
         
-        var gunManager = GetComponent<BaseGunManager>();
-        if (gunManager == null) return;
-        
-        gunManager.ChangeWeapon();
-
-        if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+        if (TryGetComponent(out BaseGunManager gunManager))
         {
-            Backpack.Instance.ChangeWeapon(gunManager.prefab);
+            gunManager.ChangeWeapon();
+
+            if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+            {
+                Backpack.Instance.ChangeWeapon(gunManager.prefab);
+            }
         }
         
-        GameEvents.OnPickupWeapon?.Invoke();
+        GameEvents.OnPickupWeapon?.Invoke(gameObject);
     }
     
     private IEnumerator SetParentToWorldCoroutine()
@@ -128,9 +139,10 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     public override void ProcessInteractable(XRInteractionUpdateOrder.UpdatePhase updatePhase)
     {
         base.ProcessInteractable(updatePhase);
+        
         if (updatePhase == XRInteractionUpdateOrder.UpdatePhase.Fixed && isSelected && movementType == MovementType.VelocityTracking)
         {
-            transform.localScale = originalScale;
+            //transform.localScale = originalScale;
         }
     }
 }

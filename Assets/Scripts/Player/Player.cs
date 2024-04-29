@@ -37,6 +37,17 @@ public class Player : MonoBehaviour, IDamageable
     public Transform target;
 
     private bool Recentered;
+    
+    [Header("Dash Settings")]
+    [SerializeField] private float dashDistance = 5f;
+    [SerializeField] private float dashCooldown = 5f;
+    [SerializeField] private float lerpSpeed = 0.2f;
+    [SerializeField] private Transform cameraOffset;
+    [SerializeField] private LayerMask dashIgnoreLayers;
+    private bool canDash = true;
+    private XRIDefaultInputActions inputActions;
+    private Vector3 lastNonZeroVelocity;
+    private Vector3 lastPosition;
 
     public void Recenter()
     {
@@ -54,8 +65,6 @@ public class Player : MonoBehaviour, IDamageable
     }
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
-        String[] disallowedTags = {"Player", "Weapon"};
-        
         if (!weaponRef.gameObject.CompareTag("EnemyBullet")) { return; }
         
         Health -= amount;
@@ -67,11 +76,6 @@ public class Player : MonoBehaviour, IDamageable
         {
             GameEvents.OnPlayerDied?.Invoke();
         }
-
-        /*if (!disallowedTags.Contains(col.tag))
-        {
-            Destroy(weaponRef);
-        }*/
     }
     
     private void Awake()
@@ -79,6 +83,10 @@ public class Player : MonoBehaviour, IDamageable
         rb = GetComponent<Rigidbody>();
         Health = MaxHealth;
         continuousMoveProvider = GetComponent<ContinuousMoveProviderBase>();
+        inputActions = new XRIDefaultInputActions();
+        inputActions.XRIRightHand.Dash.performed += _ => Dash();
+        lastNonZeroVelocity = transform.forward;
+        lastPosition = transform.position;
         
         if (Instance != null && Instance != this)
         {
@@ -96,6 +104,13 @@ public class Player : MonoBehaviour, IDamageable
         if (continuousMoveProvider.locomotionPhase == LocomotionPhase.Moving)
         {
             AudioManager.Instance.PlaySFX(playerFootsteps, transform, 0.5f);
+        }
+        
+        // Update lastNonZeroVelocity if the player's position has changed
+        if (transform.position != lastPosition)
+        {
+            lastNonZeroVelocity = (transform.position - lastPosition).normalized;
+            lastPosition = transform.position;
         }
     }
 
@@ -122,7 +137,7 @@ public class Player : MonoBehaviour, IDamageable
         // position and velocity of the rigid body. 
         var positionAtEndOfFrame = rb.position + rb.velocity * Time.deltaTime;
         
-        // Adjusts the calculated position to be within the allowed y axis range.
+        // Adjusts the calculated position to be within the allowed y-axis range.
         positionAtEndOfFrame.y = Mathf.Clamp(positionAtEndOfFrame.y, -math.INFINITY, yLimit);
         // Calculates a new velocity that will take the player to the adjusted position which is inside the x range.
         var clampedVelocity = (positionAtEndOfFrame - rb.position) / Time.deltaTime;
@@ -140,5 +155,53 @@ public class Player : MonoBehaviour, IDamageable
     public GameObject[] GetHands()
     {
         return hands;
+    }
+
+    private void Dash()
+    {
+        if (!canDash) return;
+
+        // Use the last non-zero velocity for the dash direction
+        var dashDirection = lastNonZeroVelocity;
+        var targetPosition = transform.position + dashDirection * dashDistance;
+
+        // Check if the path to the target position intersects with any colliders
+        if (!Physics.Linecast(transform.position, targetPosition, dashIgnoreLayers))
+        {
+            // If it doesn't, start the dash coroutine
+            StartCoroutine(SmoothDash(transform.position, targetPosition, lerpSpeed));
+        }
+    }
+
+    
+    
+    private IEnumerator SmoothDash(Vector3 start, Vector3 end, float duration)
+    {
+        var elapsed = 0f;
+        while (elapsed < duration)
+        {
+            transform.position = Vector3.Lerp(start, end, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        transform.position = end;
+        StartCoroutine(DashCooldown());
+    }
+    
+    IEnumerator DashCooldown()
+    {
+        canDash = false;
+        yield return new WaitForSeconds(dashCooldown);
+        canDash = true;
+    }
+    
+    private void OnEnable()
+    {
+        inputActions.XRIRightHand.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActions.XRIRightHand.Disable();
     }
 }

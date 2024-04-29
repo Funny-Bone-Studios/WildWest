@@ -65,8 +65,10 @@ public class GameManager : MonoBehaviour
         currentState = BoxState.OutOfBox;
     }
 
-    private void OnWeaponPickup()
+    private void OnWeaponPickup(GameObject weapon)
     {
+        if (!weapon.TryGetComponent(out BaseGunManager _)) return;
+        
         switch (currentState)
         {
             case BoxState.InBox:

@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <bulletSpeed>k__BackingField: 50
-  <Damage>k__BackingField: 3
+  <Damage>k__BackingField: 2
   bullet: {fileID: 1190613028808608853, guid: 39a140b2eae307e4db055ec6ebb4171f, type: 3}
   bulletShootPos: {fileID: 7639819195190737609}
 --- !u!1 &4310900110639163171
@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389edd6ec7a2c534fb139fb728b5376d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MaxHealth>k__BackingField: 25
+  <MaxHealth>k__BackingField: 15
   isDead: 0
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
@@ -772,7 +772,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 6254244407826518584, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: ef70063e02831a54ea88db0fef3c896a, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -782,8 +782,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 3.98
+  MaxDistance: 9.38
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -818,7 +818,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.6
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -833,7 +833,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.7083333
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1073,6 +1073,7 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 7658152298430370051}
   tickTime: 3
+  scaleMultiplier: 2
 --- !u!1 &1113608606388287099 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1033685646114967798, guid: 639adb86afb373c43b817b3018086101, type: 3}

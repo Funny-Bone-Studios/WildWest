@@ -1,5 +1,53 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!244 &-8080996246538223599
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: eee4bcbead3f28143a00ff236afc1e93
+  m_EffectName: OculusSpatializerReflection
+  m_MixLevel: 28c674c271549334d99dfe7812daab26
+  m_Parameters:
+  - m_ParameterName: GScale
+    m_GUID: 3dd0edddf3761d747830d2466efcd887
+  - m_ParameterName: E.Rflt On
+    m_GUID: b98ff414eeb2abc41800b8a2c8f2a1ce
+  - m_ParameterName: E.Rflt Rev On
+    m_GUID: c15906bfb915420479828b1cfd43abe0
+  - m_ParameterName: Room X
+    m_GUID: 668e313634cc4ce48ba51e789a10283c
+  - m_ParameterName: Room Y
+    m_GUID: 9d42d5711fbd08c4a90a0b91539e13e4
+  - m_ParameterName: Room Z
+    m_GUID: ed4c3115f4dca4846a0cc8ecacf941eb
+  - m_ParameterName: Left
+    m_GUID: eeef3d5ffbc052e45a25f438c7389071
+  - m_ParameterName: Right
+    m_GUID: 1b99ef761023e8347b53e8cecbe0b927
+  - m_ParameterName: Up
+    m_GUID: a4d23197758bde94098336a536d2e9fd
+  - m_ParameterName: Down
+    m_GUID: 6054f70dcce26c247bb98fe3c988798e
+  - m_ParameterName: Behind
+    m_GUID: 9eaa75bb9c94414488df9617b66e51d7
+  - m_ParameterName: Front
+    m_GUID: 6c1d19b8d6f0efa4291ad311841ff50f
+  - m_ParameterName: Shared Rev Min
+    m_GUID: 897b54c35046c944fba99d3f99d24893
+  - m_ParameterName: Shared Rev Max
+    m_GUID: 9761834135df96a449e6a0ea6bdf862b
+  - m_ParameterName: Shared Rev Wet
+    m_GUID: ee0ba09113e3a324f99da91b9e32cbc8
+  - m_ParameterName: Prop Quality
+    m_GUID: d178d9d9775724e4aa8cb90b7c9e7b15
+  - m_ParameterName: Voice Limit
+    m_GUID: f634d131afa788a4a8c0604908ec2c25
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &-7511054708447504933
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -230,6 +278,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 4346979762242486708}
+  - {fileID: -8080996246538223599}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

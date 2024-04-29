@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389edd6ec7a2c534fb139fb728b5376d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MaxHealth>k__BackingField: 25
+  <MaxHealth>k__BackingField: 15
   isDead: 0
   deathSounds:
   - {fileID: 8300000, guid: 8b55a794f81905a45be6c65a4c3e7aa7, type: 3}
@@ -216,6 +216,10 @@ MonoBehaviour:
   parentedRobot: {fileID: 0}
   critLight: {fileID: 0}
   sparks: {fileID: 0}
+  enemyGun: {fileID: 0}
+  enemyGunSpawnChance: 0
+  enemyHead: {fileID: 0}
+  enemyHeadSpawnChance: 0
   wanderRadius: 2
   wanderWaitTime: 5
   chaseRange: 79
@@ -1043,6 +1047,7 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
+  <Range>k__BackingField: 0
   <BulletShootPos>k__BackingField:
   - {fileID: 8658868758811669494}
   isPlayerGun: 0
@@ -1056,6 +1061,8 @@ MonoBehaviour:
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 1016821863110157967}
+  intensity: 0
+  duration: 0
 --- !u!1 &2257216531607049309 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5751140918302930466, guid: 8cd70369d99fc434d9788eeb5348430d, type: 3}

@@ -1139,6 +1139,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "Dash",
+                    "type": "Button",
+                    "id": "876d9446-b6ee-44e0-8d47-14bce1bacd99",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1348,6 +1357,17 @@
                     "processors": "",
                     "groups": "Generic XR Controller",
                     "action": "Aim Flags",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0f4b59a6-db9c-4797-b3da-32b3f9a53a0c",
+                    "path": "<XRController>{RightHand}/primaryButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Dash",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -2213,40 +2233,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Click",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Debug",
-            "id": "d3701fcf-3d13-4fb9-89fb-676587d4869f",
-            "actions": [],
-            "bindings": []
-        },
-        {
-            "name": "Utility",
-            "id": "723e568e-13a1-49e1-908b-a110e015e82a",
-            "actions": [
-                {
-                    "name": "SettingsMenu",
-                    "type": "Button",
-                    "id": "9167962a-fd73-4ad0-ab7d-c45ee76952a8",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "fb428fc4-9f92-4ba6-9431-045142257f4c",
-                    "path": "<XRController>{RightHand}/primaryButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Generic XR Controller",
-                    "action": "SettingsMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

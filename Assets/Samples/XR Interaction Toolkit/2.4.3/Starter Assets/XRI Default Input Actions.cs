@@ -1161,6 +1161,15 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Dash"",
+                    ""type"": ""Button"",
+                    ""id"": ""876d9446-b6ee-44e0-8d47-14bce1bacd99"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -1370,6 +1379,17 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": ""Generic XR Controller"",
                     ""action"": ""Aim Flags"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0f4b59a6-db9c-4797-b3da-32b3f9a53a0c"",
+                    ""path"": ""<XRController>{RightHand}/primaryButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Dash"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -2239,40 +2259,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""isPartOfComposite"": false
                 }
             ]
-        },
-        {
-            ""name"": ""Debug"",
-            ""id"": ""d3701fcf-3d13-4fb9-89fb-676587d4869f"",
-            ""actions"": [],
-            ""bindings"": []
-        },
-        {
-            ""name"": ""Utility"",
-            ""id"": ""723e568e-13a1-49e1-908b-a110e015e82a"",
-            ""actions"": [
-                {
-                    ""name"": ""SettingsMenu"",
-                    ""type"": ""Button"",
-                    ""id"": ""9167962a-fd73-4ad0-ab7d-c45ee76952a8"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                }
-            ],
-            ""bindings"": [
-                {
-                    ""name"": """",
-                    ""id"": ""fb428fc4-9f92-4ba6-9431-045142257f4c"",
-                    ""path"": ""<XRController>{RightHand}/primaryButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Generic XR Controller"",
-                    ""action"": ""SettingsMenu"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                }
-            ]
         }
     ],
     ""controlSchemes"": [
@@ -2394,6 +2380,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRIRightHand_PinchPosition = m_XRIRightHand.FindAction("Pinch Position", throwIfNotFound: true);
         m_XRIRightHand_PokePosition = m_XRIRightHand.FindAction("Poke Position", throwIfNotFound: true);
         m_XRIRightHand_PokeRotation = m_XRIRightHand.FindAction("Poke Rotation", throwIfNotFound: true);
+        m_XRIRightHand_Dash = m_XRIRightHand.FindAction("Dash", throwIfNotFound: true);
         // XRI RightHand Interaction
         m_XRIRightHandInteraction = asset.FindActionMap("XRI RightHand Interaction", throwIfNotFound: true);
         m_XRIRightHandInteraction_Select = m_XRIRightHandInteraction.FindAction("Select", throwIfNotFound: true);
@@ -2425,11 +2412,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRIUI_ScrollWheel = m_XRIUI.FindAction("ScrollWheel", throwIfNotFound: true);
         m_XRIUI_MiddleClick = m_XRIUI.FindAction("MiddleClick", throwIfNotFound: true);
         m_XRIUI_RightClick = m_XRIUI.FindAction("RightClick", throwIfNotFound: true);
-        // Debug
-        m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
-        // Utility
-        m_Utility = asset.FindActionMap("Utility", throwIfNotFound: true);
-        m_Utility_SettingsMenu = m_Utility.FindAction("SettingsMenu", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -2950,6 +2932,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_XRIRightHand_PinchPosition;
     private readonly InputAction m_XRIRightHand_PokePosition;
     private readonly InputAction m_XRIRightHand_PokeRotation;
+    private readonly InputAction m_XRIRightHand_Dash;
     public struct XRIRightHandActions
     {
         private @XRIDefaultInputActions m_Wrapper;
@@ -2965,6 +2948,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         public InputAction @PinchPosition => m_Wrapper.m_XRIRightHand_PinchPosition;
         public InputAction @PokePosition => m_Wrapper.m_XRIRightHand_PokePosition;
         public InputAction @PokeRotation => m_Wrapper.m_XRIRightHand_PokeRotation;
+        public InputAction @Dash => m_Wrapper.m_XRIRightHand_Dash;
         public InputActionMap Get() { return m_Wrapper.m_XRIRightHand; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -3007,6 +2991,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @PokeRotation.started += instance.OnPokeRotation;
             @PokeRotation.performed += instance.OnPokeRotation;
             @PokeRotation.canceled += instance.OnPokeRotation;
+            @Dash.started += instance.OnDash;
+            @Dash.performed += instance.OnDash;
+            @Dash.canceled += instance.OnDash;
         }
 
         private void UnregisterCallbacks(IXRIRightHandActions instance)
@@ -3044,6 +3031,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @PokeRotation.started -= instance.OnPokeRotation;
             @PokeRotation.performed -= instance.OnPokeRotation;
             @PokeRotation.canceled -= instance.OnPokeRotation;
+            @Dash.started -= instance.OnDash;
+            @Dash.performed -= instance.OnDash;
+            @Dash.canceled -= instance.OnDash;
         }
 
         public void RemoveCallbacks(IXRIRightHandActions instance)
@@ -3375,90 +3365,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         }
     }
     public XRIUIActions @XRIUI => new XRIUIActions(this);
-
-    // Debug
-    private readonly InputActionMap m_Debug;
-    private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
-    public struct DebugActions
-    {
-        private @XRIDefaultInputActions m_Wrapper;
-        public DebugActions(@XRIDefaultInputActions wrapper) { m_Wrapper = wrapper; }
-        public InputActionMap Get() { return m_Wrapper.m_Debug; }
-        public void Enable() { Get().Enable(); }
-        public void Disable() { Get().Disable(); }
-        public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(DebugActions set) { return set.Get(); }
-        public void AddCallbacks(IDebugActions instance)
-        {
-            if (instance == null || m_Wrapper.m_DebugActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_DebugActionsCallbackInterfaces.Add(instance);
-        }
-
-        private void UnregisterCallbacks(IDebugActions instance)
-        {
-        }
-
-        public void RemoveCallbacks(IDebugActions instance)
-        {
-            if (m_Wrapper.m_DebugActionsCallbackInterfaces.Remove(instance))
-                UnregisterCallbacks(instance);
-        }
-
-        public void SetCallbacks(IDebugActions instance)
-        {
-            foreach (var item in m_Wrapper.m_DebugActionsCallbackInterfaces)
-                UnregisterCallbacks(item);
-            m_Wrapper.m_DebugActionsCallbackInterfaces.Clear();
-            AddCallbacks(instance);
-        }
-    }
-    public DebugActions @Debug => new DebugActions(this);
-
-    // Utility
-    private readonly InputActionMap m_Utility;
-    private List<IUtilityActions> m_UtilityActionsCallbackInterfaces = new List<IUtilityActions>();
-    private readonly InputAction m_Utility_SettingsMenu;
-    public struct UtilityActions
-    {
-        private @XRIDefaultInputActions m_Wrapper;
-        public UtilityActions(@XRIDefaultInputActions wrapper) { m_Wrapper = wrapper; }
-        public InputAction @SettingsMenu => m_Wrapper.m_Utility_SettingsMenu;
-        public InputActionMap Get() { return m_Wrapper.m_Utility; }
-        public void Enable() { Get().Enable(); }
-        public void Disable() { Get().Disable(); }
-        public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(UtilityActions set) { return set.Get(); }
-        public void AddCallbacks(IUtilityActions instance)
-        {
-            if (instance == null || m_Wrapper.m_UtilityActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_UtilityActionsCallbackInterfaces.Add(instance);
-            @SettingsMenu.started += instance.OnSettingsMenu;
-            @SettingsMenu.performed += instance.OnSettingsMenu;
-            @SettingsMenu.canceled += instance.OnSettingsMenu;
-        }
-
-        private void UnregisterCallbacks(IUtilityActions instance)
-        {
-            @SettingsMenu.started -= instance.OnSettingsMenu;
-            @SettingsMenu.performed -= instance.OnSettingsMenu;
-            @SettingsMenu.canceled -= instance.OnSettingsMenu;
-        }
-
-        public void RemoveCallbacks(IUtilityActions instance)
-        {
-            if (m_Wrapper.m_UtilityActionsCallbackInterfaces.Remove(instance))
-                UnregisterCallbacks(instance);
-        }
-
-        public void SetCallbacks(IUtilityActions instance)
-        {
-            foreach (var item in m_Wrapper.m_UtilityActionsCallbackInterfaces)
-                UnregisterCallbacks(item);
-            m_Wrapper.m_UtilityActionsCallbackInterfaces.Clear();
-            AddCallbacks(instance);
-        }
-    }
-    public UtilityActions @Utility => new UtilityActions(this);
     private int m_GenericXRControllerSchemeIndex = -1;
     public InputControlScheme GenericXRControllerScheme
     {
@@ -3548,6 +3454,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         void OnPinchPosition(InputAction.CallbackContext context);
         void OnPokePosition(InputAction.CallbackContext context);
         void OnPokeRotation(InputAction.CallbackContext context);
+        void OnDash(InputAction.CallbackContext context);
     }
     public interface IXRIRightHandInteractionActions
     {
@@ -3582,12 +3489,5 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         void OnScrollWheel(InputAction.CallbackContext context);
         void OnMiddleClick(InputAction.CallbackContext context);
         void OnRightClick(InputAction.CallbackContext context);
-    }
-    public interface IDebugActions
-    {
-    }
-    public interface IUtilityActions
-    {
-        void OnSettingsMenu(InputAction.CallbackContext context);
     }
 }
