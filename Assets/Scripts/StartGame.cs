@@ -16,17 +16,5 @@ public class StartGame : MonoBehaviour
         {
             GameEvents.OnGameStart?.Invoke(other);
         }
-        /*else if (other.gameObject.CompareTag("Weapon") && podiumAnimator.GetBool(HasGun))
-        {
-            GameEvents.OnGameStart?.Invoke(other);
-        }*/
     }
-
-    /*private void OnCollisionEnter(Collision other)
-    {
-        if (other.gameObject.CompareTag("Weapon") && podiumAnimator.GetBool(HasGun))
-        {
-            GameEvents.OnGameStart?.Invoke(other.collider); 
-        }
-    }*/
 }

@@ -935,11 +935,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 0
-  velocityThrowCap: 1
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!114 &3555027313942976941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -970,7 +966,6 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 1033943005298008099}
-  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
@@ -1154,7 +1149,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4769233296903422256}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 
@@ -1164,6 +1159,8 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 3350710505463647487}
   tickTime: 3
+  scaleMultiplier: 2
+  transformParent: {fileID: 0}
 --- !u!114 &4861121880143458044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1178,11 +1175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 0
-  velocityThrowCap: 1
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!4 &5360753919415388760 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2097668971642809818, guid: e3910869363befc42bb6b05b913c6893, type: 3}

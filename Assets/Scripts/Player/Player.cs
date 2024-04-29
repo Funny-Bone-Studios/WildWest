@@ -42,8 +42,12 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private float dashDistance = 5f;
     [SerializeField] private float dashCooldown = 5f;
     [SerializeField] private float lerpSpeed = 0.2f;
+    [SerializeField] private Transform cameraOffset;
+    [SerializeField] private LayerMask dashIgnoreLayers;
     private bool canDash = true;
     private XRIDefaultInputActions inputActions;
+    private Vector3 lastNonZeroVelocity;
+    private Vector3 lastPosition;
 
     public void Recenter()
     {
@@ -61,8 +65,6 @@ public class Player : MonoBehaviour, IDamageable
     }
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
-        String[] disallowedTags = {"Player", "Weapon"};
-        
         if (!weaponRef.gameObject.CompareTag("EnemyBullet")) { return; }
         
         Health -= amount;
@@ -74,11 +76,6 @@ public class Player : MonoBehaviour, IDamageable
         {
             GameEvents.OnPlayerDied?.Invoke();
         }
-
-        /*if (!disallowedTags.Contains(col.tag))
-        {
-            Destroy(weaponRef);
-        }*/
     }
     
     private void Awake()
@@ -88,6 +85,8 @@ public class Player : MonoBehaviour, IDamageable
         continuousMoveProvider = GetComponent<ContinuousMoveProviderBase>();
         inputActions = new XRIDefaultInputActions();
         inputActions.XRIRightHand.Dash.performed += _ => Dash();
+        lastNonZeroVelocity = transform.forward;
+        lastPosition = transform.position;
         
         if (Instance != null && Instance != this)
         {
@@ -105,6 +104,13 @@ public class Player : MonoBehaviour, IDamageable
         if (continuousMoveProvider.locomotionPhase == LocomotionPhase.Moving)
         {
             AudioManager.Instance.PlaySFX(playerFootsteps, transform, 0.5f);
+        }
+        
+        // Update lastNonZeroVelocity if the player's position has changed
+        if (transform.position != lastPosition)
+        {
+            lastNonZeroVelocity = (transform.position - lastPosition).normalized;
+            lastPosition = transform.position;
         }
     }
 
@@ -155,22 +161,19 @@ public class Player : MonoBehaviour, IDamageable
     {
         if (!canDash) return;
 
-        var targetPosition = transform.position + transform.forward * dashDistance;
+        // Use the last non-zero velocity for the dash direction
+        var dashDirection = lastNonZeroVelocity;
+        var targetPosition = transform.position + dashDirection * dashDistance;
 
         // Check if the path to the target position intersects with any colliders
-        if (!Physics.Linecast(transform.position, targetPosition))
+        if (!Physics.Linecast(transform.position, targetPosition, dashIgnoreLayers))
         {
             // If it doesn't, start the dash coroutine
             StartCoroutine(SmoothDash(transform.position, targetPosition, lerpSpeed));
         }
     }
 
-    IEnumerator DashCooldown()
-    {
-        canDash = false;
-        yield return new WaitForSeconds(dashCooldown);
-        canDash = true;
-    }
+    
     
     private IEnumerator SmoothDash(Vector3 start, Vector3 end, float duration)
     {
@@ -183,6 +186,13 @@ public class Player : MonoBehaviour, IDamageable
         }
         transform.position = end;
         StartCoroutine(DashCooldown());
+    }
+    
+    IEnumerator DashCooldown()
+    {
+        canDash = false;
+        yield return new WaitForSeconds(dashCooldown);
+        canDash = true;
     }
     
     private void OnEnable()
