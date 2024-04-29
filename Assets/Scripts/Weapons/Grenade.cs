@@ -36,7 +36,6 @@ public class Grenade : MonoBehaviour
 
     public void ResetScale()
     {
-        Debug.Log("Resetting scale");
         transform.localScale = originalScale;
     }
 
