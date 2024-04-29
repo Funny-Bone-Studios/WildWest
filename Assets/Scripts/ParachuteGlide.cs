@@ -50,6 +50,7 @@ public class ParachuteGlide : MonoBehaviour
         instantiatedFlare = Instantiate(flarePrefab, flarePosition, Quaternion.identity);
         
         animalOutline = animalRig.transform.GetComponent<Outline>();
+        animalOutline.enabled = Settings.Instance.toggleAnimalOutlines;
         
         navAgent = GetComponent<NavMeshAgent>();
         

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -10,13 +11,21 @@ public class Settings : MonoBehaviour
     public static Settings Instance { get; private set; }
 
     [SerializeField] private InputActionReference MenuButton;
-    [SerializeField] private Slider volumeSlider;
+    
+    [SerializeField] private Slider mainVolumeSlider;
+    [SerializeField] private Slider musicVolumeSlider;
+    [SerializeField] private Slider sfxVolumeSlider;
+    
+    
     [SerializeField] private Slider vignetteScaleSlider;
-    [SerializeField] private TunnelingVignetteController vignette;
     [SerializeField] private GameObject vignetteScaleLabel;
+    [SerializeField] private TunnelingVignetteController vignette;
+    
+    [SerializeField] private GameObject[] pages;
     [SerializeField] private Button nextButton;
     [SerializeField] private Button previousButton;
-    [SerializeField] private GameObject[] pages;
+    
+    [SerializeField] private AudioMixer masterAudioMixer;
 
     public bool toggleItemOutlines { get; private set; } = true;
     public bool toggleAnimalOutlines { get; private set; } = true;
@@ -40,7 +49,7 @@ public class Settings : MonoBehaviour
     
     private void Start()
     {
-        volumeSlider.value = AudioListener.volume;
+        //volumeSlider.value = AudioListener.volume;
         vignetteScaleSlider.value = vignette.defaultParameters.apertureSize;
         gameObject.SetActive(false);
     }
@@ -100,10 +109,23 @@ public class Settings : MonoBehaviour
     {
         vignette.defaultParameters.apertureSize = vignetteScaleSlider.value;
     }
-
-    public void AdjustVolume()
+    
+    public void AdjustMainVolume()
     {
-        AudioListener.volume = volumeSlider.value;
+        var volumeInDecibels = 20.0f * Mathf.Log10(mainVolumeSlider.value);
+        masterAudioMixer.SetFloat("masterVolume", mainVolumeSlider.value);
+    }
+
+    public void AdjustMusicVolume()
+    {
+        var volumeInDecibels = 20.0f * Mathf.Log10(musicVolumeSlider.value);
+        masterAudioMixer.SetFloat("musicVolume", musicVolumeSlider.value);
+    }
+    
+    public void AdjustSfxVolume()
+    {
+        var volumeInDecibels = 20.0f * Mathf.Log10(sfxVolumeSlider.value);
+        masterAudioMixer.SetFloat("sfxVolume", sfxVolumeSlider.value);
     }
     
     public void ToggleMovementVignette()
@@ -141,23 +163,23 @@ public class Settings : MonoBehaviour
     public void ToggleEnemyOutlines(Toggle toggle)
     {
         toggleEnemyOutlines = toggle.isOn;
-        
+        GameEvents.OnEnemyOutlinesChanged?.Invoke(toggleEnemyOutlines);
     }
     
     public void ToggleAnimalOutlines(Toggle toggle)
     {
         toggleAnimalOutlines = toggle.isOn;
+        GameEvents.OnAnimalOutlinesChanged?.Invoke(toggleAnimalOutlines);
         
     }
     
     public void ToggleItemOutlines(Toggle toggle)
     {
         toggleItemOutlines = toggle.isOn;
-        Debug.Log(toggleItemOutlines);
+        GameEvents.OnItemOutlinesChanged?.Invoke(toggleItemOutlines);
+        //Debug.Log(toggleItemOutlines);
         
     }
-    
-    
     
     public void ExitGame()
     {

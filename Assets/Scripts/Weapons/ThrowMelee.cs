@@ -15,8 +15,8 @@ public class ThrowMelee : MonoBehaviour
     private XRGrabInteractable grabInteractable;
     private bool isThrown;
 
-    private float velocityThrowCap = 1f;
-    private float velocityMeleeCap = 1f;
+    private float velocityThrowCap = 0.3f;
+    private float velocityMeleeCap = 0.3f;
     
     private void Start()
     {
@@ -56,11 +56,11 @@ public class ThrowMelee : MonoBehaviour
     {
         if (!isThrown) return;
 
-        if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
+        if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee && isThrown)
         {
             AudioManager.Instance.PlaySFX(swingSound, transform, 0.5f);
         }
-        else if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
+        else if (rb.velocity.magnitude >= velocityThrowCap && canThrow && isThrown)
         {
             if (GameManager.Instance.currentState == GameManager.BoxState.InBox) return;
             AudioManager.Instance.PlaySFX(swingSound, transform, 0.5f);
@@ -80,19 +80,21 @@ public class ThrowMelee : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         if (!isThrown) return;
-        if (!collision.gameObject.CompareTag("Body")) return;
         
-        if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
+        if (collision.gameObject.CompareTag("Body"))
         {
-            TriggerHaptic();
-            Damage();
-            isThrown = false;
-            currentInteractor = null;
-        }
-        else if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
-        {
-            TriggerHaptic();
-            Damage();
+            if (rb.velocity.magnitude >= velocityThrowCap && canThrow)
+            {
+                TriggerHaptic();
+                Damage();
+                isThrown = false;
+                currentInteractor = null;
+            }
+            else if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee)
+            {
+                TriggerHaptic();
+                Damage();
+            }
         }
         else
         {

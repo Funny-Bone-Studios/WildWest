@@ -48,6 +48,7 @@ MonoBehaviour:
   startMusic: {fileID: 8300000, guid: a601c5c9df6a2f042bbf535f374a9c10, type: 3}
   gameMusic: {fileID: 8300000, guid: 34fa439dbaa39554d90919e5eb9f63b5, type: 3}
   transitionMusic: {fileID: 8300000, guid: 9c64af28e5cfad6459286e8ec07aeace, type: 3}
+  sfxMixerGroup: {fileID: 6254244407826518584, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
 --- !u!82 &4347686764775215439
 AudioSource:
   m_ObjectHideFlags: 0
@@ -57,7 +58,7 @@ AudioSource:
   m_GameObject: {fileID: 859181197358892086}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -7511054708447504933, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.8

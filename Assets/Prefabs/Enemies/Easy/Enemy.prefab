@@ -189,7 +189,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
   soundEffectsMixerGroup: {fileID: 0}
   enemyExplodeSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
-  enemyFallApartSound: {fileID: 8300000, guid: 8ca0a96870385814ea782d6368e00277, type: 3}
   gun: {fileID: 8061659058194598298}
   enemyShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
   riggedRobot: {fileID: 1397371730561506741}
@@ -899,18 +898,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4861121880143458044}
-    - targetCorrespondingSourceObject: {fileID: 1537675751985096370, guid: e3910869363befc42bb6b05b913c6893, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5675020825777246685}
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: 7
       addedObject: {fileID: 4384955595037524873}
     - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: 8
       addedObject: {fileID: 3555027313942976941}
-    - targetCorrespondingSourceObject: {fileID: 6422166286928758689, guid: e3910869363befc42bb6b05b913c6893, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4908991523344173563}
     - targetCorrespondingSourceObject: {fileID: 4023600263331513340, guid: e3910869363befc42bb6b05b913c6893, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3980569642441441325}
@@ -980,18 +973,6 @@ MonoBehaviour:
   rb: {fileID: 954735944003880098}
   intensity: 0.481
   duration: 0.2
---- !u!114 &4908991523344173563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1033943005298008099}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1254071260824380783 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5052485399136420589, guid: e3910869363befc42bb6b05b913c6893, type: 3}
@@ -1042,7 +1023,7 @@ AudioSource:
   m_GameObject: {fileID: 1397371730561506741}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6254244407826518584, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -1194,18 +1175,6 @@ MonoBehaviour:
   canThrow: 1
   canMelee: 0
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
---- !u!114 &5675020825777246685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4769233296903422256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &5360753919415388760 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2097668971642809818, guid: e3910869363befc42bb6b05b913c6893, type: 3}

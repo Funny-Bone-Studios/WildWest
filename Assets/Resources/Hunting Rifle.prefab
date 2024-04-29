@@ -16,8 +16,6 @@ GameObject:
   - component: {fileID: 3658888453464709913}
   - component: {fileID: 6679672945332728962}
   - component: {fileID: 6273266885297096830}
-  - component: {fileID: 5603523892019265857}
-  - component: {fileID: 1929112568215883018}
   m_Layer: 7
   m_Name: Hunting Rifle
   m_TagString: Weapon
@@ -179,34 +177,10 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5603523892019265857}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: ControlHands
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5603523892019265857}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: ControlHands
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -368,30 +342,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!114 &5603523892019265857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 296440767004159540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1929112568215883018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 296440767004159540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2567940185461533292
 GameObject:
   m_ObjectHideFlags: 0

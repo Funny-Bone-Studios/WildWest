@@ -29,9 +29,8 @@ public class Enemy : MonoBehaviour, IDamageable
     private Animator critLightAnim;
     private Outline enemyOutline;
     
-    [SerializeField] private AudioMixerGroup soundEffectsMixerGroup;
     [SerializeField] private AudioClip enemyExplodeSound;
-    [SerializeField] private AudioClip enemyFallApartSound;
+    //[SerializeField] private AudioClip enemyFallApartSound;
     [SerializeField] private EnemyGun gun;
     [SerializeField] private AudioClip enemyShootSound;
     [SerializeField] private GameObject riggedRobot;
@@ -140,7 +139,7 @@ public class Enemy : MonoBehaviour, IDamageable
         
         if (!isDead)
         {
-            AudioManager.Instance.PlaySFX(deathSounds[Random.Range(0, deathSounds.Length)], transform, soundEffectsMixerGroup, 1f, 1f);
+            AudioManager.Instance.PlaySFX(deathSounds[Random.Range(0, deathSounds.Length)], transform, 1f, 1f);
             isDead = true;
             anim.Play("Die");
             critLightAnim.speed = 2f;
@@ -180,8 +179,8 @@ public class Enemy : MonoBehaviour, IDamageable
             }
         }
         
-        AudioManager.Instance.PlaySFX(enemyExplodeSound, transform, soundEffectsMixerGroup, 1f, 5f);
-        AudioManager.Instance.PlaySFX(enemyFallApartSound, transform, soundEffectsMixerGroup, 1f, 1f);
+        AudioManager.Instance.PlaySFX(enemyExplodeSound, transform, 1f, 5f);
+        //AudioManager.Instance.PlaySFX(enemyFallApartSound, transform, 1f, 1f);
         rb.isKinematic = true;
         rootRobotCollider.enabled = false;
         riggedRobot.SetActive(false);

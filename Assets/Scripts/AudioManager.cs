@@ -10,6 +10,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip startMusic;
     [SerializeField] private AudioClip gameMusic;
     [SerializeField] private AudioClip transitionMusic;
+    [SerializeField] private AudioMixerGroup sfxMixerGroup;
     
     private AudioSource audioSource;
     private float sfxCooldown;
@@ -50,17 +51,6 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        AudioSource.PlayClipAtPoint(clip, clipTransform.position, volume);
-        lastSFXTime[clip] = Time.time;
-        sfxCooldown = cooldown;
-    }
-    
-    public void PlaySFX(AudioClip clip, Transform clipTransform, AudioMixerGroup mixerGroup, float cooldown = 0f, float volume = 1f, float pitch = 1f)    {
-        if (lastSFXTime.ContainsKey(clip) && Time.time - lastSFXTime[clip] < cooldown)
-        {
-            return;
-        }
-
         // Create a new GameObject and attach an AudioSource to it.
         var audioSourceGameObject = new GameObject("TempAudio")
         {
@@ -70,15 +60,14 @@ public class AudioManager : MonoBehaviour
             }
         };
         var audioSourceInstance = audioSourceGameObject.AddComponent<AudioSource>();
+        audioSourceInstance.outputAudioMixerGroup = sfxMixerGroup;
         // Set the AudioClip and pitch, and play the sound.
         audioSourceInstance.clip = clip;
-        audioSourceInstance.pitch = pitch;
         audioSourceInstance.volume = volume;
-        audioSourceInstance.outputAudioMixerGroup = mixerGroup;
         audioSourceInstance.Play();
 
         // Adjust the destruction time based on the pitch.
-        var adjustedClipLength = clip.length / pitch;
+        var adjustedClipLength = clip.length;
 
         // Destroy the GameObject after the adjusted clip length.
         Destroy(audioSourceGameObject, adjustedClipLength);

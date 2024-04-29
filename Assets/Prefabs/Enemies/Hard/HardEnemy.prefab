@@ -186,9 +186,7 @@ MonoBehaviour:
   isDead: 0
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
-  soundEffectsMixerGroup: {fileID: 0}
   enemyExplodeSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
-  enemyFallApartSound: {fileID: 8300000, guid: 8ca0a96870385814ea782d6368e00277, type: 3}
   gun: {fileID: 8061659058194598298}
   enemyShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
   riggedRobot: {fileID: 201091804576032836}
@@ -691,9 +689,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 559760647893940801, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2376044931995817556}
-    - targetCorrespondingSourceObject: {fileID: 559760647893940801, guid: 639adb86afb373c43b817b3018086101, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3906396122848233115}
     - targetCorrespondingSourceObject: {fileID: 3474371597767746481, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8554142415156243857}
@@ -727,9 +722,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5454526083562511186, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3151150120711342969}
-    - targetCorrespondingSourceObject: {fileID: 5454526083562511186, guid: 639adb86afb373c43b817b3018086101, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8588862704104356759}
     - targetCorrespondingSourceObject: {fileID: 1033685646114967798, guid: 639adb86afb373c43b817b3018086101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5589622891201175848}
@@ -779,7 +771,7 @@ AudioSource:
   m_GameObject: {fileID: 201091804576032836}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6254244407826518584, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -1081,18 +1073,6 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 7658152298430370051}
   tickTime: 3
---- !u!114 &3906396122848233115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 497821383824825548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1113608606388287099 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1033685646114967798, guid: 639adb86afb373c43b817b3018086101, type: 3}
@@ -1659,14 +1639,13 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
-  <Range>k__BackingField: 0
+  <Range>k__BackingField: 250
   <BulletShootPos>k__BackingField:
   - {fileID: 8532486153508931995}
   isPlayerGun: 0
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
-  soundEffectsMixerGroup: {fileID: 0}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 5376849543655964127}
@@ -1691,18 +1670,6 @@ MonoBehaviour:
   canThrow: 1
   canMelee: 0
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
---- !u!114 &8588862704104356759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5376849543655964127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &6297833618411742926 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6217871228191686723, guid: 639adb86afb373c43b817b3018086101, type: 3}

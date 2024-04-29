@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,7 +24,14 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         }
     }
 
-protected override void Awake()
+    private void Start()
+    {
+        outlineVisual.enabled = Settings.Instance.toggleItemOutlines;
+        throwVelocityScale = 2f;
+        throwAngularVelocityScale = 2f;
+    }
+
+    protected override void Awake()
     {
         base.Awake();
         
@@ -61,7 +69,7 @@ protected override void Awake()
         SetParentToWorld();
         
         
-        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop && Settings.Instance.toggleItemOutlines) // Check if no other hand is holding the object
+        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop && Settings.Instance.toggleItemOutlines)
         {
             ToggleOutline(true);
         }
@@ -107,6 +115,12 @@ protected override void Awake()
     
     private void ToggleOutline(bool state)
     {
+        if (isSelected && Settings.Instance.toggleItemOutlines)
+        {
+            outlineVisual.enabled = false;
+            return;
+        }
+        
         if (outlineVisual == null) return;
         outlineVisual.enabled = state;
     }
