@@ -156,7 +156,6 @@ GameObject:
   - component: {fileID: 8780647355503663615}
   - component: {fileID: 2463740246560349903}
   - component: {fileID: 2842081211335089546}
-  - component: {fileID: 5795065815604813506}
   - component: {fileID: 3673815082804293450}
   - component: {fileID: 6695779680779260335}
   - component: {fileID: 736618518734121653}
@@ -230,18 +229,6 @@ MonoBehaviour:
   canThrow: 1
   canMelee: 0
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
---- !u!114 &5795065815604813506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6550105833420904608}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5738e4b63e3879a40841f631551dba4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3673815082804293450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,10 +256,10 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
+  soundEffectsMixerGroup: {fileID: 0}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 6550105833420904608}
-  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
@@ -329,19 +316,7 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5795065815604813506}
-        m_TargetAssemblyTypeName: HandController, Assembly-CSharp
-        m_MethodName: ControlHands
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []

@@ -187,8 +187,8 @@ MonoBehaviour:
   isDead: 0
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
+  soundEffectsMixerGroup: {fileID: 0}
   enemyExplodeSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
-  enemyFallApartSound: {fileID: 8300000, guid: 8ca0a96870385814ea782d6368e00277, type: 3}
   gun: {fileID: 8061659058194598298}
   enemyShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
   riggedRobot: {fileID: 1397371730561506741}
@@ -963,6 +963,7 @@ MonoBehaviour:
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
   gunShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
+  soundEffectsMixerGroup: {fileID: 0}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 1033943005298008099}
@@ -1022,7 +1023,7 @@ AudioSource:
   m_GameObject: {fileID: 1397371730561506741}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6254244407826518584, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1

@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     
     private bool buttonPressed;
     private int handContactCount;
+    private bool gameStarted;
     
     public enum BoxState
     {
@@ -53,6 +54,8 @@ public class GameManager : MonoBehaviour
 
     private void StartGame()
     {
+        if (gameStarted) return;
+        gameStarted = true;
         podiumAnimator.SetBool(ButtonPress, true);
         buttonPressed = true;
         boxAnimator.enabled = true;
