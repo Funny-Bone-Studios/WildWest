@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.75768685, g: 0.44156873, b: 0.32293597, a: 1}
+  m_IndirectSpecularColor: {r: 0.757673, g: 0.44155633, b: 0.32286075, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1778,6 +1778,10 @@ PrefabInstance:
       propertyPath: spawnLocations.Array.data[3]
       value: 
       objectReference: {fileID: 295419772}
+    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
+      propertyPath: items.Array.data[3].spawnChance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5914610891461061697, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

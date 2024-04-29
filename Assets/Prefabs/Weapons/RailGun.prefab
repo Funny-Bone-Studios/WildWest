@@ -318,11 +318,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 1190613028808608853, guid: ec41f92ec7742ce4b92d6911638bbd23, type: 3}
-  gunMaterialReloading: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
-  <Damage>k__BackingField: 999
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
+  <Damage>k__BackingField: 10
   <MaxAmmo>k__BackingField: 6
   <CurrentAmmo>k__BackingField: 0
-  <BulletSpeed>k__BackingField: 100
+  <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 1
   <BulletDestroyTime>k__BackingField: 5
   <Range>k__BackingField: 100
