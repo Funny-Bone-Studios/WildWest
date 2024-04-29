@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class XRGrabVelocityTracked : XRGrabInteractable
@@ -22,18 +24,29 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         }
     }
 
-protected override void Awake()
+    private void Start()
     {
-        base.Awake();
-        originalScale = transform.localScale;
+        outlineVisual.enabled = Settings.Instance.toggleItemOutlines;
+        throwVelocityScale = 2f;
+        throwAngularVelocityScale = 2f;
     }
 
-    protected override void OnSelectEntered(SelectEnterEventArgs interactor)
+    protected override void Awake()
     {
+        base.Awake();
+        
         if (TryGetComponent(out Outline outline))
         {
             outlineVisual = outline;
         }
+        
+        originalScale = transform.localScale;
+        GameEvents.OnItemOutlinesChanged?.AddListener(ToggleOutline);
+    }
+
+    protected override void OnSelectEntered(SelectEnterEventArgs interactor)
+    {
+        
         ToggleOutline(false);
         
         SetParentToXRRig();
@@ -66,7 +79,8 @@ protected override void Awake()
         
         SetParentToWorld();
         
-        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop) // Check if no other hand is holding the object
+        
+        if (interactorsSelecting.Count == 0 && EnableOutlineOnDrop && Settings.Instance.toggleItemOutlines)
         {
             ToggleOutline(true);
         }
@@ -112,6 +126,12 @@ protected override void Awake()
     
     private void ToggleOutline(bool state)
     {
+        if (isSelected && Settings.Instance.toggleItemOutlines)
+        {
+            outlineVisual.enabled = false;
+            return;
+        }
+        
         if (outlineVisual == null) return;
         outlineVisual.enabled = state;
     }

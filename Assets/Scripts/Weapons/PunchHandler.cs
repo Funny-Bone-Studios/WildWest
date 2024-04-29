@@ -23,15 +23,17 @@ public class PunchHandler : MonoBehaviour
     {
         controller = transform.parent.GetComponent<XRBaseController>();
     }
-
-    private void OnTriggerEnter(Collider col)
+    
+    private void OnTriggerStay(Collider col)
     {
+        if (!canPunch) return;
         var damageable = col.gameObject.GetComponent<IDamageable>();
         if (damageable is not Enemy) return;
-        if (isLeftHand && !HandManager.Instance.canPunchLHand) return; // Modify this line
-        if (!isLeftHand && !HandManager.Instance.canPunchRHand) return; // Modify this line
-        if (!canPunch) return;
-
+        if (isLeftHand && !HandManager.Instance.canPunchLHand) return;
+        if (!isLeftHand && !HandManager.Instance.canPunchRHand) return;
+        
+        canPunch = false;
+        
         damageable.ReceiveDamage(damageAmount, col);
 
         TriggerHaptic();
@@ -41,7 +43,6 @@ public class PunchHandler : MonoBehaviour
 
     private IEnumerator PunchCooldown()
     {
-        canPunch = false;
         yield return new WaitForSeconds(punchCooldown);
         canPunch = true;
     }

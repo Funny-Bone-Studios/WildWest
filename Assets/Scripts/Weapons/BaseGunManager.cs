@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public struct CumulativeWeaponEffects
@@ -128,7 +129,7 @@ public abstract class BaseGunManager : MonoBehaviour
 
     protected virtual void FireBullets()
     {
-        AudioManager.Instance.PlaySFX(gunShootSound, 1f, transform, 0f, 0.7f);
+        AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.7f);
 
         foreach (var position in BulletShootPos)
         {

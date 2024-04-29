@@ -13,5 +13,7 @@ public static class GameEvents
     public static readonly UnityEvent OnDroppedWeapon = new UnityEvent();
     public static readonly UnityEvent<GameObject> OnPickupWeapon = new UnityEvent<GameObject>();
     public static readonly UnityEvent<bool> OnEnemyOutlinesChanged = new UnityEvent<bool>();
+    public static readonly UnityEvent<bool> OnAnimalOutlinesChanged = new UnityEvent<bool>();
+    public static readonly UnityEvent<bool> OnItemOutlinesChanged = new UnityEvent<bool>();
     public static readonly UnityEvent<int> OnPlayerHealthChanged = new UnityEvent<int>();
 }

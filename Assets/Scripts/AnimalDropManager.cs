@@ -28,6 +28,8 @@ public class AnimalDropManager : MonoBehaviour
     
     private readonly List<GameObject> instantiatedAnimalDrops = new();
     private readonly List<GameObject> instantiatedItems = new();
+    
+    private int totalSpawnedAnimals = 0;
 
     private void Awake()
     {
@@ -45,7 +47,6 @@ public class AnimalDropManager : MonoBehaviour
 
     public void SpawnAnimal()
     {
-        
         if (availableSpawnLocations.Count == 0)
         {
             availableSpawnLocations.AddRange(spawnLocations);
@@ -53,23 +54,28 @@ public class AnimalDropManager : MonoBehaviour
 
         for (var i = 0; i < spawnAmount; i++)
         {
+            if (totalSpawnedAnimals >= spawnAmount)
+            {
+                break;
+            }
+
             const float yOffset = 50f;
-            
+
             var randIndex = Random.Range(0, availableSpawnLocations.Count);
             var randSpawnPoint = availableSpawnLocations[randIndex];
-            
+
             var position = randSpawnPoint.transform.position;
             var spawnPosition = new Vector3(position.x, position.y + yOffset, position.z);
 
             float[] rotations = { -90f, 0f, 90f, 180f };
             var randomRotation = rotations[Random.Range(0, rotations.Length)];
             var spawnRotation = Quaternion.Euler(0, randomRotation, 0);
-            
+
             var selectedAnimal = Instantiate(animalDrops[Random.Range(0, animalDrops.Length)], spawnPosition, spawnRotation);
 
             var parachuteScript = selectedAnimal.GetComponent<ParachuteGlide>();
             parachuteScript.canopy.GetComponent<MeshRenderer>().material = parachuteMaterials[Random.Range(0, parachuteMaterials.Length)];
-            
+
             var animalItemContainer = parachuteScript.itemContainer;
 
             instantiatedAnimalDrops.Add(selectedAnimal);
@@ -78,8 +84,10 @@ public class AnimalDropManager : MonoBehaviour
             {
                 InstantiateItem(animalItemContainer);
             }
-            
+
             availableSpawnLocations.RemoveAt(randIndex);
+
+            totalSpawnedAnimals++;
         }
     }
 
@@ -127,5 +135,6 @@ public class AnimalDropManager : MonoBehaviour
         
         instantiatedItems.Clear();
         availableSpawnLocations.Clear();
+        totalSpawnedAnimals = 0;
     }
 }

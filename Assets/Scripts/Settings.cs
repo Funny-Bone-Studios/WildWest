@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -8,12 +9,29 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class Settings : MonoBehaviour
 {
     public static Settings Instance { get; private set; }
-    public bool enemyOutlines = true;
 
     [SerializeField] private InputActionReference MenuButton;
-    [SerializeField] private Slider volumeSlider;
+    
+    [SerializeField] private Slider mainVolumeSlider;
+    [SerializeField] private Slider musicVolumeSlider;
+    [SerializeField] private Slider sfxVolumeSlider;
+    
+    
     [SerializeField] private Slider vignetteScaleSlider;
+    [SerializeField] private GameObject vignetteScaleLabel;
     [SerializeField] private TunnelingVignetteController vignette;
+    
+    [SerializeField] private GameObject[] pages;
+    [SerializeField] private Button nextButton;
+    [SerializeField] private Button previousButton;
+    
+    [SerializeField] private AudioMixer masterAudioMixer;
+
+    public bool toggleItemOutlines { get; private set; } = true;
+    public bool toggleAnimalOutlines { get; private set; } = true;
+    public bool toggleEnemyOutlines { get; private set; } = true;
+    
+    private int pageIndex = 1;
     
     private void Awake()
     {
@@ -31,7 +49,7 @@ public class Settings : MonoBehaviour
     
     private void Start()
     {
-        volumeSlider.value = AudioListener.volume;
+        //volumeSlider.value = AudioListener.volume;
         vignetteScaleSlider.value = vignette.defaultParameters.apertureSize;
         gameObject.SetActive(false);
     }
@@ -61,29 +79,110 @@ public class Settings : MonoBehaviour
         settingsOffsetTransform.rotation = cameraRotation;
     }
     
+    public void NextPage()
+    {
+        pages[pageIndex - 1].SetActive(false);
+
+        pageIndex++;
+        pageIndex = Mathf.Clamp(pageIndex, 1, pages.Length);
+        
+        pages[pageIndex - 1].SetActive(true);
+
+        nextButton.interactable = pageIndex != pages.Length;
+        previousButton.interactable = pageIndex != 1;
+    }
+
+    public void PreviousPage()
+    {
+        pages[pageIndex - 1].SetActive(false);
+
+        pageIndex--;
+        pageIndex = Mathf.Clamp(pageIndex, 1, pages.Length);
+        
+        pages[pageIndex - 1].SetActive(true);
+
+        nextButton.interactable = pageIndex != pages.Length;
+        previousButton.interactable = pageIndex != 1;
+    }
+    
     public void AdjustVignetteAperture()
     {
         vignette.defaultParameters.apertureSize = vignetteScaleSlider.value;
     }
-
-    public void AdjustVolume()
+    
+    public void AdjustMainVolume()
     {
-        AudioListener.volume = volumeSlider.value;
+        var volumeInDecibels = 20.0f * Mathf.Log10(mainVolumeSlider.value);
+        masterAudioMixer.SetFloat("masterVolume", mainVolumeSlider.value);
+    }
+
+    public void AdjustMusicVolume()
+    {
+        var volumeInDecibels = 20.0f * Mathf.Log10(musicVolumeSlider.value);
+        masterAudioMixer.SetFloat("musicVolume", musicVolumeSlider.value);
+    }
+    
+    public void AdjustSfxVolume()
+    {
+        var volumeInDecibels = 20.0f * Mathf.Log10(sfxVolumeSlider.value);
+        masterAudioMixer.SetFloat("sfxVolume", sfxVolumeSlider.value);
     }
     
     public void ToggleMovementVignette()
     {
         vignette.locomotionVignetteProviders[1].enabled = !vignette.locomotionVignetteProviders[1].enabled;
+        
+        if (vignette.locomotionVignetteProviders[1].enabled)
+        {
+            vignetteScaleSlider.gameObject.SetActive(true);
+            vignetteScaleLabel.SetActive(true);
+        }
+        else
+        {
+            vignetteScaleSlider.gameObject.SetActive(false);
+            vignetteScaleLabel.SetActive(false);
+        }
     }
     
     public void ToggleTurningVignette()
     {
         vignette.locomotionVignetteProviders[0].enabled = !vignette.locomotionVignetteProviders[0].enabled;
+        
+        if (vignette.locomotionVignetteProviders[0].enabled)
+        {
+            vignetteScaleSlider.gameObject.SetActive(true);
+            vignetteScaleLabel.SetActive(true);
+        }
+        else
+        {
+            vignetteScaleSlider.gameObject.SetActive(false);
+            vignetteScaleLabel.SetActive(false);
+        }
     }
 
-    public void ToggleEnemyOutlines()
+    public void ToggleEnemyOutlines(Toggle toggle)
     {
-        enemyOutlines = !enemyOutlines;
-        GameEvents.OnEnemyOutlinesChanged?.Invoke(enemyOutlines);
+        toggleEnemyOutlines = toggle.isOn;
+        GameEvents.OnEnemyOutlinesChanged?.Invoke(toggleEnemyOutlines);
+    }
+    
+    public void ToggleAnimalOutlines(Toggle toggle)
+    {
+        toggleAnimalOutlines = toggle.isOn;
+        GameEvents.OnAnimalOutlinesChanged?.Invoke(toggleAnimalOutlines);
+        
+    }
+    
+    public void ToggleItemOutlines(Toggle toggle)
+    {
+        toggleItemOutlines = toggle.isOn;
+        GameEvents.OnItemOutlinesChanged?.Invoke(toggleItemOutlines);
+        //Debug.Log(toggleItemOutlines);
+        
+    }
+    
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 }
