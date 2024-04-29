@@ -225,8 +225,10 @@ MonoBehaviour:
   critLight: {fileID: 5102788935315853878}
   sparks: {fileID: 4023085179693815875}
   enemyGun: {fileID: 8183516406581719874}
+  enemyGunDamagedMaterial: {fileID: 2100000, guid: 9f8a3c6c6b7bf634482c2fc31e7adaaa, type: 2}
   enemyGunSpawnChance: 0.5
   enemyHead: {fileID: 4460609914172019281}
+  enemyHeadDamagedMaterial: {fileID: 2100000, guid: 9f8a3c6c6b7bf634482c2fc31e7adaaa, type: 2}
   enemyHeadSpawnChance: 0.5
   wanderRadius: 2
   wanderWaitTime: 5

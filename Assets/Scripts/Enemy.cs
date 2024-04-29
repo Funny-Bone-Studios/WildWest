@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
 using UnityEngine.Audio;
+using UnityEngine.XR.Interaction.Toolkit;
 using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour, IDamageable
@@ -39,9 +40,11 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private GameObject sparks;
 
     [SerializeField] private GameObject enemyGun;
+    [SerializeField] private Material enemyGunDamagedMaterial;
     [Range(0f, 1f)] public float enemyGunSpawnChance;
     
     [SerializeField] private GameObject enemyHead;
+    [SerializeField] private Material enemyHeadDamagedMaterial;
     [Range(0f, 1f)] public float enemyHeadSpawnChance;
     
     
@@ -154,16 +157,20 @@ public class Enemy : MonoBehaviour, IDamageable
         var gunSpawnChance = 1 - enemyGunSpawnChance;
         var headSpawnChance = 1 - enemyHeadSpawnChance;
         
-        if (Random.value > gunSpawnChance)
+        if (Random.value < gunSpawnChance)
         {
-            Destroy(enemyGun);
-            //enemyGun.GetComponent<EnemyRayGun>().enabled = true;
+            Destroy(enemyGun.GetComponent<XRGrabVelocityTracked>());
+            Destroy(enemyGun.GetComponent<Outline>());
+            enemyGun.GetComponent<EnemyRayGun>().enabled = false;
+            enemyGun.GetComponent<MeshRenderer>().material = enemyGunDamagedMaterial;
         }
         
-        if (Random.value > headSpawnChance)
+        if (Random.value < headSpawnChance)
         {
-            Destroy(enemyHead);
-            //enemyHead.GetComponent<Grenade>().enabled = true;
+            Destroy(enemyHead.GetComponent<XRGrabVelocityTracked>());
+            Destroy(enemyHead.GetComponent<Outline>());
+            enemyHead.GetComponent<Grenade>().enabled = false;
+            enemyHead.GetComponent<MeshRenderer>().material = enemyHeadDamagedMaterial;
         }
         
         foreach (Transform child in riggedRobot.transform)

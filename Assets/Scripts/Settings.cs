@@ -16,10 +16,13 @@ public class Settings : MonoBehaviour
     [SerializeField] private Slider musicVolumeSlider;
     [SerializeField] private Slider sfxVolumeSlider;
     
-    
     [SerializeField] private Slider vignetteScaleSlider;
     [SerializeField] private GameObject vignetteScaleLabel;
     [SerializeField] private TunnelingVignetteController vignette;
+    
+    [SerializeField] private Toggle toggleEnemyOutlinesToggle;
+    [SerializeField] private Toggle toggleAnimalOutlinesToggle;
+    [SerializeField] private Toggle toggleItemOutlinesToggle;
     
     [SerializeField] private GameObject[] pages;
     [SerializeField] private Button nextButton;
@@ -49,8 +52,7 @@ public class Settings : MonoBehaviour
     
     private void Start()
     {
-        //volumeSlider.value = AudioListener.volume;
-        vignetteScaleSlider.value = vignette.defaultParameters.apertureSize;
+        LoadSettings();
         gameObject.SetActive(false);
     }
     
@@ -108,24 +110,67 @@ public class Settings : MonoBehaviour
     public void AdjustVignetteAperture()
     {
         vignette.defaultParameters.apertureSize = vignetteScaleSlider.value;
+        SaveSettings();
     }
     
     public void AdjustMainVolume()
     {
-        var volumeInDecibels = 20.0f * Mathf.Log10(mainVolumeSlider.value);
-        masterAudioMixer.SetFloat("masterVolume", mainVolumeSlider.value);
+        
+        var volume = mainVolumeSlider.value;
+        float volumeInDecibels;
+
+        if (volume > 0)
+        {
+            volumeInDecibels = 20.0f * Mathf.Log10(volume);
+        }
+        else
+        {
+            volumeInDecibels = -80.0f;
+        }
+        
+        masterAudioMixer.SetFloat("masterVolume", volumeInDecibels);
+        
+        SaveSettings();
     }
 
     public void AdjustMusicVolume()
     {
-        var volumeInDecibels = 20.0f * Mathf.Log10(musicVolumeSlider.value);
-        masterAudioMixer.SetFloat("musicVolume", musicVolumeSlider.value);
+        
+        var volume = musicVolumeSlider.value;
+        float volumeInDecibels;
+
+        if (volume > 0)
+        {
+            volumeInDecibels = 20.0f * Mathf.Log10(volume);
+        }
+        else
+        {
+            volumeInDecibels = -80.0f;
+        }
+        
+        masterAudioMixer.SetFloat("musicVolume", volumeInDecibels);
+        
+        SaveSettings();
     }
     
     public void AdjustSfxVolume()
     {
-        var volumeInDecibels = 20.0f * Mathf.Log10(sfxVolumeSlider.value);
-        masterAudioMixer.SetFloat("sfxVolume", sfxVolumeSlider.value);
+        
+        var volume = sfxVolumeSlider.value;
+        float volumeInDecibels;
+
+        if (volume > 0)
+        {
+            volumeInDecibels = 20.0f * Mathf.Log10(volume);
+        }
+        else
+        {
+            volumeInDecibels = -80.0f;
+        }
+        
+        masterAudioMixer.SetFloat("sfxVolume", volumeInDecibels);
+        
+        SaveSettings();
     }
     
     public void ToggleMovementVignette()
@@ -137,11 +182,13 @@ public class Settings : MonoBehaviour
             vignetteScaleSlider.gameObject.SetActive(true);
             vignetteScaleLabel.SetActive(true);
         }
-        else
+        else if (!vignette.locomotionVignetteProviders[1].enabled && !vignette.locomotionVignetteProviders[0].enabled)
         {
             vignetteScaleSlider.gameObject.SetActive(false);
             vignetteScaleLabel.SetActive(false);
         }
+        
+        SaveSettings();
     }
     
     public void ToggleTurningVignette()
@@ -153,36 +200,96 @@ public class Settings : MonoBehaviour
             vignetteScaleSlider.gameObject.SetActive(true);
             vignetteScaleLabel.SetActive(true);
         }
-        else
+        else if (!vignette.locomotionVignetteProviders[1].enabled && !vignette.locomotionVignetteProviders[0].enabled)
         {
             vignetteScaleSlider.gameObject.SetActive(false);
             vignetteScaleLabel.SetActive(false);
         }
+        
+        SaveSettings();
     }
 
     public void ToggleEnemyOutlines(Toggle toggle)
     {
         toggleEnemyOutlines = toggle.isOn;
         GameEvents.OnEnemyOutlinesChanged?.Invoke(toggleEnemyOutlines);
+        SaveSettings();
     }
     
     public void ToggleAnimalOutlines(Toggle toggle)
     {
         toggleAnimalOutlines = toggle.isOn;
         GameEvents.OnAnimalOutlinesChanged?.Invoke(toggleAnimalOutlines);
-        
+        SaveSettings();
     }
     
     public void ToggleItemOutlines(Toggle toggle)
     {
         toggleItemOutlines = toggle.isOn;
         GameEvents.OnItemOutlinesChanged?.Invoke(toggleItemOutlines);
-        //Debug.Log(toggleItemOutlines);
+        SaveSettings();
         
     }
     
     public void ExitGame()
     {
         Application.Quit();
+    }
+
+    private void SaveSettings()
+    {
+        PlayerPrefs.SetFloat("mainVolume", mainVolumeSlider.value);
+        PlayerPrefs.SetFloat("musicVolume", musicVolumeSlider.value);
+        PlayerPrefs.SetFloat("sfxVolume", sfxVolumeSlider.value);
+        PlayerPrefs.SetFloat("vignetteAperture", vignetteScaleSlider.value);
+        PlayerPrefs.SetInt("toggleEnemyOutlines", toggleEnemyOutlines ? 1 : 0);
+        PlayerPrefs.SetInt("toggleAnimalOutlines", toggleAnimalOutlines ? 1 : 0);
+        PlayerPrefs.SetInt("toggleItemOutlines", toggleItemOutlines ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    private void LoadSettings()
+    {
+        if (PlayerPrefs.HasKey("mainVolume"))
+        {
+            mainVolumeSlider.value = PlayerPrefs.GetFloat("mainVolume");
+            AdjustMainVolume();
+        }
+
+        if (PlayerPrefs.HasKey("musicVolume"))
+        {
+            musicVolumeSlider.value = PlayerPrefs.GetFloat("musicVolume");
+            AdjustMusicVolume();
+        }
+
+        if (PlayerPrefs.HasKey("sfxVolume"))
+        {
+            sfxVolumeSlider.value = PlayerPrefs.GetFloat("sfxVolume");
+            AdjustSfxVolume();
+        }
+
+        if (PlayerPrefs.HasKey("vignetteAperture"))
+        {
+            vignetteScaleSlider.value = PlayerPrefs.GetFloat("vignetteAperture");
+            AdjustVignetteAperture();
+        }
+
+        if (PlayerPrefs.HasKey("toggleEnemyOutlines"))
+        {
+            toggleEnemyOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleEnemyOutlines") == 1;
+            ToggleEnemyOutlines(toggleEnemyOutlinesToggle);
+        }
+
+        if (PlayerPrefs.HasKey("toggleAnimalOutlines"))
+        {
+            toggleAnimalOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleAnimalOutlines") == 1;
+            ToggleAnimalOutlines(toggleAnimalOutlinesToggle);
+        }
+
+        if (PlayerPrefs.HasKey("toggleItemOutlines"))
+        {
+            toggleItemOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleItemOutlines") == 1;
+            ToggleItemOutlines(toggleItemOutlinesToggle);
+        }
     }
 }

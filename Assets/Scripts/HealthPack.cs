@@ -5,9 +5,11 @@ using UnityEngine;
 public class HealthPack : MonoBehaviour
 {
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private GameObject smokePrefab;
     
     public void Heal()
     {
+        Instantiate(smokePrefab, transform.position, Quaternion.identity);
         Player.Instance.Health = Player.Instance.MaxHealth;
         GameEvents.OnPlayerHealthChanged?.Invoke(Player.Instance.Health);
         Destroy(gameObject);

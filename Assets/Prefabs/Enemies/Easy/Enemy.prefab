@@ -195,8 +195,10 @@ MonoBehaviour:
   critLight: {fileID: 2158901038666005177}
   sparks: {fileID: 9136776920218763177}
   enemyGun: {fileID: 1033943005298008099}
+  enemyGunDamagedMaterial: {fileID: 2100000, guid: 457ec73b64e6fd94f91ce48202157c98, type: 2}
   enemyGunSpawnChance: 0.5
   enemyHead: {fileID: 4769233296903422256}
+  enemyHeadDamagedMaterial: {fileID: 2100000, guid: 457ec73b64e6fd94f91ce48202157c98, type: 2}
   enemyHeadSpawnChance: 0.5
   wanderRadius: 2
   wanderWaitTime: 5
@@ -1151,7 +1153,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4769233296903422256}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d11376888b1aac468fcee2ad7a93f0e, type: 3}
   m_Name: 

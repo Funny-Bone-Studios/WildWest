@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioClip wallsFallingSound;
     [SerializeField] private GameObject button;
     [SerializeField] private GameObject box;
+    [SerializeField] private GameObject boxBarriers;
     
     public static GameManager Instance { get; private set; }
     
@@ -55,6 +56,7 @@ public class GameManager : MonoBehaviour
     private void StartGame()
     {
         if (gameStarted) return;
+        Destroy(boxBarriers);
         gameStarted = true;
         podiumAnimator.SetBool(ButtonPress, true);
         buttonPressed = true;
