@@ -218,7 +218,6 @@ MonoBehaviour:
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
   enemyExplodeSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
-  enemyFallApartSound: {fileID: 8300000, guid: 8ca0a96870385814ea782d6368e00277, type: 3}
   gun: {fileID: 8061659058194598298}
   enemyShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
   riggedRobot: {fileID: 5979221613239369197}
@@ -1482,11 +1481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 0
-  velocityThrowCap: 1
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!114 &2959039778749064477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1504,6 +1499,7 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 5857177659829608350}
   tickTime: 3
+  scaleMultiplier: 2
 --- !u!1 &5102788935315853878 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5709843708586885445, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
@@ -1546,8 +1542,8 @@ AudioSource:
   m_GameObject: {fileID: 5979221613239369197}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6254244407826518584, guid: c4627deba2e72014a80622d3455f1e79, type: 2}
+  m_audioClip: {fileID: 8300000, guid: ef70063e02831a54ea88db0fef3c896a, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -1557,8 +1553,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 3.98
+  MaxDistance: 9.38
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -1593,7 +1589,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.6
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1608,7 +1604,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.7083333
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1978,7 +1974,7 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
-  <Range>k__BackingField: 0
+  <Range>k__BackingField: 250
   <BulletShootPos>k__BackingField:
   - {fileID: 2134217095471455079}
   isPlayerGun: 0
@@ -1988,7 +1984,6 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 8183516406581719874}
-  isOnBackpack: 0
   bc: {fileID: 0}
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
@@ -2009,11 +2004,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canThrow: 1
   canMelee: 0
-  velocityThrowCap: 1
-  velocityMeleeCap: 3
   swingSound: {fileID: 8300000, guid: 5928bb56273e3a14499c31cc624c7f15, type: 3}
-  intensity: 0.784
-  duration: 0.3
 --- !u!4 &9018168676121315080 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8415881594650072187, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
