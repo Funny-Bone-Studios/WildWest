@@ -1560,6 +1560,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 4347686764775215439, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
+      propertyPath: Mute
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4347686764775215439, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5478681215503717357, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1605,6 +1613,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
+--- !u!4 &1507309401 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3949415071613368844, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+  m_PrefabInstance: {fileID: 1993105912}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1553651639 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4599182715941199980, guid: 926e22f8550aa0843bca35f8f8cb6247, type: 3}
@@ -1737,6 +1750,37 @@ Transform:
   - {fileID: 1267969127}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1676851985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1676851986}
+  m_Layer: 0
+  m_Name: TrainExitPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1676851986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1676851985}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -65.16, y: 0, z: 152.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1507309401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1794209562 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8995531202657600323, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
@@ -1802,6 +1846,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2824586452109028835, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362374211210094426, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_Name
+      value: TrainStationPoint
+      objectReference: {fileID: 0}
     - target: {fileID: 3911403419606887789, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_NavMeshData
       value: 
@@ -1823,7 +1875,27 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: trainChug
+      value: 
+      objectReference: {fileID: 8300000, guid: 79b3a6aff9afd124db3b848b36e40e75, type: 3}
+    - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: brakeDistance
+      value: 53
+      objectReference: {fileID: 0}
+    - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: exitStopPoint
+      value: 
+      objectReference: {fileID: 1676851986}
+    - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: trainStopPoint
+      value: 
+      objectReference: {fileID: 1164060034}
+    - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: stationStopPoint
       value: 
       objectReference: {fileID: 1164060034}
     - target: {fileID: 4919510661753002132, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
@@ -1902,6 +1974,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: WW_Level_FIX
       objectReference: {fileID: 0}
+    - target: {fileID: 7004395848699017778, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: MaxDistance
+      value: 100.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004395848699017778, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: MinDistance
+      value: 63.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004395848699017778, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7089516560083245426, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1957,7 +2041,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2458072141153023765, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3949415071613368844, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1676851986}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
 --- !u!1001 &3466821057129118343

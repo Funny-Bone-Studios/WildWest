@@ -4028,6 +4028,8 @@ MonoBehaviour:
   slowDownDistance: 30
   slowDownSpeed: 5
   trainWhistle: {fileID: 8300000, guid: 013ad5fb528cdcd47b2c0ccfd0d1caef, type: 3}
+  trainBrake: {fileID: 8300000, guid: 4c26b773164dab24082df8468ae256e7, type: 3}
+  brakeDistance: 50
 --- !u!82 &1724408916504300390
 AudioSource:
   m_ObjectHideFlags: 0
