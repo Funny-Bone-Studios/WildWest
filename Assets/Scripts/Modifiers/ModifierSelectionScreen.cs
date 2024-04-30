@@ -73,6 +73,7 @@ public class ModifierSelectionScreen : MonoBehaviour
 
     private void OnNextWave()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost) return;
         ModifierSelected = false;
         Player.Instance.transform.position = initialPlayerPosition;
         Player.Instance.Recenter();

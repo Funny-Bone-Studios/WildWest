@@ -26,8 +26,12 @@ public class PunchHandler : MonoBehaviour
     
     private void OnTriggerStay(Collider col)
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         if (!canPunch) return;
+        
         var damageable = col.gameObject.GetComponent<IDamageable>();
+        
         if (damageable is not Enemy) return;
         if (isLeftHand && !HandManager.Instance.canPunchLHand) return;
         if (!isLeftHand && !HandManager.Instance.canPunchRHand) return;
@@ -49,6 +53,8 @@ public class PunchHandler : MonoBehaviour
 
     private void TriggerHaptic()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         controller.SendHapticImpulse(intensity, duration);
     }
 }

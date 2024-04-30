@@ -187,6 +187,7 @@ MonoBehaviour:
   deathSounds:
   - {fileID: 8300000, guid: 3931dcba3dfe72144a89fea3140276fd, type: 3}
   enemyExplodeSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
+  enemyHitSound: {fileID: 8300000, guid: 59256639b06180c429802eb700e6d719, type: 3}
   gun: {fileID: 8061659058194598298}
   enemyShootSound: {fileID: 8300000, guid: 1b6ef251bd7cf8147b54032ac008b90a, type: 3}
   riggedRobot: {fileID: 201091804576032836}
@@ -194,8 +195,10 @@ MonoBehaviour:
   critLight: {fileID: 6297833618411742926}
   sparks: {fileID: 8474803019966624276}
   enemyGun: {fileID: 5376849543655964127}
+  enemyGunDamagedMaterial: {fileID: 2100000, guid: a28e7006adddf48488b9339dd600deed, type: 2}
   enemyGunSpawnChance: 0.5
   enemyHead: {fileID: 497821383824825548}
+  enemyHeadDamagedMaterial: {fileID: 2100000, guid: a28e7006adddf48488b9339dd600deed, type: 2}
   enemyHeadSpawnChance: 0.5
   wanderRadius: 2
   wanderWaitTime: 5

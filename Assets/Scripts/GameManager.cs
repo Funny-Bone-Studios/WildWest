@@ -15,8 +15,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioClip wallsFallingSound;
     [SerializeField] private GameObject button;
     [SerializeField] private GameObject box;
+    [SerializeField] private GameObject boxBarriers;
     
     public static GameManager Instance { get; private set; }
+    
+    public bool gameLost;
+    public bool gameWon;
     
     private static readonly int HasGun = Animator.StringToHash("HasGun");
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
@@ -55,6 +59,7 @@ public class GameManager : MonoBehaviour
     private void StartGame()
     {
         if (gameStarted) return;
+        Destroy(boxBarriers);
         gameStarted = true;
         podiumAnimator.SetBool(ButtonPress, true);
         buttonPressed = true;

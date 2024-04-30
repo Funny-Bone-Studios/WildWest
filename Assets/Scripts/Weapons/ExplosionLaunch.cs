@@ -9,13 +9,15 @@ public class ExplosionLaunch : MonoBehaviour
     
     void Start()
     {
-        StartCoroutine(Explode());
+        StartCoroutine(CleanUpExplosion());
         AudioManager.Instance.PlaySFX(explosionSound, Player.Instance.transform, 0f, 10f);
     }
 
 
     private void OnTriggerEnter(Collider collision)
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         RaycastHit[] hits = Physics.SphereCastAll(transform.position, 5, Vector3.up, 0);
         foreach (var hit in hits)
         {
@@ -31,7 +33,7 @@ public class ExplosionLaunch : MonoBehaviour
         collision.GetComponent<Rigidbody>().AddExplosionForce(10f, transform.position, 5, 0.3f, ForceMode.Impulse);
     }
 
-    private IEnumerator Explode()
+    private IEnumerator CleanUpExplosion()
     {
         yield return new WaitForSeconds(0.6f);
         Destroy(gameObject);
