@@ -107,6 +107,7 @@ public abstract class BaseGunManager : MonoBehaviour
     public virtual void Shoot()
     {
         if (!CanShoot || Reloading) return;
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
 
         if (CurrentAmmo <= 1)
         {

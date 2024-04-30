@@ -31,6 +31,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private Outline enemyOutline;
     
     [SerializeField] private AudioClip enemyExplodeSound;
+    [SerializeField] private AudioClip enemyHitSound;
     //[SerializeField] private AudioClip enemyFallApartSound;
     [SerializeField] private EnemyGun gun;
     [SerializeField] private AudioClip enemyShootSound;
@@ -109,6 +110,16 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private void FixedUpdate()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused)
+        {
+            navAgent.enabled = false;
+            anim.enabled = false;
+            return;
+        }
+        
+        navAgent.enabled = true;
+        anim.enabled = true;
+        
         UpdateState();
     }
     
@@ -119,12 +130,15 @@ public class Enemy : MonoBehaviour, IDamageable
     
     public void ReceiveDamage(int amount, Collider col, GameObject weaponRef)
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         if (weaponRef is not null)
         {
             if (weaponRef.gameObject.CompareTag("EnemyBullet")) return;
         }
 
         Health -= amount;
+        AudioManager.Instance.PlaySFX(enemyHitSound, transform, 0.2f, 0.5f);
         
         
         if (health <= MaxHealth / 2 && health > 3)

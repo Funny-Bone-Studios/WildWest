@@ -30,11 +30,16 @@ public class Settings : MonoBehaviour
     
     [SerializeField] private AudioMixer masterAudioMixer;
 
+    public bool isPaused;
+    
     public bool toggleItemOutlines { get; private set; } = true;
     public bool toggleAnimalOutlines { get; private set; } = true;
     public bool toggleEnemyOutlines { get; private set; } = true;
     
     private int pageIndex = 1;
+    
+    private float initialMoveSpeed;
+    private float initialTurnSpeed;
     
     private void Awake()
     {
@@ -52,18 +57,33 @@ public class Settings : MonoBehaviour
     
     private void Start()
     {
+        
+        initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
+        initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
+        
         LoadSettings();
         gameObject.SetActive(false);
     }
     
     private void OnMenuPress(InputAction.CallbackContext context)
     {
-        Time.timeScale = gameObject.activeSelf ? 1 : 0;
+        isPaused = !isPaused;
         SetMenuPositionAndRotation();
     }
 
     private void SetMenuPositionAndRotation()
     {
+        if (isPaused)
+        {
+            Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0f;
+            Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0f;
+        }
+        else
+        {
+            Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = initialMoveSpeed;
+            Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
+        }
+        
         gameObject.SetActive(!gameObject.activeSelf);
         
         if (!gameObject.activeSelf || Camera.main == null) return;

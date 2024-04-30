@@ -19,6 +19,9 @@ public class GameManager : MonoBehaviour
     
     public static GameManager Instance { get; private set; }
     
+    public bool gameLost;
+    public bool gameWon;
+    
     private static readonly int HasGun = Animator.StringToHash("HasGun");
     private static readonly int ButtonPress = Animator.StringToHash("ButtonPress");
     

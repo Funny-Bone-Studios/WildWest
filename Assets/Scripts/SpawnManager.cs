@@ -44,6 +44,7 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private float spawnRate = 1.5f;
     [SerializeField] private int waveNumber;
     [SerializeField] private bool debugMode;
+    [SerializeField] private AudioClip winMusic;
     
     public bool stopSpawning;
     public bool canAdvanceWave;
@@ -175,8 +176,6 @@ public class SpawnManager : MonoBehaviour
 
     private void NextWave()
     {
-        GameEvents.OnNextWave?.Invoke();
-        
         waveNumber++;
         RemainingEnemies = 0;
         enemiesSpawned = 0;
@@ -187,13 +186,14 @@ public class SpawnManager : MonoBehaviour
             stopSpawning = true;
             BaseGunManager.ResetWeaponEffects();
             BaseGunManager._lastGunType = null;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            StartCoroutine(WonGame());
         }
         else
         {
             TriggerModifiers();
         }
         
+        GameEvents.OnNextWave?.Invoke();
         GameEvents.RobotCleanup?.Invoke();
     }
 
@@ -208,5 +208,14 @@ public class SpawnManager : MonoBehaviour
             modifier.Effect(waves[waveNumber]);
             break;
         }
+    }
+
+    private IEnumerator WonGame()
+    {
+        GameManager.Instance.gameWon = true;
+        AudioManager.Instance.PlaySFX(winMusic, Player.Instance.transform, 0f, 1f);
+        AudioManager.Instance.GetComponent<AudioSource>().enabled = false;
+        yield return new WaitForSeconds(winMusic.length);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

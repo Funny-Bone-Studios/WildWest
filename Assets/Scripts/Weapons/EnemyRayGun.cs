@@ -13,6 +13,7 @@ public class EnemyRayGun : BaseGunManager
     public override void Shoot()
     {
         if (!CanShoot || Reloading) return;
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
         
         if (CurrentAmmo <= 1)
         {

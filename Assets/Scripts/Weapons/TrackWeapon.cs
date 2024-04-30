@@ -121,7 +121,6 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         {
             StartCoroutine(SetParentToWorldCoroutine());
         }
-        
     }
     
     private void ToggleOutline(bool state)

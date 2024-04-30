@@ -9,6 +9,8 @@ public class HealthPack : MonoBehaviour
     
     public void Heal()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         Instantiate(smokePrefab, transform.position, Quaternion.identity);
         Player.Instance.Health = Player.Instance.MaxHealth;
         GameEvents.OnPlayerHealthChanged?.Invoke(Player.Instance.Health);
