@@ -1465,6 +1465,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1672570092}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1164060034 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7901439642078357132, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+  m_PrefabInstance: {fileID: 1993105912}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1186342071
 GameObject:
   m_ObjectHideFlags: 0
@@ -1817,6 +1822,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4144345261038420193, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: trainStopPoint
+      value: 
+      objectReference: {fileID: 1164060034}
     - target: {fileID: 4919510661753002132, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
