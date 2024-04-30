@@ -103,6 +103,4 @@ public abstract class BaseModifierSO : ScriptableObject
         return Mathf.Approximately(value, maxValue);
 
     }
-
-    
 }

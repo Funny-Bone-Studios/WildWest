@@ -73,6 +73,7 @@ public class ModifierSelectionScreen : MonoBehaviour
 
     private void OnNextWave()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost) return;
         ModifierSelected = false;
         Player.Instance.transform.position = initialPlayerPosition;
         Player.Instance.Recenter();
@@ -96,7 +97,7 @@ public class ModifierSelectionScreen : MonoBehaviour
             panel.title.text = randomModifiers[i].ModifierName;
             panel.description.text= randomModifiers[i].ModifierDescription.Replace("<value>", randomModifiers[i].modifierValueString);
             panel.icon.texture = randomModifiers[i].ModifierIcon;
-            panel.outline.effectColor = randomModifiers[i].isRare ? Color.yellow : Color.white;
+            panel.outline.color = randomModifiers[i].isRare ? Color.yellow : Color.white;
             panel.selectButton.onClick.AddListener(() => SelectModifier(tempI));
         }
         

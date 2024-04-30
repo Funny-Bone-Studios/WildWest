@@ -76,6 +76,29 @@ public class AudioManager : MonoBehaviour
         sfxCooldown = cooldown;
     }
 
+    public void Play3DSFX(AudioClip clip, Vector3 position, float minDistance, float maxDistance, float volume = 1f)
+    {
+        var temp = new GameObject("3DAudioSource");
+        temp.AddComponent<AudioSource>();
+        var tempAudioSource = temp.GetComponent<AudioSource>();
+        tempAudioSource.transform.position = position;
+        tempAudioSource.spatialBlend = 1;
+        tempAudioSource.volume = volume;
+        tempAudioSource.minDistance = minDistance;
+        tempAudioSource.maxDistance = maxDistance;
+        tempAudioSource.clip = clip;
+        tempAudioSource.Play();
+
+        StartCoroutine(CleanupAudioSource(temp, clip.length));
+    }
+    
+    IEnumerator CleanupAudioSource(GameObject audioSourceGameObject, float clipLength)
+    {
+        yield return new WaitForSeconds(clipLength);
+        audioSourceGameObject.GetComponent<AudioSource>().Stop();
+        Destroy(audioSourceGameObject);
+    }
+
     private void PlayGameMusic()
     {
         // stop ambient music

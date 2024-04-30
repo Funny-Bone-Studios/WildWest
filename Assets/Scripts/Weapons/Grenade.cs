@@ -22,21 +22,10 @@ public class Grenade : MonoBehaviour
     [Range(0, 1)]
     private float intensity;
     private float duration;
-    
-    [Header("Scale Settings")]
-    [SerializeField] private float scaleMultiplier = 2;
-    private Vector3 originalScale;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        originalScale = transform.lossyScale;
-        transform.localScale *= scaleMultiplier;
-    }
-
-    public void ResetScale()
-    {
-        transform.localScale = originalScale;
     }
 
     private void Update()
@@ -61,6 +50,7 @@ public class Grenade : MonoBehaviour
 
     public void Tick()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
         startTimer = true;
     }
 
@@ -88,7 +78,7 @@ public class Grenade : MonoBehaviour
         TriggerHaptic();
     }
 
-    protected void TriggerHaptic()
+    private void TriggerHaptic()
     {
         var grabInteractable = GetComponent<XRGrabInteractable>();
         foreach (var interactor in grabInteractable.interactorsSelecting)

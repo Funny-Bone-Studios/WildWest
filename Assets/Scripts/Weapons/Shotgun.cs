@@ -9,6 +9,8 @@ public class Shotgun : BaseGunManager
 
     protected override void FireBullets()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         AudioManager.Instance.PlaySFX(gunShootSound, transform);
 
         foreach (var position in BulletShootPos)

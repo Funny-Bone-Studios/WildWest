@@ -7,11 +7,11 @@ public class RobotCleanup : MonoBehaviour
 {
     private void Awake()
     {
-        GameEvents.RobotCleanup.AddListener(() => { Destroy(gameObject);});
+        GameEvents.OnNextWave.AddListener(() => { Destroy(gameObject);});
     }
 
     private void OnDisable()
     {
-        GameEvents.RobotCleanup.RemoveListener(() => { Destroy(gameObject);});
+        GameEvents.OnNextWave.RemoveListener(() => { Destroy(gameObject);});
     }
 }

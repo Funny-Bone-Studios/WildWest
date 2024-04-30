@@ -1555,6 +1555,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 4347686764775215439, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
+      propertyPath: Mute
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4347686764775215439, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5478681215503717357, guid: 5084fa203a0a434408941dd5cd284b9a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1761,10 +1769,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 75056897636526460, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_NavMeshData
-      value: 
-      objectReference: {fileID: 23800000, guid: 0288f3613c7692d47973f48c9e48d66c, type: 2}
     - target: {fileID: 108052571608784844, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1797,10 +1801,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3911403419606887789, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_NavMeshData
-      value: 
-      objectReference: {fileID: 23800000, guid: 3eab95b28282c99409a7e7195c9a1a99, type: 2}
     - target: {fileID: 4051401017721702612, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1946,8 +1946,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2458072141153023765, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}

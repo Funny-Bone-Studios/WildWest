@@ -10,5 +10,5 @@ public class UIChoicePanel : MonoBehaviour
     public TextMeshProUGUI description;
     public RawImage icon;
     public Button selectButton;
-    public UnityEngine.UI.Outline outline;
+    public Image outline;
 }
