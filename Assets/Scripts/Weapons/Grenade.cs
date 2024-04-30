@@ -22,21 +22,10 @@ public class Grenade : MonoBehaviour
     [Range(0, 1)]
     private float intensity;
     private float duration;
-    
-    [Header("Scale Settings")]
-    [SerializeField] private float scaleMultiplier = 2;
-    private Vector3 originalScale;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        originalScale = transform.lossyScale;
-        transform.localScale *= scaleMultiplier;
-    }
-
-    public void ResetScale()
-    {
-        transform.localScale = originalScale;
     }
 
     private void Update()

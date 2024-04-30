@@ -51,13 +51,6 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         
         SetParentToXRRig();
         base.OnSelectEntered(interactor);
-
-        if (TryGetComponent(out Grenade grenade))
-        {
-            Drop();
-            grenade.ResetScale();
-            Grab();
-        }
     }
     
     
