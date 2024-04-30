@@ -194,7 +194,6 @@ public class SpawnManager : MonoBehaviour
         }
         
         GameEvents.OnNextWave?.Invoke();
-        GameEvents.RobotCleanup?.Invoke();
     }
 
     private void TriggerModifiers()
