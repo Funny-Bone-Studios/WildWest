@@ -193,8 +193,6 @@ public class SpawnManager : MonoBehaviour
         {
             TriggerModifiers();
         }
-        
-        GameEvents.RobotCleanup?.Invoke();
     }
 
     private void TriggerModifiers()
