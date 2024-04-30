@@ -51,13 +51,6 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         
         SetParentToXRRig();
         base.OnSelectEntered(interactor);
-
-        if (TryGetComponent(out Grenade grenade))
-        {
-            Drop();
-            grenade.ResetScale();
-            Grab();
-        }
     }
     
     
@@ -141,7 +134,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
         
         if (updatePhase == XRInteractionUpdateOrder.UpdatePhase.Fixed && isSelected && movementType == MovementType.VelocityTracking)
         {
-            //transform.localScale = originalScale;
+            transform.localScale = originalScale;
         }
     }
 }

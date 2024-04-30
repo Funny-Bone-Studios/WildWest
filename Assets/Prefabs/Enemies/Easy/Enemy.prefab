@@ -214,7 +214,7 @@ MonoBehaviour:
     m_Bits: 256
   drawNavMeshRadius: 0
   drawEdgeThreshold: 0
-  drawWanderRadius: 0
+  drawWanderRadius: 1
   drawChaseRange: 1
   drawChaseStopDistance: 1
   drawAttackDistance: 1
@@ -1164,7 +1164,6 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 3350710505463647487}
   tickTime: 3
-  scaleMultiplier: 2
 --- !u!114 &4861121880143458044
 MonoBehaviour:
   m_ObjectHideFlags: 0
