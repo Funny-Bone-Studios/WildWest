@@ -54,6 +54,8 @@ public class ThrowMelee : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         if (!isThrown) return;
 
         if (rb.angularVelocity.magnitude >= velocityMeleeCap && canMelee && isThrown)
@@ -69,6 +71,8 @@ public class ThrowMelee : MonoBehaviour
 
     private void TriggerHaptic()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         //if (currentInteractor == null) return;
         var controller = currentInteractor.GetComponent<XRBaseController>();
         if (controller != null)
@@ -79,6 +83,8 @@ public class ThrowMelee : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
+        
         if (!isThrown) return;
         
         if (collision.gameObject.CompareTag("Body"))

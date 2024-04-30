@@ -112,6 +112,12 @@ public class Player : MonoBehaviour, IDamageable
             lastNonZeroVelocity = (transform.position - lastPosition).normalized;
             lastPosition = transform.position;
         }
+
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost)
+        {
+            GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = 0;
+            GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = 0;
+        }
     }
 
     private void LateUpdate()

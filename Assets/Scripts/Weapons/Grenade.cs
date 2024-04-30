@@ -50,6 +50,7 @@ public class Grenade : MonoBehaviour
 
     public void Tick()
     {
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
         startTimer = true;
     }
 
@@ -77,7 +78,7 @@ public class Grenade : MonoBehaviour
         TriggerHaptic();
     }
 
-    protected void TriggerHaptic()
+    private void TriggerHaptic()
     {
         var grabInteractable = GetComponent<XRGrabInteractable>();
         foreach (var interactor in grabInteractable.interactorsSelecting)
