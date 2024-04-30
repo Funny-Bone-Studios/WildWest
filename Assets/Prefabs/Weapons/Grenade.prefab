@@ -48,7 +48,6 @@ GameObject:
   - component: {fileID: 1543449125170628442}
   - component: {fileID: 7926488844998320693}
   - component: {fileID: 3659235292495463367}
-  - component: {fileID: 2983741521828480170}
   m_Layer: 7
   m_Name: Grenade
   m_TagString: Weapon
@@ -393,18 +392,6 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
---- !u!114 &2983741521828480170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3226785367825041053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21491f29fbf8c2946af3da2cc1b2dee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &5547942117330238332
 GameObject:
   m_ObjectHideFlags: 0
