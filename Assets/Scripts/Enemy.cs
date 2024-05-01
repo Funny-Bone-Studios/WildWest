@@ -45,6 +45,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [Range(0f, 1f)] public float enemyGunSpawnChance;
     
     [SerializeField] private GameObject enemyHead;
+    [SerializeField] private GameObject cowboyHat;
     [SerializeField] private Material enemyHeadDamagedMaterial;
     [Range(0f, 1f)] public float enemyHeadSpawnChance;
     
@@ -204,6 +205,10 @@ public class Enemy : MonoBehaviour, IDamageable
         //AudioManager.Instance.PlaySFX(enemyFallApartSound, transform, 1f, 1f);
         rb.isKinematic = true;
         rootRobotCollider.enabled = false;
+        cowboyHat.transform.SetParent(parentedRobot.transform);
+        cowboyHat.GetComponent<Rigidbody>().useGravity = true;
+        cowboyHat.GetComponent<Rigidbody>().isKinematic = false;
+        GetComponentInChildren<Outline>().enabled = false;
         riggedRobot.SetActive(false);
         parentedRobot.SetActive(true);
         SpawnManager.Instance.RemainingEnemies--;
