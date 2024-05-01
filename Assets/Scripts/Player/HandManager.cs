@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -52,21 +53,35 @@ public class HandManager : MonoBehaviour
 
     private void OnButtonPressLeft(InputAction.CallbackContext context)
     {
+        if (handClosedLeft && Settings.Instance.grabModeToggle)
+        {
+            UpdateHandState(LHandAnimator, false, ref handClosedLeft, ref canPunchLHand);
+            return;
+        }
+        
         UpdateHandState(LHandAnimator, true, ref handClosedLeft, ref canPunchLHand);
     }
 
     private void OnButtonReleaseLeft(InputAction.CallbackContext context)
     {
+        if (Settings.Instance.grabModeToggle) return;
         UpdateHandState(LHandAnimator, false, ref handClosedLeft, ref canPunchLHand);
     }
 
     private void OnButtonPressRight(InputAction.CallbackContext context)
     {
+        if (handClosedRight && Settings.Instance.grabModeToggle)
+        {
+            UpdateHandState(RHandAnimator, false, ref handClosedRight, ref canPunchRHand);
+            return;
+        }
+        
         UpdateHandState(RHandAnimator, true, ref handClosedRight, ref canPunchRHand);
     }
 
     private void OnButtonReleaseRight(InputAction.CallbackContext context)
     {
+        if (Settings.Instance.grabModeToggle) return;
         UpdateHandState(RHandAnimator, false, ref handClosedRight, ref canPunchRHand);
     }
 

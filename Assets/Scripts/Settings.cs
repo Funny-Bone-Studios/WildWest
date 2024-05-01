@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -12,6 +13,8 @@ public class Settings : MonoBehaviour
 
     [SerializeField] private InputActionReference MenuButton;
     
+    [SerializeField] private GameObject[] controllers;
+    
     [SerializeField] private Slider mainVolumeSlider;
     [SerializeField] private Slider musicVolumeSlider;
     [SerializeField] private Slider sfxVolumeSlider;
@@ -23,6 +26,9 @@ public class Settings : MonoBehaviour
     [SerializeField] private Toggle toggleEnemyOutlinesToggle;
     [SerializeField] private Toggle toggleAnimalOutlinesToggle;
     [SerializeField] private Toggle toggleItemOutlinesToggle;
+
+    [SerializeField] private Toggle grabModeButton;
+    [SerializeField] private GameObject grabModeLabel;
     
     [SerializeField] private GameObject[] pages;
     [SerializeField] private Button nextButton;
@@ -35,6 +41,8 @@ public class Settings : MonoBehaviour
     public bool toggleItemOutlines { get; private set; } = true;
     public bool toggleAnimalOutlines { get; private set; } = true;
     public bool toggleEnemyOutlines { get; private set; } = true;
+
+    public bool grabModeToggle { get; private set; }
     
     private int pageIndex = 1;
     
@@ -250,6 +258,32 @@ public class Settings : MonoBehaviour
         SaveSettings();
         
     }
+
+    public void SetGrabMode()
+    {
+        grabModeToggle = !grabModeToggle;
+        
+        if (grabModeToggle)
+        {
+            grabModeLabel.GetComponent<TextMeshProUGUI>().text = "Grab Mode: Toggle";
+            
+            foreach (var controller in controllers)
+            {
+                var rayInteractor = controller.GetComponent<XRRayInteractor>();
+                rayInteractor.selectActionTrigger = XRBaseControllerInteractor.InputTriggerType.Toggle;
+            }
+        }
+        else
+        {
+            grabModeLabel.GetComponent<TextMeshProUGUI>().text = "Grab Mode: Hold";
+            
+            foreach (var controller in controllers)
+            {
+                var rayInteractor = controller.GetComponent<XRRayInteractor>();
+                rayInteractor.selectActionTrigger = XRBaseControllerInteractor.InputTriggerType.State;
+            }
+        }
+    }
     
     public void ExitGame()
     {
@@ -265,6 +299,7 @@ public class Settings : MonoBehaviour
         PlayerPrefs.SetInt("toggleEnemyOutlines", toggleEnemyOutlines ? 1 : 0);
         PlayerPrefs.SetInt("toggleAnimalOutlines", toggleAnimalOutlines ? 1 : 0);
         PlayerPrefs.SetInt("toggleItemOutlines", toggleItemOutlines ? 1 : 0);
+        PlayerPrefs.SetInt("grabModeToggle", grabModeToggle ? 1 : 0);
         PlayerPrefs.Save();
     }
 
@@ -310,6 +345,12 @@ public class Settings : MonoBehaviour
         {
             toggleItemOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleItemOutlines") == 1;
             ToggleItemOutlines(toggleItemOutlinesToggle);
+        }
+        
+        if (PlayerPrefs.HasKey("grabModeToggle"))
+        {
+            grabModeToggle = PlayerPrefs.GetInt("grabModeToggle") == 1;
+            SetGrabMode();
         }
     }
 }
