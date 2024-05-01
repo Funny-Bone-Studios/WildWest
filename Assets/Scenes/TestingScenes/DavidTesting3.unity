@@ -1061,6 +1061,10 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6475679445033488431, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: waves.Array.data[0].enemyTypes.Array.data[0].prefab
+      value: 
+      objectReference: {fileID: 4310900110639163171, guid: 5c8db60b3c9e0d5408e261b578db4848, type: 3}
     - target: {fileID: 6697663579870318604, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_LocalPosition.z
       value: -54.36

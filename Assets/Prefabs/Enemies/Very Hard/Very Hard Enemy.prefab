@@ -1175,7 +1175,6 @@ MonoBehaviour:
   redMaterial: {fileID: -382652638819485698, guid: 7365842e648afd44f9a72f516c3a0877, type: 3}
   meshRenderer: {fileID: 7658152298430370051}
   tickTime: 3
-  scaleMultiplier: 2
 --- !u!1 &1113608606388287099 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1033685646114967798, guid: 639adb86afb373c43b817b3018086101, type: 3}
@@ -1754,7 +1753,7 @@ MonoBehaviour:
   <BulletSpeed>k__BackingField: 50
   <FireRate>k__BackingField: 0.3
   <BulletDestroyTime>k__BackingField: 0.6
-  <Range>k__BackingField: 0
+  <Range>k__BackingField: 250
   <BulletShootPos>k__BackingField:
   - {fileID: 8532486153508931995}
   isPlayerGun: 0
