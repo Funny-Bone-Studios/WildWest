@@ -48,6 +48,10 @@ public class Settings : MonoBehaviour
     
     private float initialMoveSpeed;
     private float initialTurnSpeed;
+
+    private float mainVolumeValue;
+    private float musicVolumeValue;
+    private float sfxVolumeValue;
     
     private void Awake()
     {
@@ -69,7 +73,7 @@ public class Settings : MonoBehaviour
         initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
         initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
         
-        LoadSettings();
+        //LoadSettings();
         gameObject.SetActive(false);
     }
     
@@ -91,8 +95,11 @@ public class Settings : MonoBehaviour
             Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed = initialMoveSpeed;
             Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
         }
-        
-        gameObject.SetActive(!gameObject.activeSelf);
+
+        if (gameObject != null)
+        {
+            gameObject.SetActive(!gameObject.activeSelf);
+        }
         
         if (!gameObject.activeSelf || Camera.main == null) return;
         
@@ -138,7 +145,7 @@ public class Settings : MonoBehaviour
     public void AdjustVignetteAperture()
     {
         vignette.defaultParameters.apertureSize = vignetteScaleSlider.value;
-        SaveSettings();
+        //SaveSettings();
     }
     
     public void AdjustMainVolume()
@@ -158,13 +165,13 @@ public class Settings : MonoBehaviour
         
         masterAudioMixer.SetFloat("masterVolume", volumeInDecibels);
         
-        SaveSettings();
+        //SaveSettings();
     }
 
     public void AdjustMusicVolume()
     {
         
-        var volume = musicVolumeSlider.value;
+        var volume = PlayerPrefs.GetFloat("musicVolume");
         float volumeInDecibels;
 
         if (volume > 0)
@@ -178,7 +185,7 @@ public class Settings : MonoBehaviour
         
         masterAudioMixer.SetFloat("musicVolume", volumeInDecibels);
         
-        SaveSettings();
+        //SaveSettings();
     }
     
     public void AdjustSfxVolume()
@@ -198,7 +205,7 @@ public class Settings : MonoBehaviour
         
         masterAudioMixer.SetFloat("sfxVolume", volumeInDecibels);
         
-        SaveSettings();
+        //SaveSettings();
     }
     
     public void ToggleMovementVignette()
@@ -216,7 +223,7 @@ public class Settings : MonoBehaviour
             vignetteScaleLabel.SetActive(false);
         }
         
-        SaveSettings();
+        //SaveSettings();
     }
     
     public void ToggleTurningVignette()
@@ -234,28 +241,28 @@ public class Settings : MonoBehaviour
             vignetteScaleLabel.SetActive(false);
         }
         
-        SaveSettings();
+        //SaveSettings();
     }
 
     public void ToggleEnemyOutlines(Toggle toggle)
     {
         toggleEnemyOutlines = toggle.isOn;
         GameEvents.OnEnemyOutlinesChanged?.Invoke(toggleEnemyOutlines);
-        SaveSettings();
+        //SaveSettings();
     }
     
     public void ToggleAnimalOutlines(Toggle toggle)
     {
         toggleAnimalOutlines = toggle.isOn;
         GameEvents.OnAnimalOutlinesChanged?.Invoke(toggleAnimalOutlines);
-        SaveSettings();
+        //SaveSettings();
     }
     
     public void ToggleItemOutlines(Toggle toggle)
     {
         toggleItemOutlines = toggle.isOn;
         GameEvents.OnItemOutlinesChanged?.Invoke(toggleItemOutlines);
-        SaveSettings();
+        //SaveSettings();
         
     }
 
@@ -290,10 +297,11 @@ public class Settings : MonoBehaviour
         Application.Quit();
     }
 
-    private void SaveSettings()
+    /*private void SaveSettings()
     {
         PlayerPrefs.SetFloat("mainVolume", mainVolumeSlider.value);
         PlayerPrefs.SetFloat("musicVolume", musicVolumeSlider.value);
+        Debug.Log(musicVolumeSlider.value);
         PlayerPrefs.SetFloat("sfxVolume", sfxVolumeSlider.value);
         PlayerPrefs.SetFloat("vignetteAperture", vignetteScaleSlider.value);
         PlayerPrefs.SetInt("toggleEnemyOutlines", toggleEnemyOutlines ? 1 : 0);
@@ -314,6 +322,7 @@ public class Settings : MonoBehaviour
         if (PlayerPrefs.HasKey("musicVolume"))
         {
             musicVolumeSlider.value = PlayerPrefs.GetFloat("musicVolume");
+            Debug.Log(musicVolumeSlider.value);
             AdjustMusicVolume();
         }
 
@@ -352,5 +361,5 @@ public class Settings : MonoBehaviour
             grabModeToggle = PlayerPrefs.GetInt("grabModeToggle") == 1;
             SetGrabMode();
         }
-    }
+    }*/
 }

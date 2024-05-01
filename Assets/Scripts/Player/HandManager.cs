@@ -51,14 +51,34 @@ public class HandManager : MonoBehaviour
         RSideTrigger.action.canceled -= OnButtonReleaseRight;
     }
 
+    public void CloseLeftHand()
+    {
+        UpdateHandState(LHandAnimator, true, ref handClosedLeft, ref canPunchLHand);
+    }
+
+    public void CloseRightHand()
+    {
+        UpdateHandState(RHandAnimator, true, ref handClosedRight, ref canPunchRHand);
+    }
+
+    public void OpenLeftHand()
+    {
+        UpdateHandState(LHandAnimator, false, ref handClosedLeft, ref canPunchLHand);
+    }
+
+    public void OpenRightHand()
+    {
+        UpdateHandState(RHandAnimator, false, ref handClosedRight, ref canPunchRHand);
+    }
+    
     private void OnButtonPressLeft(InputAction.CallbackContext context)
     {
-        if (handClosedLeft && Settings.Instance.grabModeToggle)
+        if (Settings.Instance.grabModeToggle && handClosedLeft)
         {
-            UpdateHandState(LHandAnimator, false, ref handClosedLeft, ref canPunchLHand);
+            OpenLeftHand();
             return;
         }
-        
+
         UpdateHandState(LHandAnimator, true, ref handClosedLeft, ref canPunchLHand);
     }
 
@@ -70,9 +90,9 @@ public class HandManager : MonoBehaviour
 
     private void OnButtonPressRight(InputAction.CallbackContext context)
     {
-        if (handClosedRight && Settings.Instance.grabModeToggle)
+        if (Settings.Instance.grabModeToggle && handClosedRight)
         {
-            UpdateHandState(RHandAnimator, false, ref handClosedRight, ref canPunchRHand);
+            OpenRightHand();
             return;
         }
         
