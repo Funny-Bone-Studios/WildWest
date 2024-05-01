@@ -69,8 +69,6 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     {
         base.OnSelectExited(interactor);
         
-        Debug.Log(interactor.interactorObject.transform.name);
-        
         if (interactor.interactorObject.transform.name == "Left Controller")
         {
             HandManager.Instance.OpenLeftHand();
