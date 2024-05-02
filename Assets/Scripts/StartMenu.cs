@@ -9,6 +9,8 @@ public class StartMenu : MonoBehaviour
     private Animator animator;
     private AudioSource audioSource;
     private static readonly int Fadeout = Animator.StringToHash("Fadeout");
+    [SerializeField] private AudioClip startMenuMusic;
+    [SerializeField] private Material skybox;
 
     private void Awake()
     {
@@ -38,5 +40,12 @@ public class StartMenu : MonoBehaviour
     public void PlaySound()
     {
         audioSource.Play();
+    }
+
+    public void PlayStartMusic()
+    {
+        audioSource.clip = startMenuMusic;
+        audioSource.Play();
+        RenderSettings.skybox = skybox;
     }
 }
