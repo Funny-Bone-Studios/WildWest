@@ -32,6 +32,11 @@ public abstract class BaseBullet : MonoBehaviour
 
     private void CheckIfShouldDestroyBullet()
     {
+        if (!GunManager)
+        {
+            Destroy(gameObject);
+            return;
+        }
         if (Vector3.Distance(transform.position, GunManager.transform.position) >= GunManager.Range)
         {
             Destroy(gameObject);
