@@ -46,6 +46,14 @@ public class XRGrabVelocityTracked : XRGrabInteractable
 
     protected override void OnSelectEntered(SelectEnterEventArgs interactor)
     {
+        if (interactor.interactorObject.transform.name == "Left Controller")
+        {
+            HandManager.Instance.CloseLeftHand();
+        }
+        else if (interactor.interactorObject.transform.name == "Right Controller")
+        {
+            HandManager.Instance.CloseRightHand();
+        }
         
         ToggleOutline(false);
         
@@ -60,6 +68,16 @@ public class XRGrabVelocityTracked : XRGrabInteractable
     protected override void OnSelectExited(SelectExitEventArgs interactor)
     {
         base.OnSelectExited(interactor);
+        
+        if (interactor.interactorObject.transform.name == "Left Controller")
+        {
+            HandManager.Instance.OpenLeftHand();
+        }
+        else if (interactor.interactorObject.transform.name == "Right Controller")
+        {
+            HandManager.Instance.OpenRightHand();
+        }
+        
         
         if (interactorsSelecting.Count >= 1)
         {

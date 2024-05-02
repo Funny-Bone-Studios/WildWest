@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 957a393c2ca9b954facca2fa81135790, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: fcae1fe5387de544597e6b4025d4c0eb, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 13b80b16e852e6345a2f214d08a2b9bc, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -909,10 +909,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3911403419606887789, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_NavMeshData
-      value: 
-      objectReference: {fileID: 23800000, guid: 1c239992a45cd954c8e5c7d4cc909c84, type: 2}
     - target: {fileID: 4051401017721702612, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1004,10 +1000,6 @@ PrefabInstance:
     - target: {fileID: 6369892170809567846, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_Name
       value: WW_Level_FIX
-      objectReference: {fileID: 0}
-    - target: {fileID: 6697663579870318604, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -54.36
       objectReference: {fileID: 0}
     - target: {fileID: 7089516560083245426, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1197,34 +1189,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: AnimalDropManager
       objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[0]
-      value: 
-      objectReference: {fileID: 8717640298610707496, guid: c61841bcb0d61984baf33948122ca0ea, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[1]
-      value: 
-      objectReference: {fileID: 6739554903524878896, guid: 0ab72d82f357c0544a5a5ff4d3364307, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[2]
-      value: 
-      objectReference: {fileID: 7957856452851737689, guid: 075ad2f95d200ef4a81d3f480124f7f6, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[3]
-      value: 
-      objectReference: {fileID: 262749057148071959, guid: b98ef7c3f37e71e4484fe206a34f0ef5, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[4]
-      value: 
-      objectReference: {fileID: 7723718840671580116, guid: 103bda5faa87cca4c9316cff4a6403e4, type: 3}
-    - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
-      propertyPath: animalDrops.Array.data[5]
-      value: 
-      objectReference: {fileID: 7375984950257402465, guid: 3749776c2bbde634891d7ee06c826f3e, type: 3}
     - target: {fileID: 4962358614913174222, guid: f8af3da15ab1b534d98786cec019c62f, type: 3}
       propertyPath: spawnLocations.Array.data[0]
       value: 
