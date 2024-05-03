@@ -637,7 +637,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Quit
+  m_text: Return To Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 01d07de0cf4f8144cb0c61726cd48f4c, type: 2}
   m_sharedMaterial: {fileID: 8979986618094554945, guid: 01d07de0cf4f8144cb0c61726cd48f4c, type: 2}
@@ -700,7 +700,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 4.6780624, y: 0, z: 1.096592, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2854,8 +2854,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -36.5}
-  m_SizeDelta: {x: 32.59, y: 17.66}
+  m_AnchoredPosition: {x: 0, y: -32.8}
+  m_SizeDelta: {x: 80.1, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5988397120229945047
 CanvasRenderer:
@@ -2941,8 +2941,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8968904029308416566}
         m_TargetAssemblyTypeName: Settings, Assembly-CSharp
-        m_MethodName: ExitGame
-        m_Mode: 1
+        m_MethodName: ReturnToMainMenu
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

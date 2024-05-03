@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class Settings : MonoBehaviour
@@ -292,9 +293,9 @@ public class Settings : MonoBehaviour
         }
     }
     
-    public void ExitGame()
+    public void ReturnToMainMenu(int buildIndex)
     {
-        Application.Quit();
+        SceneManager.LoadScene(buildIndex);
     }
 
     /*private void SaveSettings()
