@@ -168,7 +168,7 @@ public class SpawnManager : MonoBehaviour
         var randSpawnPoint = availableSpawnLocations[randIndex];
         availableSpawnLocations.RemoveAt(randIndex);
         
-        Instantiate(enemyType.prefab, randSpawnPoint.position, enemyType.prefab.transform.rotation);
+        Instantiate(enemyType.prefab, randSpawnPoint.position, randSpawnPoint.rotation);
         RemainingEnemies++;
         enemiesSpawned++;
     }

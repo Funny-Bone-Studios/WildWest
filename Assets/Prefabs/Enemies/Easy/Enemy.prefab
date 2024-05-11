@@ -202,8 +202,6 @@ MonoBehaviour:
   cowboyHat: {fileID: 6692557125132116949}
   enemyHeadDamagedMaterial: {fileID: 2100000, guid: 457ec73b64e6fd94f91ce48202157c98, type: 2}
   enemyHeadSpawnChance: 0.5
-  wanderRadius: 2
-  wanderWaitTime: 5
   chaseRange: 79
   chaseStopDistance: 6
   attackDistance: 6
@@ -213,12 +211,14 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 2097216
   drawNavMeshRadius: 0
   drawEdgeThreshold: 0
-  drawWanderRadius: 1
-  drawChaseRange: 1
-  drawChaseStopDistance: 1
-  drawAttackDistance: 1
+  drawChaseRange: 0
+  drawChaseStopDistance: 0
+  drawAttackDistance: 0
 --- !u!65 &7180405840128618958
 BoxCollider:
   m_ObjectHideFlags: 0

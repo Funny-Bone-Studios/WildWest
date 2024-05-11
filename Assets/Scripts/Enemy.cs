@@ -52,8 +52,6 @@ public class Enemy : MonoBehaviour, IDamageable
     
     //AI Vars
     [Header("AI Settings")]
-    [SerializeField] private int wanderRadius;
-    [SerializeField] private int wanderWaitTime;
     [SerializeField] private int chaseRange;
     [SerializeField] private float chaseStopDistance;
     [SerializeField] private int attackDistance;
@@ -61,28 +59,28 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private float edgeThreshold = 2;
     [SerializeField] private float navMeshRadius = 50;
     [SerializeField] private LayerMask playerLayer;
+    [SerializeField] private LayerMask obstacleLayer;
     
     
     [Header("Gizmo Settings")]
     [SerializeField] private bool drawNavMeshRadius;
     [SerializeField] private bool drawEdgeThreshold;
-    [SerializeField] private bool drawWanderRadius;
     [SerializeField] private bool drawChaseRange;
     [SerializeField] private bool drawChaseStopDistance;
     [SerializeField] private bool drawAttackDistance;
     
     private float nextAttackTime;
     private Rigidbody rb;
-    private bool firstSpawn = true;
     private NavMeshAgent navAgent;
     private enum State
     {
-        Wandering,
+        SpawnIn,
         Chasing,
         Attacking,
     }
 
-    private bool isWandering;
+    
+    private bool firstSpawn = true;
     private State currentState;
     private static readonly int Walk = Animator.StringToHash("Walk");
     private static readonly int Idle = Animator.StringToHash("Idle");
@@ -214,17 +212,6 @@ public class Enemy : MonoBehaviour, IDamageable
         SpawnManager.Instance.RemainingEnemies--;
     }
     
-    
-    public void CallDeferred(IEnumerator caller)
-    {
-        StartCoroutine(caller);
-    }
-
-    public void CallDeferred(Action caller)
-    {
-        caller.Invoke();
-    }
-    
     #region AI
 
     private void UpdateState()
@@ -236,8 +223,8 @@ public class Enemy : MonoBehaviour, IDamageable
         }
         switch (currentState)
         {
-            case State.Wandering:
-                Wander();
+            case State.SpawnIn:
+                spawnIn();
                 break;
             case State.Chasing:
                 Chase();
@@ -247,64 +234,22 @@ public class Enemy : MonoBehaviour, IDamageable
                 break;
         }
     }
-
-    private void Wander()
+    
+    
+    private void spawnIn()
     {
-        if (Vector3.Distance(transform.position, Player.Instance.transform.position) <= chaseRange)
-        {
-            currentState = State.Chasing;
-            return;
-        }
-
-        if (isWandering) return;
-
-        Vector3 destinationPoint;
-
         if (firstSpawn)
         {
-            destinationPoint = transform.position + transform.forward * wanderRadius;
+            navAgent.SetDestination(transform.position + transform.forward * 5f);
             firstSpawn = false;
         }
-        else if (Vector3.Distance(transform.position, Vector3.zero) < navMeshRadius - edgeThreshold)
-        {
-            var randX = Random.Range(-wanderRadius, wanderRadius);
-            var randZ = Random.Range(-wanderRadius, wanderRadius);
-            var position = transform.position;
-            destinationPoint = new Vector3(position.x + randX, 0, position.z + randZ);
-        }
-        else
-        {
-            // If the enemy is near the edge of the navMesh, move towards the center
-            Vector3 toCenter = Vector3.zero - transform.position;
-            toCenter = toCenter.normalized * wanderRadius;
-            destinationPoint = transform.position + toCenter;
-        }
-
-        navAgent.SetDestination(destinationPoint);
-        isWandering = true;
-        anim.SetTrigger(Walk);
-        anim.ResetTrigger(Idle);
-        anim.ResetTrigger(Idle2);
-
-        StartCoroutine(WanderDelay());
-    }
-
-    private IEnumerator WanderDelay()
-    {
-        const double distanceThreshold = 0.1;
-
-        while (Vector3.Distance(transform.position, navAgent.destination) >= distanceThreshold)
-        {
-            yield return null;
-        }
         
-        anim.ResetTrigger(Walk);
-        anim.SetTrigger(Idle);
-        anim.SetTrigger(Idle2);
-        
-        yield return new WaitForSeconds(wanderWaitTime);
-        isWandering = false;
+        if (Vector3.Distance(transform.position, navAgent.destination) <= .1f)
+        {
+            currentState = State.Chasing;
+        }
     }
+    
 
     private void Chase()
     {
@@ -327,7 +272,6 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private void Attack()
     {
-
         if (Vector3.Distance(transform.position, Player.Instance.transform.position) > attackDistance)
         {
             anim.SetTrigger(Walk);
@@ -351,6 +295,13 @@ public class Enemy : MonoBehaviour, IDamageable
         Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
+            RaycastHit obstacleHit;
+            if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out obstacleHit, attackDistance, obstacleLayer))
+            {
+                return;
+            }
+            
+            
             anim.SetTrigger(Fire);
             StartCoroutine(WaitForAnimation());
         }
@@ -372,13 +323,6 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(Vector3.zero, navMeshRadius - edgeThreshold);
-        }
-        
-        // Draw the wanderRadius
-        if (drawWanderRadius)
-        {
-            Gizmos.color = Color.green;
-            Gizmos.DrawWireSphere(transform.position, wanderRadius);
         }
 
         if (drawChaseRange)
