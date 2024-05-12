@@ -48,7 +48,7 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
---- !u!243 &-7511054708447504933
+--- !u!243 &-3501980624281891366
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -56,13 +56,13 @@ AudioMixerGroupController:
   m_PrefabAsset: {fileID: 0}
   m_Name: Music
   m_AudioMixer: {fileID: 24100000}
-  m_GroupID: dbda53fc076f2534e9bfbdb15efc634c
+  m_GroupID: 7ef359f4b7f4f8841964d0cc15f859cc
   m_Children: []
-  m_Volume: 3e5aeebfead785f498e7789773d18acd
-  m_Pitch: df499c15b26f31843b474f6532524c54
+  m_Volume: 5f08b993ae29a9d4aaa5001a6deb4e6d
+  m_Pitch: 002e238f8bee34347980ca40b1804eea
   m_Send: 00000000000000000000000000000000
   m_Effects:
-  - {fileID: 2195504352160283773}
+  - {fileID: 1988563089340558928}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -127,7 +127,7 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: c85b3112e0303cc42a1ef4667d5aa0aa
     name: masterVolume
-  - guid: 3e5aeebfead785f498e7789773d18acd
+  - guid: 5f08b993ae29a9d4aaa5001a6deb4e6d
     name: musicVolume
   - guid: 18367de127714354d93f7855eb81d9c0
     name: sfxVolume
@@ -135,7 +135,7 @@ AudioMixerController:
   - guids:
     - abf27de6a1dc44f4a81eacbbb8293783
     - 70d88d1a5ef64a8499d7476b5d9a5d44
-    - dbda53fc076f2534e9bfbdb15efc634c
+    - 7ef359f4b7f4f8841964d0cc15f859cc
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -149,7 +149,7 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: abf27de6a1dc44f4a81eacbbb8293783
   m_Children:
-  - {fileID: -7511054708447504933}
+  - {fileID: -3501980624281891366}
   - {fileID: 6254244407826518584}
   m_Volume: c85b3112e0303cc42a1ef4667d5aa0aa
   m_Pitch: c8b6a77812dd8c24c9ffef733e32bc90
@@ -187,16 +187,16 @@ AudioMixerSnapshotController:
     18367de127714354d93f7855eb81d9c0: 0
     c85b3112e0303cc42a1ef4667d5aa0aa: 0
   m_TransitionOverrides: {}
---- !u!244 &2195504352160283773
+--- !u!244 &1988563089340558928
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 
-  m_EffectID: dfdd9c2ec7387d84a98dec2fe4a7d084
+  m_EffectID: 076930f2eaccffb469b2d32d3bfbad16
   m_EffectName: Attenuation
-  m_MixLevel: 532c47afdec7dce4598ccba1bb5564d1
+  m_MixLevel: 5ed5bec1561820346a34cffd9a69b6b2
   m_Parameters: []
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0

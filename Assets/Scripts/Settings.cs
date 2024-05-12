@@ -171,8 +171,8 @@ public class Settings : MonoBehaviour
 
     public void AdjustMusicVolume()
     {
-        
-        var volume = PlayerPrefs.GetFloat("musicVolume");
+
+        var volume = musicVolumeSlider.value;
         float volumeInDecibels;
 
         if (volume > 0)

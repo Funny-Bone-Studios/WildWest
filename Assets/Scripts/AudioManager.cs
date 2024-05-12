@@ -11,6 +11,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip gameMusic;
     [SerializeField] private AudioClip transitionMusic;
     [SerializeField] private AudioMixerGroup sfxMixerGroup;
+    [SerializeField] private AudioMixerGroup musicMixerGroup;
     
     private AudioSource audioSource;
     private float sfxCooldown;
@@ -40,6 +41,7 @@ public class AudioManager : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         audioSource.loop = true;
         audioSource.clip = startMusic;
+        audioSource.outputAudioMixerGroup = musicMixerGroup;
         audioSource.Play();
     }
 
@@ -106,6 +108,7 @@ public class AudioManager : MonoBehaviour
         
         audioSource.clip = transitionMusic;
         audioSource.loop = false;
+        audioSource.outputAudioMixerGroup = musicMixerGroup;
         audioSource.Play();
 
         StartCoroutine(WaitForTransition());
@@ -116,6 +119,7 @@ public class AudioManager : MonoBehaviour
         yield return new WaitUntil(() => audioSource.time >= audioSource.clip.length - 0.65f);
         audioSource.clip = gameMusic;
         audioSource.loop = true;
+        audioSource.outputAudioMixerGroup = musicMixerGroup;
         audioSource.Play();
     }
 }
