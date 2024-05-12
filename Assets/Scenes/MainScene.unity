@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 957a393c2ca9b954facca2fa81135790, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 53327bada1d706f4d9db1bb6dc0e3083, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 13b80b16e852e6345a2f214d08a2b9bc, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -1721,6 +1721,14 @@ PrefabInstance:
     - target: {fileID: 8520377072892398065, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8959058241557257822, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9186029566779898862, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_RenderMode
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

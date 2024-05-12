@@ -48,7 +48,8 @@ public class EnemyBullet : MonoBehaviour
         
         damageable?.ReceiveDamage(enemyGun.Damage, collision, gameObject);
         
-        StartCoroutine(DestroyBullet());
+        //StartCoroutine(DestroyBullet());
+        Destroy(gameObject);
     }
    
 }
