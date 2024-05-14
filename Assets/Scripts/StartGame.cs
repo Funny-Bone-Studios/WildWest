@@ -14,6 +14,7 @@ public class StartGame : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Hand") && podiumAnimator.GetBool(HasGun))
         {
+            gameObject.GetComponent<BoxCollider>().enabled = false;
             GameEvents.OnGameStart?.Invoke(other);
         }
     }

@@ -42,7 +42,6 @@ namespace Unity.VRTemplate
             if (m_CurrentStepIndex == 0)
             {
                 m_CurrentStepIndex = m_StepList.Count - 1;
-                Debug.Log(m_CurrentStepIndex);
             }
             else
             {
