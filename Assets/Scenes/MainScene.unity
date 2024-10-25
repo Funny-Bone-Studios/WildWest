@@ -8,8 +8,8 @@ OcclusionCullingSettings:
     smallestOccluder: 5
     smallestHole: 0.25
     backfaceThreshold: 100
-  m_SceneGUID: 00000000000000000000000000000000
-  m_OcclusionCullingData: {fileID: 0}
+  m_SceneGUID: 09e17bdbc23a4624ea4266156d076ce2
+  m_OcclusionCullingData: {fileID: 36300000, guid: ff4baa097c2723f4785967482bd1f86e, type: 2}
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
@@ -1159,6 +1159,10 @@ PrefabInstance:
     - target: {fileID: 8447473822907139560, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8457230549062151951, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: near clip plane
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 8540985031108415434, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_Layer
