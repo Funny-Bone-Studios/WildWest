@@ -1,0 +1,19 @@
+name: Notify Discord on Push to Main
+
+on:
+  push:
+    branches:
+      - main  # Only triggers for pushes to the main branch
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notification to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d "{\"content\": \"🚀 A new commit has been pushed to the main branch!\"}" \
+          $DISCORD_WEBHOOK_URL
