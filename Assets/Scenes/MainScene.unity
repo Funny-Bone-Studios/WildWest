@@ -1670,6 +1670,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: WW_Level_FIX
       objectReference: {fileID: 0}
+    - target: {fileID: 6739390632496951554, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6739390632496951554, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6739390632496951554, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6739390632496951554, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7089516560083245426, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1725,10 +1741,6 @@ PrefabInstance:
     - target: {fileID: 8959058241557257822, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_IsActive
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9186029566779898862, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
-      propertyPath: m_RenderMode
-      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
