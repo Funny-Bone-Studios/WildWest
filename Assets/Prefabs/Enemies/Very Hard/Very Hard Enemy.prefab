@@ -1426,6 +1426,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a76635fdc3225a429732c9d77aeebcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  doNotDestroy:
+  - {fileID: 497821383824825548}
+  - {fileID: 5376849543655964127}
 --- !u!1 &4321564626665740665 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4239433847059726324, guid: 639adb86afb373c43b817b3018086101, type: 3}

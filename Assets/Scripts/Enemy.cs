@@ -71,7 +71,7 @@ public class Enemy : MonoBehaviour, IDamageable
     
     private float nextAttackTime;
     private Rigidbody rb;
-    private NavMeshAgent navAgent;
+    public NavMeshAgent navAgent;
     private enum State
     {
         SpawnIn,
@@ -116,7 +116,7 @@ public class Enemy : MonoBehaviour, IDamageable
             return;
         }
         
-        navAgent.enabled = true;
+        //navAgent.enabled = true;
         anim.enabled = true;
         
         UpdateState();
@@ -160,6 +160,7 @@ public class Enemy : MonoBehaviour, IDamageable
             anim.Play("Die");
             critLightAnim.speed = 2f;
             rb.isKinematic = false;
+            navAgent.enabled = false;
         }
         
     }
@@ -292,7 +293,7 @@ public class Enemy : MonoBehaviour, IDamageable
         const float offset = 0.5f;
         var rayPosition = transform.position + new Vector3(0, offset, 0);
         
-        Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
+        //Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
             RaycastHit obstacleHit;

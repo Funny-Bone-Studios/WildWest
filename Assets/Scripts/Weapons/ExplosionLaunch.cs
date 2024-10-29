@@ -13,24 +13,33 @@ public class ExplosionLaunch : MonoBehaviour
         AudioManager.Instance.PlaySFX(explosionSound, Player.Instance.transform, 0f, 10f);
     }
 
+    private readonly RaycastHit[] hits = new RaycastHit[10]; // Pre-allocate array for hits
 
     private void OnTriggerEnter(Collider collision)
     {
         if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
-        
-        RaycastHit[] hits = Physics.SphereCastAll(transform.position, 5, Vector3.up, 0);
-        foreach (var hit in hits)
+
+        int hitCount = Physics.SphereCastNonAlloc(transform.position, 5, Vector3.up, hits, 0);
+        for (int i = 0; i < hitCount; i++)
         {
+            var hit = hits[i];
             if (!hit.collider.gameObject.CompareTag("Body")) continue;
-            
+
+            var enemy = hit.collider.GetComponent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.navAgent.enabled = false;
+            }
+
             var damageable = hit.collider.gameObject.GetComponent<IDamageable>();
-                
-            damageable.ReceiveDamage(damageable.MaxHealth, hit.collider);
-            
+            damageable?.ReceiveDamage(damageable.MaxHealth, hit.collider);
         }
-        
-        if (collision.GetComponent<Rigidbody>() == null) return;
-        collision.GetComponent<Rigidbody>().AddExplosionForce(10f, transform.position, 5, 0.3f, ForceMode.Impulse);
+
+        var rb = collision.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.AddExplosionForce(10f, transform.position, 5, 0.3f, ForceMode.Impulse);
+        }
     }
 
     private IEnumerator CleanUpExplosion()

@@ -594,6 +594,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 18
       objectReference: {fileID: 0}
+    - target: {fileID: 7848268719005719618, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+      propertyPath: doNotDestroy.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7848268719005719618, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+      propertyPath: doNotDestroy.Array.data[0]
+      value: 
+      objectReference: {fileID: 4460609914172019281}
+    - target: {fileID: 7848268719005719618, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
+      propertyPath: doNotDestroy.Array.data[1]
+      value: 
+      objectReference: {fileID: 8183516406581719874}
     - target: {fileID: 8415881594650072187, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -672,9 +684,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6563918911969029790, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 218357474075021401}
-    - targetCorrespondingSourceObject: {fileID: 807171987167197791, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7279903632567095089}
     - targetCorrespondingSourceObject: {fileID: 6828041830242411359, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8502140515679593288}
@@ -858,18 +867,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 807171987167197791, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
   m_PrefabInstance: {fileID: 715455625996899187}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7279903632567095089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 206718891893106988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a76635fdc3225a429732c9d77aeebcb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &360111653623167891 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 941974417552337120, guid: 2528b89ceba717640a2782da17f10c58, type: 3}
