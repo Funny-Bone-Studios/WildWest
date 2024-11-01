@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,7 @@ using UnityEngine;
 public abstract class BaseBullet : MonoBehaviour
 {
     [SerializeField] protected float bulletDestroyTime;
+    [SerializeField] protected LayerMask targetLayerMask;
 
     public BaseGunManager GunManager;
     public List<BaseModifierSO> weaponModifiers {  get; set; } = new List<BaseModifierSO>();
@@ -14,7 +16,12 @@ public abstract class BaseBullet : MonoBehaviour
         transform.Translate(Vector3.forward * (GunManager.BulletSpeed * Time.deltaTime));
         CheckIfShouldDestroyBullet();
     }
-    
+
+    private void FixedUpdate()
+    {
+        CheckForBulletHit();
+    }
+
     protected void Start()
     {
         //StartCoroutine(DestroyBullet());
@@ -42,50 +49,37 @@ public abstract class BaseBullet : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
-    /*private IEnumerator DestroyBullet()
-    {
-        yield return new WaitForSeconds(bulletDestroyTime);
-        Destroy(gameObject);
-    }*/
     
     public void SetGun(BaseGunManager gun)
     {
         GunManager = gun;
     }
-    
-    protected virtual void OnTriggerEnter(Collider collision)
-    {
-        HandleBulletCollision(collision);
-        Destroy(gameObject);
-    }
-    
 
+    private void CheckForBulletHit()
+    {
+        const float rayDistance = 2f;
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, rayDistance, targetLayerMask))
+        {
+            var damageable = hit.transform.GetComponent<IDamageable>();
+            var modifierData = new ModifierData
+            {
+                Damageable = damageable,
+                Col = hit.collider,
+                BulletRef = gameObject,
+                CurrentGun = GunManager,
+            };
+
+            foreach (BaseModifierSO modifier in weaponModifiers)
+            {
+                modifier.OnImpact(modifierData);
+            }
+            
+            damageable?.ReceiveDamage(GunManager.Damage, hit.collider, gameObject);
+            Destroy(gameObject);
+        }
+    }
     protected virtual void OnCollisionEnter(Collision collision)
     {
         Destroy(gameObject);
     }
-    
-    private void HandleBulletCollision(Collider collision)
-    {
-
-        var damageable = collision.gameObject.transform.root.GetComponent<IDamageable>();
-        var modifierData = new ModifierData
-        {
-            Damageable = damageable,
-            Col = collision,
-            BulletRef = gameObject,
-            CurrentGun = GunManager,
-        };
-
-        foreach (var modifier in weaponModifiers)
-        {
-            modifier.OnImpact(modifierData);
-        }
-        
-        damageable?.ReceiveDamage(GunManager.Damage, collision, gameObject);
-        
-        Destroy(gameObject);
-    }
-    
 }

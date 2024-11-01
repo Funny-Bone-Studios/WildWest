@@ -97,6 +97,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bulletDestroyTime: 5
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &4280542883929558095
 GameObject:
   m_ObjectHideFlags: 0
