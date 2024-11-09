@@ -5,9 +5,6 @@ using UnityEngine;
 
 public abstract class BaseBullet : MonoBehaviour
 {
-    [SerializeField] protected float bulletDestroyTime;
-    [SerializeField] protected LayerMask targetLayerMask;
-
     public BaseGunManager GunManager;
     public List<BaseModifierSO> weaponModifiers {  get; set; } = new List<BaseModifierSO>();
     
@@ -35,6 +32,8 @@ public abstract class BaseBullet : MonoBehaviour
         {
             modifier.OnShoot(data);
         }
+
+        StartCoroutine(BulletCleanup());
     }
 
     private void CheckIfShouldDestroyBullet()
@@ -58,8 +57,16 @@ public abstract class BaseBullet : MonoBehaviour
     private void CheckForBulletHit()
     {
         const float rayDistance = 2f;
-        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, rayDistance, targetLayerMask))
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, rayDistance))
         {
+            // if the bullet hits anything other than an enemy destroy the bullet and exit the function
+            if (hit.transform.gameObject.layer != LayerMask.NameToLayer("Enemy"))
+            {
+                Destroy(gameObject);
+                return;
+            }
+            
+            // if the bullet hits an enemy do damage and apply any modifiers that activate on impact 
             var damageable = hit.transform.GetComponent<IDamageable>();
             var modifierData = new ModifierData
             {
@@ -78,8 +85,12 @@ public abstract class BaseBullet : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    protected virtual void OnCollisionEnter(Collision collision)
+
+    // if the bullet has not been destroyed by shooting an object, the bullet gets removed after five seconds
+    private IEnumerator BulletCleanup()
     {
+        const float waitTime = 5f;
+        yield return new WaitForSeconds(waitTime);
         Destroy(gameObject);
     }
 }
