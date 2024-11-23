@@ -90,7 +90,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9132355542766401263}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SettingsMenu, Assembly-CSharp
         m_MethodName: SetPlayerHeight
         m_Mode: 1
@@ -901,7 +901,6 @@ GameObject:
   - component: {fileID: 6896161968087382173}
   - component: {fileID: 8302564018757801863}
   - component: {fileID: 649263416013932750}
-  - component: {fileID: 9132355542766401263}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -1011,21 +1010,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
---- !u!114 &9132355542766401263
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7448611887402078876}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7b12ae7598cadc4a8f7bb2cfd74cea0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  heightSlider: {fileID: 7364669693461379425}
-  heightText: {fileID: 6941630695965321333}
-  settingsContainer: {fileID: 931148388815571698}
 --- !u!1 &8806068526832719088
 GameObject:
   m_ObjectHideFlags: 0

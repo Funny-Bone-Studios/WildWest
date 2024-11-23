@@ -128,7 +128,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
 
     private void SetParentToWorld()
     {
-        if (gameObject.activeSelf)
+        if (gameObject.activeInHierarchy)
         {
             StartCoroutine(SetParentToWorldCoroutine());
         }
