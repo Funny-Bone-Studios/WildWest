@@ -7,7 +7,7 @@ OcclusionCullingSettings:
   m_OcclusionBakeSettings:
     smallestOccluder: 5
     smallestHole: 0.25
-    backfaceThreshold: 100
+    backfaceThreshold: 50
   m_SceneGUID: 09e17bdbc23a4624ea4266156d076ce2
   m_OcclusionCullingData: {fileID: 36300000, guid: ff4baa097c2723f4785967482bd1f86e, type: 2}
 --- !u!104 &2
@@ -782,19 +782,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.027823126
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.99961287
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -802,7 +802,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -176.811
+      value: -180
       objectReference: {fileID: 0}
     - target: {fileID: 4197349767915995773, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1958,6 +1958,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 127
       objectReference: {fileID: 0}
+    - target: {fileID: 2174488985519085188, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2201894285197375712, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 127
@@ -2233,6 +2237,10 @@ PrefabInstance:
     - target: {fileID: 3822608547881284330, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 127
+      objectReference: {fileID: 0}
+    - target: {fileID: 3854404881193115643, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3855228597126396780, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -2682,6 +2690,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 127
       objectReference: {fileID: 0}
+    - target: {fileID: 5811903370414009218, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5821761078592732768, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 127
@@ -2801,6 +2813,10 @@ PrefabInstance:
     - target: {fileID: 6557439700473568460, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633202332736318860, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6637566554990776570, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3249,6 +3265,10 @@ PrefabInstance:
     - target: {fileID: 9127436002282354800, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 127
+      objectReference: {fileID: 0}
+    - target: {fileID: 9129532438706664263, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9138100941260664926, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
