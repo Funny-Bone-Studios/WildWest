@@ -116,7 +116,7 @@ public class Enemy : MonoBehaviour, IDamageable
             return;
         }
         
-        //navAgent.enabled = true;
+        navAgent.enabled = true;
         anim.enabled = true;
         
         UpdateState();
