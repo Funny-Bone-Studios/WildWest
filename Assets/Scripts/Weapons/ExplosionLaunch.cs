@@ -5,7 +5,8 @@ using UnityEngine;
 public class ExplosionLaunch : MonoBehaviour
 {
     
-    [SerializeField] AudioClip explosionSound;
+    [SerializeField] private AudioClip explosionSound;
+    [SerializeField] private LayerMask targetFilter;
     
     void Start()
     {
@@ -19,7 +20,7 @@ public class ExplosionLaunch : MonoBehaviour
     {
         if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
 
-        int hitCount = Physics.SphereCastNonAlloc(transform.position, 5, Vector3.up, hits, 0);
+        int hitCount = Physics.SphereCastNonAlloc(transform.position, 5, Vector3.up, hits, 0, targetFilter);
         for (int i = 0; i < hitCount; i++)
         {
             var hit = hits[i];
