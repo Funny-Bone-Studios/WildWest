@@ -18,34 +18,38 @@ public class RobotCleanup : MonoBehaviour
 
     private void Update()
     {
-        if (enemyRef.isDead)
+        if (!enemyRef.isDead) return;
+        
+        if (SpawnManager.Instance.RemainingEnemies < 1)
         {
-            StartCoroutine(WaitToDestroy());
+            CreatePoofEffect();
+            Destroy(gameObject);
         }
+        StartCoroutine(WaitToDestroy());
     }
 
     private IEnumerator WaitToDestroy()
     {
+        GameManager.Instance.WaveCleanupList.AddRange(doNotDestroy);
         yield return new WaitForSeconds(timeToDestroy);
         
         foreach (GameObject robotPart in doNotDestroy)
         {
-            if (!robotPart)
-            {
-                continue;
-            }
-
-            GameManager.Instance.WaveCleanupList.Add(robotPart);
             robotPart.transform.parent = null;
         }
 
-        if (poofEffect)
-        {
-            poofEffect.SetActive(true);
-            poofEffect.transform.position = doNotDestroy[0].transform.position;
-            poofEffect.transform.parent = null;
-            poofEffect.transform.localScale = new Vector3(500, 500, 500);
-        }
+        CreatePoofEffect();
         Destroy(gameObject);
+        
+    }
+
+    private void CreatePoofEffect()
+    {
+        if (!poofEffect) return;
+        
+        poofEffect.SetActive(true);
+        poofEffect.transform.position = doNotDestroy[0].transform.position;
+        poofEffect.transform.parent = null;
+        poofEffect.transform.localScale = new Vector3(500, 500, 500);
     }
 }
