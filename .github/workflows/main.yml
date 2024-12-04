@@ -1,7 +1,12 @@
 name: Notify Discord on Previous Commits
 
 on:
-  workflow_dispatch: # Allows manual triggering of the workflow
+  workflow_dispatch:
+    inputs:
+      start_commit:
+        description: 'SHA of the last successful commit'
+        required: true
+        default: ''  # This can be left empty, or you can provide a default SHA if known
 
 jobs:
   notify-discord:
@@ -14,14 +19,17 @@ jobs:
 
       - name: Get previously merged commits
         id: merge_info
-        env:
-          START_COMMIT: "<insert-last-successful-commit-sha>" # Replace with the last known successful commit
         run: |
-          # Log commits from START_COMMIT to HEAD
+          # Get the input value for START_COMMIT
+          START_COMMIT="${{ github.event.inputs.start_commit }}"
+          
+          # Ensure START_COMMIT is provided
           if [ -z "$START_COMMIT" ]; then
-            echo "START_COMMIT is not set. Please specify it in the workflow_dispatch trigger."
+            echo "START_COMMIT is not set. Please specify it in the workflow inputs."
             exit 1
           fi
+
+          # Log commits from START_COMMIT to HEAD
           git log --format="%H %s" $START_COMMIT..HEAD > commits.txt
           echo "::set-output name=commits::$(cat commits.txt)"
 
