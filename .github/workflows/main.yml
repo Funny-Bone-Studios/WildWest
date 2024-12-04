@@ -1,9 +1,7 @@
-name: Notify Discord on Merge
+name: Notify Discord on Previous Commits
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch: # Allows manual triggering of the workflow
 
 jobs:
   notify-discord:
@@ -11,25 +9,29 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
 
-      - name: Get merge commit details
+      - name: Get previously merged commits
         id: merge_info
+        env:
+          START_COMMIT: "<insert-last-successful-commit-sha>" # Replace with the last known successful commit
         run: |
-          # Get the hash of the merge commit
-          merge_commit=$(git rev-parse HEAD)
-          # Get the commits being merged
-          git log --format="%H %s" HEAD^..HEAD > commits.txt
-          echo "::set-output name=merge_commit::$merge_commit"
+          # Log commits from START_COMMIT to HEAD
+          if [ -z "$START_COMMIT" ]; then
+            echo "START_COMMIT is not set. Please specify it in the workflow_dispatch trigger."
+            exit 1
+          fi
+          git log --format="%H %s" $START_COMMIT..HEAD > commits.txt
           echo "::set-output name=commits::$(cat commits.txt)"
 
       - name: Notify Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          GITHUB_REPO: "Nalesse/WildWest" # Replace this with your GitHub repository (e.g., owner/repo)
+          GITHUB_REPO: "Nalesse/WildWest" # Replace with your GitHub repository
         run: |
           # Prepare variables
-          merge_commit_url="https://github.com/$GITHUB_REPO/commit/${{ steps.merge_info.outputs.merge_commit }}"
-          message="A branch has been merged into main! 🤠\n\nHere are the commits included in this merge:"
+          message="Posting previously merged commits to main 🤠\n\nHere are the commits:"
           first_message_sent=false
 
           # Process each commit
@@ -56,9 +58,6 @@ jobs:
               message="$entry"
             fi
           done < commits.txt
-
-          # Add merge commit link
-          message="$message\n\n[View Commit]($merge_commit_url)"
 
           # Send any remaining message
           if [ -n "$message" ]; then
