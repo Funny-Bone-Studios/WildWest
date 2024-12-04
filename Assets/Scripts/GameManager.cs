@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
     private bool buttonPressed;
     private int handContactCount;
     private bool gameStarted;
+
+    public List<GameObject> WaveCleanupList { get;} = new List<GameObject>();
     
     public enum BoxState
     {
@@ -43,6 +45,7 @@ public class GameManager : MonoBehaviour
         GameEvents.OnDroppedWeapon?.AddListener(OnWeaponDropped);
         GameEvents.OnPickupWeapon?.AddListener(OnWeaponPickup);
         GameEvents.OnGameStart.AddListener((_) => {StartGame();});
+        GameEvents.OnNextWave?.AddListener(WaveCleanup);
         grabInteractables = new List<XRGrabInteractable>(box.GetComponentsInChildren<XRGrabInteractable>());
         
         if (Instance != null && Instance != this) 
@@ -203,11 +206,23 @@ public class GameManager : MonoBehaviour
         };
         SetPosition(positionData);
     }
+
+    // cleans up the remaining robot parts after each wave
+    private void WaveCleanup()
+    {
+        foreach (GameObject robotPart in WaveCleanupList)
+        {
+            Destroy(robotPart);
+        }
+        
+        WaveCleanupList.Clear();
+    }
     
     private void OnDestroy()
     {
         GameEvents.OnDroppedWeapon?.RemoveListener(OnWeaponDropped);
         GameEvents.OnPickupWeapon?.RemoveListener(OnWeaponPickup);
+        GameEvents.OnNextWave?.RemoveListener(WaveCleanup);
         GameEvents.OnGameStart.RemoveListener((_) => {StartGame();});
     }
     

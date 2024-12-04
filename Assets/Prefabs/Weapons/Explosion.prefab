@@ -77,6 +77,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionSound: {fileID: 8300000, guid: e873ff8bb58be8d4c8f3bb85506e9cf4, type: 3}
+  targetFilter:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &5225987311908693023
 PrefabInstance:
   m_ObjectHideFlags: 0

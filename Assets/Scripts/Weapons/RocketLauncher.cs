@@ -38,9 +38,12 @@ public class RocketLauncher : BaseGunManager
             var spawnPos = position.transform.position;
             var spawnRot = position.gameObject.transform.rotation;
             var projectile = Instantiate(bullet, spawnPos, spawnRot);
-            var bulletRef = projectile.GetComponent<BaseBullet>();
 
-            bulletRef.SetGun(this);
+            var rocket = projectile.GetComponent<Rocket>();
+            if (rocket)
+            {
+                rocket.SetGun(this);
+            }
         }
     }
     

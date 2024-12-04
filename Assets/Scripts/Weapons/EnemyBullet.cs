@@ -1,27 +1,33 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
 {
-    
-    [SerializeField] private float bulletDestroyTime;
-
+    // filters out objects that the bullet should be able to pass through. e.g. the players hand and gun
+    [SerializeField] private LayerMask targetFilter;
     private EnemyGun enemyGun;
     
     private void Update()
     {
         transform.Translate(Vector3.forward * (enemyGun.bulletSpeed * Time.deltaTime));
     }
-    
-    protected void Start()
+
+    private void FixedUpdate()
     {
-        StartCoroutine(DestroyBullet());
+        CheckForBulletHit();
     }
 
-    private IEnumerator DestroyBullet()
+    protected void Start()
     {
-        yield return new WaitForSeconds(bulletDestroyTime);
+        StartCoroutine(CleanupBullet());
+    }
+
+    private IEnumerator CleanupBullet()
+    {
+        const float waitTime = 5f;
+        yield return new WaitForSeconds(waitTime);
         Destroy(gameObject);
     }
     
@@ -30,26 +36,22 @@ public class EnemyBullet : MonoBehaviour
         enemyGun = gun;
     }
     
-    protected virtual void OnTriggerEnter(Collider collision)
+    private void CheckForBulletHit()
     {
-        HandleBulletCollision(collision);
+        const float rayDistance = 0.5f;
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward),out RaycastHit hit, rayDistance, targetFilter))
+        {
+            // if the bullet hits an object other than the player, destroy the bullet
+            if (hit.transform.gameObject.layer != LayerMask.NameToLayer("Player"))
+            {
+                Destroy(gameObject);
+                return;
+            }
+            
+            // if the bullet hits the player, deal damage to the player and destroy the bullet
+            var damageable = hit.transform.GetComponent<IDamageable>();
+            damageable?.ReceiveDamage(enemyGun.Damage, hit.collider, gameObject);
+            Destroy(gameObject);
+        }
     }
-    
-
-    protected virtual void OnCollisionEnter(Collision collision)
-    {
-        HandleBulletCollision(collision.collider);
-    }
-    
-    private void HandleBulletCollision(Collider collision)
-    {
-
-        var damageable = collision.gameObject.GetComponent<IDamageable>();
-        
-        damageable?.ReceiveDamage(enemyGun.Damage, collision, gameObject);
-        
-        //StartCoroutine(DestroyBullet());
-        Destroy(gameObject);
-    }
-   
 }

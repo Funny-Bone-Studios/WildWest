@@ -82,6 +82,7 @@ public class Settings : MonoBehaviour
     {
         isPaused = !isPaused;
         SetMenuPositionAndRotation();
+        GameEvents.OnGamePause?.Invoke(isPaused);
     }
 
     private void SetMenuPositionAndRotation()

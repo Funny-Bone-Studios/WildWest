@@ -71,7 +71,7 @@ public class Enemy : MonoBehaviour, IDamageable
     
     private float nextAttackTime;
     private Rigidbody rb;
-    private NavMeshAgent navAgent;
+    public NavMeshAgent navAgent;
     private enum State
     {
         SpawnIn,
@@ -81,10 +81,9 @@ public class Enemy : MonoBehaviour, IDamageable
 
     
     private bool firstSpawn = true;
+    private static bool _updateState = true;
     private State currentState;
     private static readonly int Walk = Animator.StringToHash("Walk");
-    private static readonly int Idle = Animator.StringToHash("Idle");
-    private static readonly int Idle2 = Animator.StringToHash("Idle2");
     private static readonly int PrimeAttack = Animator.StringToHash("PrimeAttack");
     private static readonly int Fire = Animator.StringToHash("Fire");
 
@@ -92,6 +91,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private void Awake()
     {
         GameEvents.OnEnemyOutlinesChanged?.AddListener(ToggleOutlines());
+        GameEvents.OnGamePause?.AddListener(FreezeEnemy);
     }
 
     private void Start()
@@ -109,17 +109,24 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private void FixedUpdate()
     {
-        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused)
+        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost)
         {
-            navAgent.enabled = false;
-            anim.enabled = false;
+            FreezeEnemy(true);
             return;
         }
         
-        navAgent.enabled = true;
-        anim.enabled = true;
-        
-        UpdateState();
+        // update state bool is for turning off AI when the game is paused or other conditions where the enemy should not move. it is a static bool so that all enemies are affected
+        if (_updateState)
+        {
+            UpdateState();
+        }
+    }
+
+    private void FreezeEnemy(bool value)
+    {
+        navAgent.enabled = !value;
+        _updateState = !value;
+        anim.enabled = !value;
     }
     
     private UnityAction<bool> ToggleOutlines()
@@ -160,6 +167,8 @@ public class Enemy : MonoBehaviour, IDamageable
             anim.Play("Die");
             critLightAnim.speed = 2f;
             rb.isKinematic = false;
+            navAgent.enabled = false;
+            GameEvents.OnEnemyOutlinesChanged?.RemoveListener(ToggleOutlines());
         }
         
     }
@@ -211,7 +220,12 @@ public class Enemy : MonoBehaviour, IDamageable
         parentedRobot.SetActive(true);
         SpawnManager.Instance.RemainingEnemies--;
     }
-    
+
+    private void OnDisable()
+    {
+        GameEvents.OnGamePause?.RemoveListener(FreezeEnemy);
+    }
+
     #region AI
 
     private void UpdateState()
@@ -292,7 +306,7 @@ public class Enemy : MonoBehaviour, IDamageable
         const float offset = 0.5f;
         var rayPosition = transform.position + new Vector3(0, offset, 0);
         
-        Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
+        //Debug.DrawLine(rayPosition, transform.TransformDirection(Vector3.forward), Color.green, 10);
         if (Physics.Raycast(rayPosition, transform.TransformDirection(Vector3.forward), out hit, attackDistance, playerLayer))
         {
             RaycastHit obstacleHit;

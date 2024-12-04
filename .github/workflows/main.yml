@@ -1,22 +1,72 @@
-name: Notify Discord on Push to Main
+name: Notify Discord on Merge
 
 on:
   push:
     branches:
-      - main  # Only triggers for pushes to the main branch
+      - main
 
 jobs:
   notify-discord:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Send notification to Discord
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Get merge commit details
+        id: merge_info
+        run: |
+          # Get the hash of the merge commit
+          merge_commit=$(git rev-parse HEAD)
+          # Get the commits being merged
+          git log --format="%H %s" HEAD^..HEAD > commits.txt
+          echo "::set-output name=merge_commit::$merge_commit"
+          echo "::set-output name=commits::$(cat commits.txt)"
+
+      - name: Notify Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_AUTHOR: ${{ github.event.head_commit.author.name }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
+          GITHUB_REPO: "Nalesse/WildWest" # Replace this with your GitHub repository (e.g., owner/repo)
         run: |
-          curl -X POST -H "Content-Type: application/json" \
-          -d "{\"content\": \"🚀 **New commit pushed to main branch**\n\n**Message**: $COMMIT_MESSAGE\n**Author**: $COMMIT_AUTHOR\n[View Commit]($COMMIT_URL)\"}" \
-          $DISCORD_WEBHOOK_URL
+          # Prepare variables
+          merge_commit_url="https://github.com/$GITHUB_REPO/commit/${{ steps.merge_info.outputs.merge_commit }}"
+          message="A branch has been merged into main! 🤠\n\nHere are the commits included in this merge:"
+          first_message_sent=false
+
+          # Process each commit
+          while IFS= read -r line; do
+            commit_hash=$(echo "$line" | awk '{print $1}')
+            commit_message=$(echo "$line" | cut -d' ' -f2-)
+            commit_url="https://github.com/$GITHUB_REPO/commit/$commit_hash"
+
+            entry="- [$commit_message]($commit_url)"
+            if [ "${#message} + ${#entry}" -le 1990 ]; then
+              message="$message\n$entry"
+            else
+              if [ "$first_message_sent" = false ]; then
+                # Send the first message
+                curl -X POST -H "Content-Type: application/json" \
+                  -d "{\"content\": \"$message\"}" $DISCORD_WEBHOOK_URL
+                first_message_sent=true
+              else
+                # Send continuation message
+                curl -X POST -H "Content-Type: application/json" \
+                  -d "{\"content\": \"Continued:\n$message\"}" $DISCORD_WEBHOOK_URL
+              fi
+              # Start new message
+              message="$entry"
+            fi
+          done < commits.txt
+
+          # Add merge commit link
+          message="$message\n\n[View Commit]($merge_commit_url)"
+
+          # Send any remaining message
+          if [ -n "$message" ]; then
+            if [ "$first_message_sent" = false ]; then
+              curl -X POST -H "Content-Type: application/json" \
+                -d "{\"content\": \"$message\"}" $DISCORD_WEBHOOK_URL
+            else
+              curl -X POST -H "Content-Type: application/json" \
+                -d "{\"content\": \"Continued:\n$message\"}" $DISCORD_WEBHOOK_URL
+            fi
+          fi
