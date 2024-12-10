@@ -1208,7 +1208,13 @@ PrefabInstance:
     - {fileID: 6307982053734956826, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
     - {fileID: 697799150289562344, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4523110591553573535, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1026280801}
+    - targetCorrespondingSourceObject: {fileID: 4532192101862547346, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1385207785}
   m_SourcePrefab: {fileID: 100100000, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
 --- !u!1 &1026280792 stripped
 GameObject:
@@ -1231,6 +1237,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caff514de9b15ad48ab85dcff5508221, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1026280801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026280792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2a9c34df4095f47b9ca8f975175f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Device: 1
+  m_PoseSource: 4
+  m_PoseProviderComponent: {fileID: 0}
+  m_TrackingType: 0
+  m_UpdateType: 0
+  m_UseRelativeTransform: 0
 --- !u!1 &1118154793
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,6 +1359,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caff514de9b15ad48ab85dcff5508221, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1385207785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026280793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2a9c34df4095f47b9ca8f975175f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Device: 1
+  m_PoseSource: 5
+  m_PoseProviderComponent: {fileID: 0}
+  m_TrackingType: 0
+  m_UpdateType: 0
+  m_UseRelativeTransform: 0
 --- !u!1001 &1399751449
 PrefabInstance:
   m_ObjectHideFlags: 0
