@@ -1970,7 +1970,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.01
+  near clip plane: 0.05
   far clip plane: 100000
   field of view: 60
   orthographic: 0
@@ -2467,6 +2467,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 4.1
       objectReference: {fileID: 0}
+    - target: {fileID: 408627857859996551, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 408627857859996551, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 790948452785904948, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 790948452785904948, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 790948452785904948, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1092219524037938130, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2555,6 +2575,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2722911019736461269, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4107490658794708153, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4107490658794708153, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4667074447020911778, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 4.349704
@@ -2570,6 +2602,38 @@ PrefabInstance:
     - target: {fileID: 5783319560734141512, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6802321402742915888, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6802321402742915888, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6802321402742915888, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7119543829096838158, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7119543829096838158, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7119543829096838158, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7898201960615248573, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7898201960615248573, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8174730466633036686, guid: f17de456d31696b4cb82b39806607f4a, type: 3}
       propertyPath: m_AnchoredPosition.y
