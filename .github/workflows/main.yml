@@ -1,79 +1,42 @@
-name: Notify Discord on Previous Commits
+name: Notify Discord on Merge to Main
 
 on:
-  workflow_dispatch:
-    inputs:
-      start_commit:
-        description: 'SHA of the last successful commit'
-        required: true
-        default: ''  # This can be left empty, or you can provide a default SHA if known
+  push:
+    branches:
+      - main
 
 jobs:
   notify-discord:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
 
-      - name: Get previously merged commits
-        id: merge_info
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Get list of commits
+        id: get_commits
         run: |
-          # Get the input value for START_COMMIT
-          START_COMMIT="${{ github.event.inputs.start_commit }}"
-          
-          # Ensure START_COMMIT is provided
-          if [ -z "$START_COMMIT" ]; then
-            echo "START_COMMIT is not set. Please specify it in the workflow inputs."
+          # Fetch detailed history to ensure we have full commit data
+          git fetch --prune --unshallow
+
+          # Find the merge commit's parent branch and extract commit messages
+          commits=$(git log HEAD^..HEAD^2 --pretty=format:'- %s')
+          echo "commits=$commits" >> $GITHUB_ENV
+
+      - name: Send message to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMITS: ${{ env.commits }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "Discord webhook URL is missing. Please set it in your repository secrets."
             exit 1
           fi
 
-          # Log commits from START_COMMIT to HEAD
-          git log --format="%H %s" $START_COMMIT..HEAD > commits.txt
-          echo "::set-output name=commits::$(cat commits.txt)"
+          # Prepare the Discord message content
+          MESSAGE="🤠 Branch **$(git rev-parse --abbrev-ref HEAD^2)** merged into **main**!\n\n**New commits:**\n$COMMITS"
 
-      - name: Notify Discord
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          GITHUB_REPO: "Nalesse/WildWest" # Replace with your GitHub repository
-        run: |
-          # Prepare variables
-          message="Posting previously merged commits to main 🤠\n\nHere are the commits:"
-          first_message_sent=false
-
-          # Process each commit
-          while IFS= read -r line; do
-            commit_hash=$(echo "$line" | awk '{print $1}')
-            commit_message=$(echo "$line" | cut -d' ' -f2-)
-            commit_url="https://github.com/$GITHUB_REPO/commit/$commit_hash"
-
-            entry="- [$commit_message]($commit_url)"
-            if [ "${#message} + ${#entry}" -le 1990 ]; then
-              message="$message\n$entry"
-            else
-              if [ "$first_message_sent" = false ]; then
-                # Send the first message
-                curl -X POST -H "Content-Type: application/json" \
-                  -d "{\"content\": \"$message\"}" $DISCORD_WEBHOOK_URL
-                first_message_sent=true
-              else
-                # Send continuation message
-                curl -X POST -H "Content-Type: application/json" \
-                  -d "{\"content\": \"Continued:\n$message\"}" $DISCORD_WEBHOOK_URL
-              fi
-              # Start new message
-              message="$entry"
-            fi
-          done < commits.txt
-
-          # Send any remaining message
-          if [ -n "$message" ]; then
-            if [ "$first_message_sent" = false ]; then
-              curl -X POST -H "Content-Type: application/json" \
-                -d "{\"content\": \"$message\"}" $DISCORD_WEBHOOK_URL
-            else
-              curl -X POST -H "Content-Type: application/json" \
-                -d "{\"content\": \"Continued:\n$message\"}" $DISCORD_WEBHOOK_URL
-            fi
-          fi
+          # Send the message to the Discord webhook
+          curl -X POST -H "Content-Type: application/json" \
+            -d "{\"content\": \"$MESSAGE\"}" \
+            "$DISCORD_WEBHOOK"

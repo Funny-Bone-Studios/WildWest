@@ -36,6 +36,8 @@ public class Settings : MonoBehaviour
     [SerializeField] private Button previousButton;
     
     [SerializeField] private AudioMixer masterAudioMixer;
+    
+    [SerializeField] private GameObject playerScaler;
 
     public bool isPaused;
     
@@ -53,6 +55,8 @@ public class Settings : MonoBehaviour
     private float mainVolumeValue;
     private float musicVolumeValue;
     private float sfxVolumeValue;
+
+    
     
     private void Awake()
     {
@@ -292,6 +296,24 @@ public class Settings : MonoBehaviour
                 rayInteractor.selectActionTrigger = XRBaseControllerInteractor.InputTriggerType.State;
             }
         }
+    }
+
+    public void SetPlayMode(int playMode)
+    {
+        Vector3 localScale = playerScaler.transform.localScale;
+
+        // 0 = sitting, 1 = standing
+        switch (playMode)
+        {
+            case 0:
+                localScale.y = 1f;
+                break;
+            case 1:
+                localScale.y = 0.9f;
+                break;
+        }
+        
+        playerScaler.transform.localScale = localScale;
     }
     
     public void ReturnToMainMenu(int buildIndex)
