@@ -13,20 +13,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Get list of commits
-        id: get_commits
+      - name: Get merge branch name and commits
+        id: get_merge_details
         run: |
           # Fetch detailed history to ensure we have full commit data
           git fetch --prune --unshallow
 
-          # Get the merge commit's second parent and log its commits
-          merge_base=$(git rev-list --boundary HEAD^2...HEAD^ | grep '^-')
+          # Get the second parent (branch being merged)
+          branch_name=$(git name-rev --name-only HEAD^2)
+          echo "branch_name=$branch_name" >> $GITHUB_ENV
+
+          # Get commits from the branch being merged
+          merge_base=$(git merge-base HEAD^ HEAD^2)
           commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | tr '\\n' '\\\\n')
           echo "commits=$commits" >> $GITHUB_ENV
 
       - name: Send message to Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BRANCH_NAME: ${{ env.branch_name }}
           COMMITS: ${{ env.commits }}
         run: |
           if [ -z "$DISCORD_WEBHOOK" ]; then
@@ -35,7 +40,7 @@ jobs:
           fi
 
           # Prepare the Discord message content
-          MESSAGE="🤠 Branch **$(git rev-parse --abbrev-ref HEAD^2)** merged into **main**!\\n\\n**New commits:**\\n$COMMITS"
+          MESSAGE="🤠 Branch **${BRANCH_NAME}** merged into **main**!\\n\\n**New commits:**\\n${COMMITS}"
 
           # Send the message to the Discord webhook
           curl -X POST -H "Content-Type: application/json" \
