@@ -23,9 +23,9 @@ jobs:
           branch_name=$(git name-rev --name-only HEAD^2)
           echo "branch_name=$branch_name" >> $GITHUB_ENV
 
-          # Get commits from the branch being merged
+          # Get commits from the branch being merged and encode to base64
           merge_base=$(git merge-base HEAD^ HEAD^2)
-          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | jq -R . | jq -s .)
+          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | base64)
           echo "commits=$commits" >> $GITHUB_ENV
 
       - name: Send message to Discord
@@ -39,12 +39,15 @@ jobs:
             exit 1
           fi
 
+          # Decode the commits
+          DECODED_COMMITS=$(echo "$COMMITS" | base64 --decode)
+
           # Prepare the Discord message content
           MESSAGE=$(jq -n \
             --arg branch_name "$BRANCH_NAME" \
-            --argjson commits "$COMMITS" \
+            --arg commits "$DECODED_COMMITS" \
             '{
-              content: "🤠 Branch \($branch_name) merged into **main**!\n\n**New commits:**\n\($commits | join("\n"))"
+              content: "🤠 Branch \($branch_name) merged into **main**!\n\n**New commits:**\n\($commits)"
             }')
 
           # Send the message to the Discord webhook
