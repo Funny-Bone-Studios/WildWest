@@ -20,7 +20,7 @@ jobs:
           git fetch --prune --unshallow
 
           # Get the second parent (branch being merged)
-          branch_name=$(git name-rev --name-only HEAD^2)
+          branch_name=$(git name-rev --name-only HEAD^2 | sed 's|remotes/origin/||')
           echo "branch_name=$branch_name" >> $GITHUB_ENV
 
           # Get commits from the branch being merged and encode to base64
