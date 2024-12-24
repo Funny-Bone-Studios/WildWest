@@ -19,8 +19,9 @@ jobs:
           # Fetch detailed history to ensure we have full commit data
           git fetch --prune --unshallow
 
-          # Find the merge commit's parent branch and extract commit messages
-          commits=$(git log HEAD^..HEAD^2 --pretty=format:'- %s')
+          # Get the merge commit's second parent and log its commits
+          merge_base=$(git rev-list --boundary HEAD^2...HEAD^ | grep '^-')
+          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | tr '\\n' '\\\\n')
           echo "commits=$commits" >> $GITHUB_ENV
 
       - name: Send message to Discord
@@ -34,7 +35,7 @@ jobs:
           fi
 
           # Prepare the Discord message content
-          MESSAGE="🤠 Branch **$(git rev-parse --abbrev-ref HEAD^2)** merged into **main**!\n\n**New commits:**\n$COMMITS"
+          MESSAGE="🤠 Branch **$(git rev-parse --abbrev-ref HEAD^2)** merged into **main**!\\n\\n**New commits:**\\n$COMMITS"
 
           # Send the message to the Discord webhook
           curl -X POST -H "Content-Type: application/json" \
