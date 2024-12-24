@@ -25,7 +25,7 @@ jobs:
 
           # Get commits from the branch being merged
           merge_base=$(git merge-base HEAD^ HEAD^2)
-          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | tr '\\n' '\\\\n')
+          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | jq -R . | jq -s .)
           echo "commits=$commits" >> $GITHUB_ENV
 
       - name: Send message to Discord
@@ -40,9 +40,14 @@ jobs:
           fi
 
           # Prepare the Discord message content
-          MESSAGE="🤠 Branch **${BRANCH_NAME}** merged into **main**!\\n\\n**New commits:**\\n${COMMITS}"
+          MESSAGE=$(jq -n \
+            --arg branch_name "$BRANCH_NAME" \
+            --argjson commits "$COMMITS" \
+            '{
+              content: "🤠 Branch \($branch_name) merged into **main**!\n\n**New commits:**\n\($commits | join("\n"))"
+            }')
 
           # Send the message to the Discord webhook
           curl -X POST -H "Content-Type: application/json" \
-            -d "{\"content\": \"$MESSAGE\"}" \
+            -d "$MESSAGE" \
             "$DISCORD_WEBHOOK"
