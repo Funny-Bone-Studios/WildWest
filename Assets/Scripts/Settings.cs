@@ -23,6 +23,8 @@ public class Settings : MonoBehaviour
     [SerializeField] private Slider vignetteScaleSlider;
     [SerializeField] private GameObject vignetteScaleLabel;
     [SerializeField] private TunnelingVignetteController vignette;
+    [SerializeField] private Toggle toggleMovementVignetteToggle;
+    [SerializeField] private Toggle toggleTurningVignetteToggle;
     
     [SerializeField] private Toggle toggleEnemyOutlinesToggle;
     [SerializeField] private Toggle toggleAnimalOutlinesToggle;
@@ -78,7 +80,7 @@ public class Settings : MonoBehaviour
         initialMoveSpeed = Player.Instance.GetComponent<ActionBasedContinuousMoveProvider>().moveSpeed;
         initialTurnSpeed = Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed;
         
-        //LoadSettings();
+        LoadSettings();
         gameObject.SetActive(false);
     }
     
@@ -151,7 +153,7 @@ public class Settings : MonoBehaviour
     public void AdjustVignetteAperture()
     {
         vignette.defaultParameters.apertureSize = vignetteScaleSlider.value;
-        //SaveSettings();
+        SaveSetting("VignetteAperture", vignetteScaleSlider.value);
     }
     
     public void AdjustMainVolume()
@@ -170,8 +172,7 @@ public class Settings : MonoBehaviour
         }
         
         masterAudioMixer.SetFloat("masterVolume", volumeInDecibels);
-        
-        //SaveSettings();
+        SaveSetting("MainVolume", mainVolumeSlider.value);
     }
 
     public void AdjustMusicVolume()
@@ -190,8 +191,7 @@ public class Settings : MonoBehaviour
         }
         
         masterAudioMixer.SetFloat("musicVolume", volumeInDecibels);
-        
-        //SaveSettings();
+        SaveSetting("MusicVolume", musicVolumeSlider.value);
     }
     
     public void AdjustSfxVolume()
@@ -210,8 +210,7 @@ public class Settings : MonoBehaviour
         }
         
         masterAudioMixer.SetFloat("sfxVolume", volumeInDecibels);
-        
-        //SaveSettings();
+        SaveSetting("SfxVolume", sfxVolumeSlider.value);
     }
     
     public void ToggleMovementVignette()
@@ -228,8 +227,7 @@ public class Settings : MonoBehaviour
             vignetteScaleSlider.gameObject.SetActive(false);
             vignetteScaleLabel.SetActive(false);
         }
-        
-        //SaveSettings();
+        SaveSetting("MovementVignette", vignette.locomotionVignetteProviders[1].enabled ? 1 : 0);
     }
     
     public void ToggleTurningVignette()
@@ -246,29 +244,28 @@ public class Settings : MonoBehaviour
             vignetteScaleSlider.gameObject.SetActive(false);
             vignetteScaleLabel.SetActive(false);
         }
-        
-        //SaveSettings();
+        SaveSetting("TurningVignette", vignette.locomotionVignetteProviders[0].enabled ? 1 : 0);
     }
 
     public void ToggleEnemyOutlines(Toggle toggle)
     {
         toggleEnemyOutlines = toggle.isOn;
         GameEvents.OnEnemyOutlinesChanged?.Invoke(toggleEnemyOutlines);
-        //SaveSettings();
+        SaveSetting("EnemyOutlines", toggleEnemyOutlines ? 1 : 0);
     }
     
     public void ToggleAnimalOutlines(Toggle toggle)
     {
         toggleAnimalOutlines = toggle.isOn;
         GameEvents.OnAnimalOutlinesChanged?.Invoke(toggleAnimalOutlines);
-        //SaveSettings();
+        SaveSetting("AnimalOutlines", toggleAnimalOutlines ? 1 : 0);
     }
     
     public void ToggleItemOutlines(Toggle toggle)
     {
         toggleItemOutlines = toggle.isOn;
         GameEvents.OnItemOutlinesChanged?.Invoke(toggleItemOutlines);
-        //SaveSettings();
+        SaveSetting("ItemOutlines", toggleItemOutlines ? 1 : 0);
         
     }
 
@@ -296,6 +293,8 @@ public class Settings : MonoBehaviour
                 rayInteractor.selectActionTrigger = XRBaseControllerInteractor.InputTriggerType.State;
             }
         }
+        
+        SaveSetting("GrabMode", grabModeToggle ? 1 : 0);
     }
 
     public void SetPlayMode(int playMode)
@@ -314,76 +313,72 @@ public class Settings : MonoBehaviour
         }
         
         playerScaler.transform.localScale = localScale;
+        SaveSetting("PlayMode", playMode);
     }
     
     public void ReturnToMainMenu(int buildIndex)
     {
         SceneManager.LoadScene(buildIndex);
     }
-
-    /*private void SaveSettings()
+    
+    private void SaveSetting<T>(string key, T value)
     {
-        PlayerPrefs.SetFloat("mainVolume", mainVolumeSlider.value);
-        PlayerPrefs.SetFloat("musicVolume", musicVolumeSlider.value);
-        Debug.Log(musicVolumeSlider.value);
-        PlayerPrefs.SetFloat("sfxVolume", sfxVolumeSlider.value);
-        PlayerPrefs.SetFloat("vignetteAperture", vignetteScaleSlider.value);
-        PlayerPrefs.SetInt("toggleEnemyOutlines", toggleEnemyOutlines ? 1 : 0);
-        PlayerPrefs.SetInt("toggleAnimalOutlines", toggleAnimalOutlines ? 1 : 0);
-        PlayerPrefs.SetInt("toggleItemOutlines", toggleItemOutlines ? 1 : 0);
-        PlayerPrefs.SetInt("grabModeToggle", grabModeToggle ? 1 : 0);
-        PlayerPrefs.Save();
+        switch (value)
+        {
+            case float floatValue:
+                PlayerPrefs.SetFloat(key, floatValue);
+                break;
+            case int intValue:
+                PlayerPrefs.SetInt(key, intValue);
+                break;
+            case string stringValue:
+                PlayerPrefs.SetString(key, stringValue);
+                break;
+            case bool boolValue:
+                PlayerPrefs.SetInt(key, boolValue ? 1 : 0);
+                break;
+        }
     }
-
+    
+    private T LoadSetting<T>(string key, T defaultValue)
+    {
+        return defaultValue switch
+        {
+            float => (T)(object)PlayerPrefs.GetFloat(key, (float)(object)defaultValue),
+            int => (T)(object)PlayerPrefs.GetInt(key, (int)(object)defaultValue),
+            string => (T)(object)PlayerPrefs.GetString(key, (string)(object)defaultValue),
+            bool => (T)(object)(PlayerPrefs.GetInt(key, (bool)(object)defaultValue ? 1 : 0) == 1),
+            // If the type is not supported, return the default value
+            _ => defaultValue,
+        };
+    }
+    
     private void LoadSettings()
     {
-        if (PlayerPrefs.HasKey("mainVolume"))
-        {
-            mainVolumeSlider.value = PlayerPrefs.GetFloat("mainVolume");
-            AdjustMainVolume();
-        }
-
-        if (PlayerPrefs.HasKey("musicVolume"))
-        {
-            musicVolumeSlider.value = PlayerPrefs.GetFloat("musicVolume");
-            Debug.Log(musicVolumeSlider.value);
-            AdjustMusicVolume();
-        }
-
-        if (PlayerPrefs.HasKey("sfxVolume"))
-        {
-            sfxVolumeSlider.value = PlayerPrefs.GetFloat("sfxVolume");
-            AdjustSfxVolume();
-        }
-
-        if (PlayerPrefs.HasKey("vignetteAperture"))
-        {
-            vignetteScaleSlider.value = PlayerPrefs.GetFloat("vignetteAperture");
-            AdjustVignetteAperture();
-        }
-
-        if (PlayerPrefs.HasKey("toggleEnemyOutlines"))
-        {
-            toggleEnemyOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleEnemyOutlines") == 1;
-            ToggleEnemyOutlines(toggleEnemyOutlinesToggle);
-        }
-
-        if (PlayerPrefs.HasKey("toggleAnimalOutlines"))
-        {
-            toggleAnimalOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleAnimalOutlines") == 1;
-            ToggleAnimalOutlines(toggleAnimalOutlinesToggle);
-        }
-
-        if (PlayerPrefs.HasKey("toggleItemOutlines"))
-        {
-            toggleItemOutlinesToggle.isOn = PlayerPrefs.GetInt("toggleItemOutlines") == 1;
-            ToggleItemOutlines(toggleItemOutlinesToggle);
-        }
+        mainVolumeSlider.value = LoadSetting("MainVolume", 1f);
+        musicVolumeSlider.value = LoadSetting("MusicVolume", 1f);
+        sfxVolumeSlider.value = LoadSetting("SfxVolume", 1f);
+        vignetteScaleSlider.value = LoadSetting("VignetteAperture", 1f);
         
-        if (PlayerPrefs.HasKey("grabModeToggle"))
-        {
-            grabModeToggle = PlayerPrefs.GetInt("grabModeToggle") == 1;
-            SetGrabMode();
-        }
-    }*/
+        // setting the vignette toggle calls the function because it's bound to the toggle in the inspector
+        toggleTurningVignetteToggle.isOn = LoadSetting("TurningVignette", false);
+        toggleMovementVignetteToggle.isOn = LoadSetting("MovementVignette", false);
+
+        
+        toggleEnemyOutlinesToggle.isOn = LoadSetting("EnemyOutlines", true);
+        toggleAnimalOutlinesToggle.isOn = LoadSetting("AnimalOutlines", true);
+        toggleItemOutlinesToggle.isOn = LoadSetting("ItemOutlines", true);
+        
+        ToggleEnemyOutlines(toggleEnemyOutlinesToggle);
+        ToggleAnimalOutlines(toggleAnimalOutlinesToggle);
+        ToggleItemOutlines(toggleItemOutlinesToggle);
+
+        /*grabModeToggle = LoadSetting("GrabMode", false);
+        SetGrabMode();*/
+        
+        grabModeButton.isOn = LoadSetting("GrabMode", false);
+
+        int playMode = LoadSetting("PlayMode", 0);
+        SetPlayMode(playMode);
+    }
 }
