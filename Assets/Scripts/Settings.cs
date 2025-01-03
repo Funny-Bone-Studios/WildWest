@@ -104,7 +104,7 @@ public class Settings : MonoBehaviour
             Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
         }
 
-        if (gameObject != null)
+        if (this != null)
         {
             gameObject.SetActive(!gameObject.activeSelf);
         }
