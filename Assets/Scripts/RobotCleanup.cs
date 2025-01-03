@@ -24,6 +24,7 @@ public class RobotCleanup : MonoBehaviour
         {
             CreatePoofEffect();
             Destroy(gameObject);
+            return;
         }
         StartCoroutine(WaitToDestroy());
     }
@@ -45,7 +46,7 @@ public class RobotCleanup : MonoBehaviour
 
     private void CreatePoofEffect()
     {
-        if (!poofEffect) return;
+        if (poofEffect is null) return;
         
         poofEffect.SetActive(true);
         poofEffect.transform.position = doNotDestroy[0].transform.position;
