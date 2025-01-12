@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class CloudCleanUp : MonoBehaviour
 {
+    public bool doAutoDestroy = true;
+    
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
+        if (!doAutoDestroy) return;
+        
         StartCoroutine(CleanUp());
     }
 

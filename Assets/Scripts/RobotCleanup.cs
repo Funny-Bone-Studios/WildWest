@@ -14,6 +14,7 @@ public class RobotCleanup : MonoBehaviour
     private void Awake()
     {
         enemyRef = GetComponentInParent<Enemy>();
+        poofEffect.GetComponent<CloudCleanUp>().doAutoDestroy = false;
     }
 
     private void Update()
@@ -36,6 +37,7 @@ public class RobotCleanup : MonoBehaviour
         
         foreach (GameObject robotPart in doNotDestroy)
         {
+            if (robotPart == null) continue;
             robotPart.transform.parent = null;
         }
 
@@ -46,11 +48,12 @@ public class RobotCleanup : MonoBehaviour
 
     private void CreatePoofEffect()
     {
-        if (poofEffect is null) return;
+        if (poofEffect == null) return;
+        Vector3 newScale = new Vector3(500, 500, 500);
         
         poofEffect.SetActive(true);
         poofEffect.transform.position = doNotDestroy[0].transform.position;
         poofEffect.transform.parent = null;
-        poofEffect.transform.localScale = new Vector3(500, 500, 500);
+        poofEffect.transform.localScale = newScale;
     }
 }
