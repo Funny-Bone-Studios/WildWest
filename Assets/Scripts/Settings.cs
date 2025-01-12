@@ -104,12 +104,12 @@ public class Settings : MonoBehaviour
             Player.Instance.GetComponent<ActionBasedContinuousTurnProvider>().turnSpeed = initialTurnSpeed;
         }
 
-        if (gameObject != null)
+        if (this != null)
         {
-            gameObject.SetActive(!gameObject.activeSelf);
+            this.gameObject.SetActive(!this.gameObject.activeSelf);
         }
         
-        if (!gameObject.activeSelf || Camera.main == null) return;
+        if (!this.gameObject.activeSelf || Camera.main == null) return;
         
         var cameraTransform = Camera.main.transform;
         var cameraRotation = cameraTransform.rotation;
