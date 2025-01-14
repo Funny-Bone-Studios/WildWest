@@ -3,25 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public struct CumulativeWeaponEffects
-{
-    public int Damage;
-    public int MaxAmmo;
-    public float BulletSpeed;
-    public float FireRate;
-    public float Range;
-    public List<BaseModifierSO> WeaponModifiers;
-}
-
-public class GunPositionData
-{
-    public Vector3 position;
-    public Quaternion rotation;
-    public Transform parent;
-}
 
 public abstract class BaseGunManager : MonoBehaviour
 {
@@ -44,9 +27,7 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
 
-    public static CumulativeWeaponEffects _cumulativeWeaponEffects;
-    public static Type _lastGunType;
-    protected List<BaseModifierSO> WeaponModifiers = new List<BaseModifierSO>();
+    
 
     protected bool Reloading;
     protected bool CanShoot;
@@ -61,7 +42,9 @@ public abstract class BaseGunManager : MonoBehaviour
 
     public Rigidbody rb;
     private MeshRenderer meshRenderer;
-    private bool firstGrab = true;
+
+    protected BaseBullet bulletRef;
+    
     private Quaternion originalRotation;
     private XRGrabInteractable grabInteractable;
     //private Coroutine hapticCoroutine;
@@ -99,11 +82,6 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = true;
     }
     
-    private void Update()
-    {
-
-    }
-    
     public virtual void Shoot()
     {
         if (!CanShoot || Reloading) return;
@@ -137,10 +115,9 @@ public abstract class BaseGunManager : MonoBehaviour
             var spawnPos = position.transform.position;
             var spawnRot = position.gameObject.transform.rotation;
             var projectile = Instantiate(bullet, spawnPos, spawnRot);
-            var bulletRef = projectile.GetComponent<BaseBullet>();
+            bulletRef = projectile.GetComponent<BaseBullet>();
 
             bulletRef.SetGun(this);
-            bulletRef.weaponModifiers = WeaponModifiers;
         }
     }
 
@@ -176,7 +153,6 @@ public abstract class BaseGunManager : MonoBehaviour
             }
         }
     }
-    
     
     private void OnHoverEnter(HoverEnterEventArgs args)
     {
@@ -223,43 +199,7 @@ public abstract class BaseGunManager : MonoBehaviour
         yield return new WaitForSeconds(FireRate);
         CanShoot = true;
     }
-
     
-
-    public void AddModifier(BaseModifierSO newModifier)
-    {
-        if (newModifier.isAbility)
-        {
-            // Check if a modifier of the same type already exists
-            var existingModifier = WeaponModifiers.FirstOrDefault(m => m.GetType() == newModifier.GetType());
-
-            if (existingModifier != null)
-            {
-                // Compare the values and only replace the existing modifier if the new one has a higher value
-                float existingValue = Convert.ToSingle(existingModifier.CurrentValue);
-                float newValue = Convert.ToSingle(newModifier.CurrentValue);
-
-                if (newValue > existingValue)
-                {
-                    // Remove the existing modifier
-                    WeaponModifiers.Remove(existingModifier);
-                }
-                else
-                {
-                    // If the new modifier is not greater, return without adding it
-                    return;
-                }
-            }
-        }
-
-        // If the modifier does not exist or is not an ability, add it
-        newModifier.OnSelect(this);
-        WeaponModifiers.Add(newModifier);
-
-        UpdateWeaponEffects();
-        SetWeaponStats();
-    }
-
     public virtual void ChangeWeapon()
     {
         AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
@@ -268,55 +208,11 @@ public abstract class BaseGunManager : MonoBehaviour
         {
             Player.Instance.CurrentGun = this;
         }
-
-        if (_lastGunType != Player.Instance.CurrentGun.GetType())
-        {
-            UpdateWeaponEffects();
-            _lastGunType = Player.Instance.CurrentGun.GetType();
-            return;
-        }
-
-        SetWeaponStats();
-
-        if (firstGrab)
-        {
-            CurrentAmmo = MaxAmmo;
-            firstGrab = false;
-        }
-        
-
-        _lastGunType = Player.Instance.CurrentGun.GetType();
     }
 
     public void SetGunPosition(GunPositionData data)
     {
         transform.SetParent(data.parent);
         transform.SetPositionAndRotation(data.position, data.rotation);
-    }
-
-private void SetWeaponStats()
-    {
-
-        Damage = _cumulativeWeaponEffects.Damage;
-        MaxAmmo = _cumulativeWeaponEffects.MaxAmmo;
-        BulletSpeed = _cumulativeWeaponEffects.BulletSpeed;
-        FireRate = _cumulativeWeaponEffects.FireRate;
-        Range = _cumulativeWeaponEffects.Range;
-        WeaponModifiers = _cumulativeWeaponEffects.WeaponModifiers;
-    }
-
-    private void UpdateWeaponEffects()
-    {
-        _cumulativeWeaponEffects.Damage = Damage;
-        _cumulativeWeaponEffects.MaxAmmo = MaxAmmo;
-        _cumulativeWeaponEffects.BulletSpeed = BulletSpeed;
-        _cumulativeWeaponEffects.FireRate = FireRate;
-        _cumulativeWeaponEffects.Range = Range;
-        _cumulativeWeaponEffects.WeaponModifiers = WeaponModifiers;
-    }
-    
-    public static void ResetWeaponEffects()
-    {
-        _cumulativeWeaponEffects = new CumulativeWeaponEffects();
     }
 }

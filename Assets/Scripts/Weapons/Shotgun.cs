@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class Shotgun : BaseGunManager
+public class Shotgun : ModifierGunManager
 {
     [field: SerializeField] public float spreadRate {get; set;}
 

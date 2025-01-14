@@ -184,8 +184,8 @@ public class SpawnManager : MonoBehaviour
         if (waveNumber > waves.Count - 1)
         {
             stopSpawning = true;
-            BaseGunManager.ResetWeaponEffects();
-            BaseGunManager._lastGunType = null;
+            ModifierGunManager.ResetWeaponEffects();
+            ModifierGunManager._lastGunType = null;
             StartCoroutine(WonGame());
         }
         else
