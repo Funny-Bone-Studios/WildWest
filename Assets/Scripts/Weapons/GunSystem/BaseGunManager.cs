@@ -48,7 +48,7 @@ public abstract class BaseGunManager : MonoBehaviour
     private Quaternion originalRotation;
     private XRGrabInteractable grabInteractable;
     //private Coroutine hapticCoroutine;
-    private Dictionary<XRBaseInteractor, Coroutine> hapticCoroutines = new Dictionary<XRBaseInteractor, Coroutine>();
+    private readonly Dictionary<XRBaseInteractor, Coroutine> hapticCoroutines = new Dictionary<XRBaseInteractor, Coroutine>();
     
     // VR Controller Haptics
     [Header("Haptics Settings")]
@@ -203,11 +203,6 @@ public abstract class BaseGunManager : MonoBehaviour
     public virtual void ChangeWeapon()
     {
         AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
-
-        if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
-        {
-            Player.Instance.CurrentGun = this;
-        }
     }
 
     public void SetGunPosition(GunPositionData data)

@@ -74,12 +74,19 @@ public abstract class ModifierGunManager : BaseGunManager
     public override void ChangeWeapon()
     {
         base.ChangeWeapon();
+        
+        if (GameManager.Instance.currentState == GameManager.BoxState.InBox)
+        {
+            Player.Instance.CurrentGun = this;
+        }
         if (_lastGunType != Player.Instance.CurrentGun.GetType())
         {
             UpdateWeaponEffects();
             _lastGunType = Player.Instance.CurrentGun.GetType();
             return;
         }
+        
+        
 
         SetWeaponStats();
 

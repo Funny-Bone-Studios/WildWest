@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SubMachine : BaseGunManager
+public class SubMachine : ModifierGunManager
 {
     private bool isRapidFiring;
     private Action shoot;

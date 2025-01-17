@@ -14,7 +14,7 @@ public class Player : MonoBehaviour, IDamageable
 {
     public static Player Instance { get; set; }
     [field: SerializeField] public int MaxHealth { get; set; } = 3;
-    public BaseGunManager CurrentGun { get; set; }
+    public ModifierGunManager CurrentGun { get; set; }
 
     private int health;
     [FormerlySerializedAs("Hands")]
