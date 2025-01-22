@@ -4,13 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
-
-
 public abstract class BaseGunManager : MonoBehaviour
 {
     [SerializeField] protected GameObject bullet;
-    [SerializeField] protected Material gunMaterialReloading;
-
     [field: SerializeField] public int Damage { get; set; }
     [field: SerializeField] public int MaxAmmo { get; set; }
     [field: SerializeField] public int CurrentAmmo { get; set; }
@@ -26,9 +22,7 @@ public abstract class BaseGunManager : MonoBehaviour
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
     [SerializeField] protected AudioClip gunShootSound;
-
     
-
     protected bool Reloading;
     protected bool CanShoot;
     
@@ -41,41 +35,15 @@ public abstract class BaseGunManager : MonoBehaviour
     public Vector3 boxColliderCenter;
 
     public Rigidbody rb;
-    private MeshRenderer meshRenderer;
-
     protected BaseBullet bulletRef;
-    
     private Quaternion originalRotation;
-    private XRGrabInteractable grabInteractable;
-    //private Coroutine hapticCoroutine;
-    private readonly Dictionary<XRBaseInteractor, Coroutine> hapticCoroutines = new Dictionary<XRBaseInteractor, Coroutine>();
     
-    // VR Controller Haptics
-    [Header("Haptics Settings")]
-    [Range(0, 1)]
-    public float intensity;
-    public float duration;
-
-    private void Start()
+    protected virtual void Start()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
-        grabInteractable.hoverEntered.AddListener(OnHoverEnter);
-        grabInteractable.hoverExited.AddListener(OnHoverExit);
-        
         bc = GetComponent<BoxCollider>();
         boxColliderSize = bc.size;
         boxColliderCenter = bc.center;
         Player.Instance.GetComponent<HandManager>();
-
-        if (gameObject.GetComponent<MeshRenderer>())
-        {
-            meshRenderer = gameObject.GetComponent<MeshRenderer>();
-        }
-        else
-        {
-            meshRenderer = gameObject.GetComponentInChildren<MeshRenderer>();
-        }
-
         initialPosition = transform.position;
         initialRotation = transform.rotation;
         CurrentAmmo = MaxAmmo;
@@ -89,7 +57,6 @@ public abstract class BaseGunManager : MonoBehaviour
 
         if (CurrentAmmo <= 1)
         {
-            TriggerHaptic();
             FireBullets();
             StartReloading();
             return;
@@ -99,8 +66,7 @@ public abstract class BaseGunManager : MonoBehaviour
         {
             CurrentAmmo--;
         }
-
-        TriggerHaptic();
+        
         FireBullets();
             
         StartCoroutine(ControlFireRate());
@@ -121,76 +87,11 @@ public abstract class BaseGunManager : MonoBehaviour
         }
     }
 
-    private void StartReloading()
+    protected virtual void StartReloading()
     {
         rb.constraints = RigidbodyConstraints.None;
         Reloading = true;
         GameEvents.OnReload?.Invoke();
-        PlaySoundAndChangeMaterial(reloadingSound, gunMaterialReloading);
-        StartCoroutine(DestroyGun());
-    }
-
-    protected void PlaySoundAndChangeMaterial(AudioClip sound, Material material)
-    {
-        AudioManager.Instance.PlaySFX(sound, transform);
-        var materialArray = new Material[meshRenderer.materials.Length];
-        for (var i = 0; i < meshRenderer.materials.Length; i++)
-        {
-            materialArray[i] = material;
-        }
-        meshRenderer.materials = materialArray;
-    }
-
-    protected void TriggerHaptic()
-    {
-        var grabInteractable = GetComponent<XRGrabInteractable>();
-        foreach (var interactor in grabInteractable.interactorsSelecting)
-        {
-            var controller = interactor.transform.GetComponent<XRBaseController>();
-            if (controller != null)
-            {
-                controller.SendHapticImpulse(intensity, duration);
-            }
-        }
-    }
-    
-    private void OnHoverEnter(HoverEnterEventArgs args)
-    {
-        if (transform.parent != Backpack.Instance.transform) return;
-
-        var controller = args.interactorObject.transform.GetComponent<XRBaseController>();
-        if (controller != null)
-        {
-            var coroutine = StartCoroutine(HapticLoop(controller.transform.GetComponent<XRBaseInteractor>()));
-            var interactor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();
-            hapticCoroutines[interactor] = coroutine;
-        }
-    }
-
-    private void OnHoverExit(HoverExitEventArgs args)
-    {
-        var interactor = args.interactorObject.transform.GetComponent<XRBaseInteractor>();;
-        if (hapticCoroutines.TryGetValue(interactor, out var coroutine))
-        {
-            StopCoroutine(coroutine);
-            hapticCoroutines.Remove(interactor);
-        }
-    }
-
-    private IEnumerator HapticLoop(XRBaseInteractor interactor)
-    {
-        while (true)
-        {
-            var controller = interactor.GetComponent<XRBaseController>();
-            controller.SendHapticImpulse(0.6f, 0.4f);
-            yield return new WaitForSeconds(0.7f);
-        }
-    }
-
-    protected IEnumerator DestroyGun()
-    {
-        yield return new WaitForSeconds(2);
-        Destroy(gameObject);
     }
 
     protected IEnumerator ControlFireRate()
@@ -198,16 +99,5 @@ public abstract class BaseGunManager : MonoBehaviour
         CanShoot = false;
         yield return new WaitForSeconds(FireRate);
         CanShoot = true;
-    }
-    
-    public virtual void ChangeWeapon()
-    {
-        AudioManager.Instance.PlaySFX(gunPickUpSound, Player.Instance.transform, 0.6f, 6.5f);
-    }
-
-    public void SetGunPosition(GunPositionData data)
-    {
-        transform.SetParent(data.parent);
-        transform.SetPositionAndRotation(data.position, data.rotation);
     }
 }

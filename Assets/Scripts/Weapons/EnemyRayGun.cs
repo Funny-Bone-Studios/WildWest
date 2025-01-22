@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyRayGun : BaseGunManager
+public class EnemyRayGun : PlayerGunManager
 {
     
     public void Dropped()

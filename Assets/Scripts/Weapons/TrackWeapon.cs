@@ -105,7 +105,7 @@ public class XRGrabVelocityTracked : XRGrabInteractable
             transform.SetParent(selector.transform); 
         }
         
-        if (TryGetComponent(out BaseGunManager gunManager))
+        if (TryGetComponent(out PlayerGunManager gunManager))
         {
             gunManager.ChangeWeapon();
 
