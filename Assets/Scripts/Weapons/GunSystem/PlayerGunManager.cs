@@ -27,26 +27,8 @@ public class PlayerGunManager : BaseGunManager
 
     public override void Shoot()
     {
-        if (!CanShoot || Reloading) return;
-        if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
-
-        if (CurrentAmmo <= 1)
-        {
-            TriggerHaptic();
-            FireBullets();
-            StartReloading();
-            return;
-        }
-        
-        if (GameManager.Instance.currentState == GameManager.BoxState.OutOfBox)
-        {
-            CurrentAmmo--;
-        }
-
+        base.Shoot();
         TriggerHaptic();
-        FireBullets();
-            
-        StartCoroutine(ControlFireRate());
     }
 
     protected override void StartReloading()

@@ -11,7 +11,7 @@ public class Shotgun : ModifierGunManager
     {
         if (GameManager.Instance.gameWon || GameManager.Instance.gameLost || Settings.Instance.isPaused) return;
         
-        AudioManager.Instance.PlaySFX(gunShootSound, transform);
+        AudioManager.Instance.PlaySFX(GunShootSound, transform);
 
         foreach (var position in BulletShootPos)
         {
@@ -19,7 +19,7 @@ public class Shotgun : ModifierGunManager
                 Random.Range(spreadRate, -spreadRate), 0);
             var spawnPos = position.transform.position;
             var spawnRot = position.gameObject.transform.rotation * randomRotation;
-            var projectile = Instantiate(bullet, spawnPos, spawnRot);
+            var projectile = Instantiate(Bullet, spawnPos, spawnRot);
             var bulletRef = projectile.GetComponent<BaseBullet>();
 
             bulletRef.SetGun(this);

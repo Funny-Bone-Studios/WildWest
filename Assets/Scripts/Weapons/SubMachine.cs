@@ -5,30 +5,22 @@ using UnityEngine;
 
 public class SubMachine : ModifierGunManager
 {
-    private bool isRapidFiring;
-    private Action shoot;
+    private RapidFireBehavior rapidFireBehavior;
+
+    protected override void Start()
+    {
+        base.Start();
+        rapidFireBehavior = gameObject.AddComponent<RapidFireBehavior>();
+        shootBehavior = rapidFireBehavior;
+    }
     
-    public override void Shoot()
+    public void StartShooting()
     {
-        isRapidFiring = true;
-        shoot = base.Shoot;
-    }
-
-    private void Update()
-    {
-        if (isRapidFiring)
-        {
-            RapidFire();
-        }
-    }
-
-    private void RapidFire()
-    {
-        shoot?.Invoke();
+        rapidFireBehavior.StartFiring(this);
     }
     
     public void StopShooting()
     {
-        isRapidFiring = false;
+        rapidFireBehavior.StopFiring();
     }
 }

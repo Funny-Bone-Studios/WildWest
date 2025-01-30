@@ -6,10 +6,11 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 public abstract class BaseGunManager : MonoBehaviour
 {
-    [SerializeField] protected GameObject bullet;
+    
+    [field: Header("Gun Stats")]
     [field: SerializeField] public int Damage { get; set; }
     [field: SerializeField] public int MaxAmmo { get; set; }
-    [field: SerializeField] public int CurrentAmmo { get; set; }
+    public int CurrentAmmo { get; set; }
     [field: SerializeField] public float BulletSpeed { get; set; }
     [field: SerializeField] public float FireRate { get; set; }
 
@@ -17,25 +18,29 @@ public abstract class BaseGunManager : MonoBehaviour
     
     [field: SerializeField] public float Range { get; set; }
     
-    [field: SerializeField] protected GameObject[] BulletShootPos { get; set; }
+    [field: Header("References")]
+    [field: SerializeField] public GameObject Bullet { get; protected set; }
+    [field: SerializeField] public GameObject[] BulletShootPos { get; protected set; }
     [SerializeField] private bool isPlayerGun;
     [SerializeField] protected AudioClip reloadingSound;
     [SerializeField] protected AudioClip gunPickUpSound;
-    [SerializeField] protected AudioClip gunShootSound;
+    [field: SerializeField] public AudioClip GunShootSound { get; protected set; }
     
-    protected bool Reloading;
-    protected bool CanShoot;
+    public bool Reloading { get; protected set; }
     
-    public Vector3 initialPosition;
-    public Quaternion initialRotation;
+    public bool CanShoot { get; private set; }
+    protected IShootBehavior shootBehavior;
+    
+    [HideInInspector] public Vector3 initialPosition;
+    [HideInInspector] public Quaternion initialRotation;
     public GameObject prefab;
 
-    public BoxCollider bc;
-    public Vector3 boxColliderSize;
-    public Vector3 boxColliderCenter;
+    [HideInInspector] public BoxCollider bc;
+    [HideInInspector] public Vector3 boxColliderSize;
+    [HideInInspector] public Vector3 boxColliderCenter;
 
     public Rigidbody rb;
-    protected BaseBullet bulletRef;
+    [HideInInspector] public BaseBullet bulletRef;
     private Quaternion originalRotation;
     
     protected virtual void Start()
@@ -67,24 +72,15 @@ public abstract class BaseGunManager : MonoBehaviour
             CurrentAmmo--;
         }
         
-        FireBullets();
-            
         StartCoroutine(ControlFireRate());
+        
+        FireBullets();
     }
 
     protected virtual void FireBullets()
     {
-        AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.7f);
-
-        foreach (var position in BulletShootPos)
-        {
-            var spawnPos = position.transform.position;
-            var spawnRot = position.gameObject.transform.rotation;
-            var projectile = Instantiate(bullet, spawnPos, spawnRot);
-            bulletRef = projectile.GetComponent<BaseBullet>();
-
-            bulletRef.SetGun(this);
-        }
+        AudioManager.Instance.PlaySFX(GunShootSound, transform, 0f, 0.7f);
+        shootBehavior.FireBullets(this);
     }
 
     protected virtual void StartReloading()

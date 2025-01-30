@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class HuntingRifle : ModifierGunManager
 {
-    public override void Shoot()
+    protected override void Start()
     {
-        base.Shoot();
+        base.Start();
+        shootBehavior = gameObject.AddComponent<SingleFireBehavior>();
     }
 }

@@ -31,13 +31,13 @@ public class RocketLauncher : PlayerGunManager
 
     protected override void FireBullets()
     {
-        AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.7f);
+        AudioManager.Instance.PlaySFX(GunShootSound, transform, 0f, 0.7f);
 
         foreach (var position in BulletShootPos)
         {
             var spawnPos = position.transform.position;
             var spawnRot = position.gameObject.transform.rotation;
-            var projectile = Instantiate(bullet, spawnPos, spawnRot);
+            var projectile = Instantiate(Bullet, spawnPos, spawnRot);
 
             var rocket = projectile.GetComponent<Rocket>();
             if (rocket)
