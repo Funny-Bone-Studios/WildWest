@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyRayGun : BaseGunManager
+public class EnemyRayGun : PlayerGunManager
 {
     
     public void Dropped()
@@ -32,13 +32,13 @@ public class EnemyRayGun : BaseGunManager
 
     protected override void FireBullets()
     {
-        AudioManager.Instance.PlaySFX(gunShootSound, transform, 0f, 0.7f);
+        AudioManager.Instance.PlaySFX(GunShootSound, transform, 0f, 0.7f);
 
         foreach (var position in BulletShootPos)
         {
             var spawnPos = position.transform.position;
             var spawnRot = position.gameObject.transform.rotation;
-            var projectile = Instantiate(bullet, spawnPos, spawnRot);
+            var projectile = Instantiate(Bullet, spawnPos, spawnRot);
             var bulletRef = projectile.GetComponent<BaseBullet>();
 
             bulletRef.SetGun(this);

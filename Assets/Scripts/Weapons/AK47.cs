@@ -3,33 +3,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AK47 : BaseGunManager
+public class AK47 : ModifierGunManager
 {
-    
-    private bool isRapidFiring;
-    private Action shoot;
-    
-    public override void Shoot()
-    {
-        isRapidFiring = true;
-        shoot = base.Shoot;
-    }
+    private RapidFireBehavior rapidFireBehavior;
 
-    private void Update()
+    protected override void Start()
     {
-        if (isRapidFiring)
-        {
-            RapidFire();
-        }
+        base.Start();
+        rapidFireBehavior = GetComponent<RapidFireBehavior>();
+        shootBehavior = rapidFireBehavior;
     }
-
-    private void RapidFire()
+    
+    public void StartShooting()
     {
-        shoot?.Invoke();
+        rapidFireBehavior.StartFiring(this);
     }
     
     public void StopShooting()
     {
-        isRapidFiring = false;
+        rapidFireBehavior.StopFiring();
     }
 }

@@ -2,10 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HuntingRifle : BaseGunManager
+public class HuntingRifle : ModifierGunManager
 {
-    public override void Shoot()
+    protected override void Start()
     {
-        base.Shoot();
+        base.Start();
+        shootBehavior = GetComponent<SingleFireBehavior>();
     }
 }

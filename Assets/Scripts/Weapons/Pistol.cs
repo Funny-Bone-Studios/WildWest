@@ -2,10 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Pistol : BaseGunManager
+public class Pistol : ModifierGunManager
 {
-    public override void Shoot()
+    protected override void Start()
     {
-        base.Shoot();
+        base.Start();
+        shootBehavior = GetComponent<SingleFireBehavior>();
     }
 }

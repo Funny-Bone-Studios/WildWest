@@ -23,9 +23,9 @@ jobs:
           branch_name=$(git name-rev --name-only HEAD^2 | sed 's|remotes/origin/||')
           echo "branch_name=$branch_name" >> $GITHUB_ENV
 
-          # Get commits from the branch being merged and encode to base64
+          # Get commits from the branch being merged and encode to base64 without line breaks
           merge_base=$(git merge-base HEAD^ HEAD^2)
-          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | base64)
+          commits=$(git log $merge_base..HEAD^2 --pretty=format:'- %s' | base64 -w 0)
           echo "commits=$commits" >> $GITHUB_ENV
 
       - name: Send message to Discord

@@ -50,8 +50,8 @@ public class Backpack : MonoBehaviour
         weaponInstance.transform.parent = transform;
         weaponInstanceRb.constraints = RigidbodyConstraints.FreezeAll;
         
-        Player.Instance.CurrentGun = weaponInstance.GetComponent<BaseGunManager>();
-        Player.Instance.CurrentGun.CurrentAmmo = BaseGunManager._cumulativeWeaponEffects.MaxAmmo;
+        Player.Instance.CurrentGun = weaponInstance.GetComponent<ModifierGunManager>();
+        Player.Instance.CurrentGun.CurrentAmmo = ModifierGunManager._cumulativeWeaponEffects.MaxAmmo;
 
         weaponInstance.transform.position += new Vector3(0, 0.1f, 0); // Change 0.1f to the desired amount
         

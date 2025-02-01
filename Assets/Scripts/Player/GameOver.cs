@@ -21,8 +21,8 @@ public class GameOver : MonoBehaviour
 
     private void PlayerDeath()
     {
-        BaseGunManager.ResetWeaponEffects();
-        BaseGunManager._lastGunType = null;
+        ModifierGunManager.ResetWeaponEffects();
+        ModifierGunManager._lastGunType = null;
         StartCoroutine(LoseGame());
     }
     

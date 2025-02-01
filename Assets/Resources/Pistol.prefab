@@ -84,6 +84,7 @@ GameObject:
   - component: {fileID: 5612891806332044919}
   - component: {fileID: 808651930590507154}
   - component: {fileID: 7932503146257379641}
+  - component: {fileID: 4096902136739337978}
   - component: {fileID: 597260417815375364}
   - component: {fileID: 3524627287167435257}
   m_Layer: 7
@@ -325,21 +326,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc2b7ceefbb824844963654982e23847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
-  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   <Damage>k__BackingField: 5
   <MaxAmmo>k__BackingField: 6
-  <CurrentAmmo>k__BackingField: 0
   <BulletSpeed>k__BackingField: 100
   <FireRate>k__BackingField: 0.6
   <BulletDestroyTime>k__BackingField: 5
   <Range>k__BackingField: 15
+  <Bullet>k__BackingField: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   <BulletShootPos>k__BackingField:
   - {fileID: 2948025685017377507}
   isPlayerGun: 1
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
-  gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
+  <GunShootSound>k__BackingField: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 7477329025961150575}
@@ -347,8 +346,23 @@ MonoBehaviour:
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 5445948031507487020}
+  bulletRef: {fileID: 0}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   intensity: 0.227
   duration: 0.2
+--- !u!114 &4096902136739337978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7477329025961150575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d833cd13bf54f2089be70a430021c0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootPos: {fileID: 2948025685017377507}
 --- !u!65 &597260417815375364
 BoxCollider:
   m_ObjectHideFlags: 0

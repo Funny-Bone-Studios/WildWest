@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 1011471531128664851}
   - component: {fileID: 993579179955675425}
   - component: {fileID: 8508396275063103761}
+  - component: {fileID: 4344260852063184341}
   - component: {fileID: 1915367619737733289}
   - component: {fileID: 7934403861382181313}
   - component: {fileID: 4157967891998355122}
@@ -131,22 +132,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f463a4a92cec2ad409b63d2849b01f47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
-  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   <Damage>k__BackingField: 1
   <MaxAmmo>k__BackingField: 50
-  <CurrentAmmo>k__BackingField: 0
   <BulletSpeed>k__BackingField: 100
   <FireRate>k__BackingField: 0.2
   <BulletDestroyTime>k__BackingField: 5
   <Range>k__BackingField: 15
+  <Bullet>k__BackingField: {fileID: 1190613028808608853, guid: ecc031c4d00285843bb534381bb3eb27, type: 3}
   <BulletShootPos>k__BackingField:
   - {fileID: 7154940433124322602}
   isPlayerGun: 1
   reloadingSound: {fileID: 8300000, guid: 1c6f55297da5ebf489a32b3c22a18c35, type: 3}
   gunPickUpSound: {fileID: 8300000, guid: 30cff5f5bce53c94cb15787a0245e662, type: 3}
-  gunShootSound: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
-  soundEffectsMixerGroup: {fileID: 0}
+  <GunShootSound>k__BackingField: {fileID: 8300000, guid: 4305d116895a85d4cb179a8d0ca2b51f, type: 3}
   initialPosition: {x: 0, y: 0, z: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   prefab: {fileID: 4772438311916356066}
@@ -154,8 +152,23 @@ MonoBehaviour:
   boxColliderSize: {x: 0, y: 0, z: 0}
   boxColliderCenter: {x: 0, y: 0, z: 0}
   rb: {fileID: 1011471531128664851}
+  bulletRef: {fileID: 0}
+  gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   intensity: 0.429
   duration: 0.1
+--- !u!114 &4344260852063184341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4772438311916356066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b07b4b9988f048d8ac6e6671ab9e0846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootPos: {fileID: 7154940433124322602}
 --- !u!114 &1915367619737733289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,19 +222,7 @@ MonoBehaviour:
       m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8508396275063103761}
-        m_TargetAssemblyTypeName: SubMachine, Assembly-CSharp
-        m_MethodName: StopShooting
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -238,8 +239,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8508396275063103761}
-        m_TargetAssemblyTypeName: SubMachine, Assembly-CSharp
-        m_MethodName: Shoot
+        m_TargetAssemblyTypeName: AK47, Assembly-CSharp
+        m_MethodName: StartShooting
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -253,7 +254,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8508396275063103761}
-        m_TargetAssemblyTypeName: SubMachine, Assembly-CSharp
+        m_TargetAssemblyTypeName: AK47, Assembly-CSharp
         m_MethodName: StopShooting
         m_Mode: 1
         m_Arguments:

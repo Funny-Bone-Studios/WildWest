@@ -3,32 +3,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SubMachine : BaseGunManager
+public class SubMachine : ModifierGunManager
 {
-    private bool isRapidFiring;
-    private Action shoot;
+    private RapidFireBehavior rapidFireBehavior;
+
+    protected override void Start()
+    {
+        base.Start();
+        rapidFireBehavior = GetComponent<RapidFireBehavior>();
+        shootBehavior = rapidFireBehavior;
+    }
     
-    public override void Shoot()
+    public void StartShooting()
     {
-        isRapidFiring = true;
-        shoot = base.Shoot;
-    }
-
-    private void Update()
-    {
-        if (isRapidFiring)
-        {
-            RapidFire();
-        }
-    }
-
-    private void RapidFire()
-    {
-        shoot?.Invoke();
+        rapidFireBehavior.StartFiring(this);
     }
     
     public void StopShooting()
     {
-        isRapidFiring = false;
+        rapidFireBehavior.StopFiring();
     }
 }
