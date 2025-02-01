@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6138200212403116448}
   - component: {fileID: 3961345087578621696}
   - component: {fileID: 109659026218984066}
+  - component: {fileID: 8239318750721320909}
   - component: {fileID: 7407634602597419890}
   - component: {fileID: 3658888453464709913}
   - component: {fileID: 6679672945332728962}
@@ -126,6 +127,19 @@ MonoBehaviour:
   gunMaterialReloading: {fileID: 2100000, guid: 6276882e9ad2ce044899c5f16e36cc6d, type: 2}
   intensity: 0.682
   duration: 0.2
+--- !u!114 &8239318750721320909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296440767004159540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d833cd13bf54f2089be70a430021c0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootPos: {fileID: 8026462121836502435}
 --- !u!114 &7407634602597419890
 MonoBehaviour:
   m_ObjectHideFlags: 0

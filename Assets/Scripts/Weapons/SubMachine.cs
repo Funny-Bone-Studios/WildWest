@@ -10,7 +10,7 @@ public class SubMachine : ModifierGunManager
     protected override void Start()
     {
         base.Start();
-        rapidFireBehavior = gameObject.AddComponent<RapidFireBehavior>();
+        rapidFireBehavior = GetComponent<RapidFireBehavior>();
         shootBehavior = rapidFireBehavior;
     }
     

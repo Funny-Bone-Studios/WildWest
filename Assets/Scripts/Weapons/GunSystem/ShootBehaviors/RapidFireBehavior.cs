@@ -3,12 +3,11 @@ using UnityEngine;
 
 public class RapidFireBehavior : MonoBehaviour, IShootBehavior
 {
+    [SerializeField] private GameObject shootPos;
     private Coroutine firingCoroutine;
 
     public void FireBullets(BaseGunManager gun)
     {
-        GameObject shootPos = gun.BulletShootPos[0];
-
         Vector3 spawnPos = shootPos.transform.position;
         Quaternion spawnRot = shootPos.transform.rotation;
         GameObject projectile = Instantiate(gun.Bullet, spawnPos, spawnRot);

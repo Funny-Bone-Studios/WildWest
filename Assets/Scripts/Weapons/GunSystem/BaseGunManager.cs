@@ -20,6 +20,8 @@ public abstract class BaseGunManager : MonoBehaviour
     
     [field: Header("References")]
     [field: SerializeField] public GameObject Bullet { get; protected set; }
+    // No longer used. The only reason why I didn't remove BulletShootPos is that the enemy ray gun and rocket launcher still use it.
+    // Once those weapons are refactored, BulletShootPos can be removed.
     [field: SerializeField] public GameObject[] BulletShootPos { get; protected set; }
     [SerializeField] private bool isPlayerGun;
     [SerializeField] protected AudioClip reloadingSound;
