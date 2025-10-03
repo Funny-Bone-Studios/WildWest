@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.7534139, g: 0.44074702, b: 0.32187802, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -97,8 +96,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: 54c43767307284f4d9849d8067638f65, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: e6075a97eca657c49bc31af9554298e9, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 13b80b16e852e6345a2f214d08a2b9bc, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -608,6 +607,22 @@ PrefabInstance:
       propertyPath: playerScaler
       value: 
       objectReference: {fileID: 24024576}
+    - target: {fileID: 8457230549062151951, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_BackGroundColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8457230549062151951, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8457230549062151951, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8457230549062151951, guid: 21c412fa1c97e1645bf78c190a1a42e7, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -810,6 +825,7 @@ MonoBehaviour:
   m_RepeatRate: 0.1
   m_TrackedDeviceDragThresholdMultiplier: 1.4
   m_TrackedScrollDeltaMultiplier: 5
+  m_BypassUIToolkitEvents: 0
   m_ActiveInputMode: 0
   m_MaxTrackedDeviceRaycastDistance: 1000
   m_EnableXRInput: 1
@@ -2532,15 +2548,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5191006491033170723, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 7.0365628e+22
+      value: 1.02e-43
       objectReference: {fileID: 0}
     - target: {fileID: 5191006491033170723, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 2.1595985e+29
+      value: 3.6e-44
       objectReference: {fileID: 0}
     - target: {fileID: 5191006491033170723, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 3.7104e-41
+      value: 3.8239e-41
       objectReference: {fileID: 0}
     - target: {fileID: 5191854590951484073, guid: 5b2894b0e0964e146a9f3bafe33de5fd, type: 3}
       propertyPath: m_StaticEditorFlags
